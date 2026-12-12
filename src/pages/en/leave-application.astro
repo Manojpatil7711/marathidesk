@@ -1,0 +1,9 @@
+---
+import Base from "../../layouts/Base.astro";
+import DraftBuilder from "../../components/DraftBuilder.astro";
+const fields=[{"key":"to","label":"To (Officer / Manager Designation)","placeholder":"Example: Department Head / Principal","required":true,"rows":2},{"key":"office","label":"Office / Organisation Name","placeholder":"Name and location of the organisation","required":true,"rows":2},{"key":"name","label":"Applicant Name and Designation / Class","placeholder":"Name and designation","required":true,"rows":2},{"key":"from","label":"Leave Start Date","placeholder":"DD-MM-YYYY","required":true,"rows":2},{"key":"toDate","label":"Leave End Date","placeholder":"DD-MM-YYYY","required":true,"rows":2},{"key":"days","label":"Total Number of Days","placeholder":"Example: 3","required":false,"rows":2},{"key":"reason","label":"Reason for Leave","placeholder":"Brief and clear reason","required":true,"rows":3},{"key":"contact","label":"Contact During Leave","placeholder":"Mobile / alternate contact","required":false,"rows":2}];
+const template="To,\n{{to}},\n{{office}}\n\nSubject: Request for approval of leave.\n\nSir / Madam,\n\nI, {{name}}, request leave from {{from}} to {{toDate}} (total {{days}} days) due to {{reason}}.\n\nContact during leave: {{contact}}\n\nKindly approve leave for the above period as per the applicable rules.\n\nYours faithfully,\n{{name}}";
+---
+<Base lang="en" title="Leave Application — General Draft | MarathiDesk" description="Edit the details according to the rules of your school, office or organisation.">
+<DraftBuilder locale="en" title="Leave Application — General Draft" subtitle="Edit the details according to the rules of your school, office or organisation." fields={fields} template={template} notice="This is a general template. Leave categories, supporting documents and approval rules vary by institution or employer. Check the relevant rules before submitting."/>
+</Base>
