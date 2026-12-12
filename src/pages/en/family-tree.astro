@@ -1,9 +1,21 @@
 ---
 import Base from "../../layouts/Base.astro";
 import DraftBuilder from "../../components/DraftBuilder.astro";
-const fields=[{"key":"applicant","label":"Name of person providing information","placeholder":"Full name","required":true},{"key":"address","label":"Address","placeholder":"Village, taluka, district","required":true},{"key":"root","label":"Earliest known ancestor / person","placeholder":"As per available information","required":true},{"key":"relations","label":"Family members and relationships","placeholder":"One per line: name — relationship — optional status","required":true,"rows":5},{"key":"purpose","label":"Purpose of family tree","placeholder":"e.g. revenue record enquiry / family record","required":true,"rows":2},{"key":"records","label":"Supporting documents / records","placeholder":"e.g. birth/death records; do not enter ID numbers","required":false,"rows":3},{"key":"date","label":"Date","placeholder":"","required":false,"type":"date"},{"key":"place","label":"Place","placeholder":"Village / city","required":false}];
-const template="FAMILY TREE / GENEALOGY — PRELIMINARY DRAFT\n\nName of person providing information: {{applicant}}\nAddress: {{address}}\nEarliest known ancestor / person: {{root}}\n\nFamily members and relationships:\n{{relations}}\n\nPurpose of family tree: {{purpose}}\nSupporting documents / records: {{records}}\n\nThis information is based on available family details. Verify every relationship and record against official records.\n\nDate: {{date}}\nPlace: {{place}}\nSignature: __________________";
+const fields=[
+ {key:"applicant",label:"Name of person providing information",placeholder:"Full name",required:true},
+ {key:"address",label:"Address",placeholder:"Village, taluka, district",required:true},
+ {key:"generation1",label:"Generation 1 — earliest known ancestor",placeholder:"e.g. Ramrao Patil — great-grandfather — deceased (1980)",required:true,rows:3},
+ {key:"generation2",label:"Generation 2 — children",placeholder:"Name — relationship — living / deceased (year)",required:true,rows:4},
+ {key:"generation3",label:"Generation 3 — grandchildren",placeholder:"Name — relationship — living / deceased (year)",required:false,rows:4},
+ {key:"generation4",label:"Generation 4 — great-grandchildren (if applicable)",placeholder:"Name — relationship — living / deceased (year)",required:false,rows:3},
+ {key:"purpose",label:"Purpose of family tree",placeholder:"Select a purpose",required:true,type:"select",options:["7/12 inheritance entry","Caste verification / Kunbi records","Banking / legal work","Other"]},
+ {key:"purposeOther",label:"Other purpose / additional details",placeholder:"Optional details",required:false},
+ {key:"records",label:"Supporting documents / records",placeholder:"Birth/death records, old land records; do not enter ID or bank numbers",required:false,rows:3},
+ {key:"date",label:"Date",placeholder:"",required:false,type:"date"},
+ {key:"place",label:"Place",placeholder:"Village / city",required:false}
+];
+const template="Name of person providing information: {{applicant}}\nAddress: {{address}}\n\nGENERATION-WISE FAMILY TREE\n\nGeneration 1 — earliest known ancestor:\n{{generation1}}\n\n  ↓ Generation 2 — children:\n{{generation2}}\n\n    ↓ Generation 3 — grandchildren:\n{{generation3}}\n\n      ↓ Generation 4 — great-grandchildren:\n{{generation4}}\n\nPurpose: {{purpose}}\nAdditional details: {{purposeOther}}\nSupporting documents / records: {{records}}\n\nThe family tree stated above is true and accurate to the best of my personal knowledge and understanding. Each relationship and entry should be verified against official records.\n\nDate: {{date}}\nPlace: {{place}}\nSignature of information provider: __________________";
 ---
-<Base lang="en" title="Family Tree / Genealogy Draft Generator | MarathiDesk" description="Prepare a preliminary list of family members and relationships.">
-<DraftBuilder title="Family Tree / Genealogy Draft Generator" subtitle="Prepare a preliminary list of family members and relationships." fields={fields} template={template} locale="en" notice="Village, taluka, district"/>
+<Base lang="en" title="Family Tree / Genealogy Draft Generator | MarathiDesk" description="Prepare a generation-wise family tree with relationships and living or deceased status.">
+<DraftBuilder title="Family Tree / Genealogy Draft Generator" printTitle="Family Tree / Genealogy — Preliminary Format" showSignature={false} subtitle="Record family members by generation to prepare a preliminary family tree." fields={fields} template={template} locale="en" notice=""/>
 </Base>

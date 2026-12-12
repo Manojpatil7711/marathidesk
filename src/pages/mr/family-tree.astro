@@ -1,9 +1,21 @@
 ---
 import Base from "../../layouts/Base.astro";
 import DraftBuilder from "../../components/DraftBuilder.astro";
-const fields=[{"key":"applicant","label":"माहिती देणाऱ्याचे पूर्ण नाव","placeholder":"पूर्ण नाव","required":true},{"key":"address","label":"पत्ता","placeholder":"गाव, तालुका, जिल्हा","required":true},{"key":"root","label":"कुटुंबातील मूळ व्यक्ती / पूर्वज","placeholder":"माहिती उपलब्ध असल्याप्रमाणे","required":true},{"key":"relations","label":"कुटुंबातील सदस्य व नातेसंबंध","placeholder":"प्रत्येक ओळीत: नाव — नाते — (ऐच्छिक) नोंद / स्थिती","required":true,"rows":5},{"key":"purpose","label":"वंशावळ तयार करण्याचा उद्देश","placeholder":"उदा. महसूल नोंद चौकशी / कुटुंब नोंद","required":true,"rows":2},{"key":"records","label":"आधारभूत कागदपत्रे / नोंदी","placeholder":"उदा. जन्म-मृत्यू नोंदी; वैयक्तिक क्रमांक लिहू नका","required":false,"rows":3},{"key":"date","label":"दिनांक","placeholder":"","required":false,"type":"date"},{"key":"place","label":"ठिकाण","placeholder":"गाव / शहर","required":false}];
-const template="कुटुंब वृक्ष / वंशावळ — प्राथमिक मसुदा\n\nमाहिती देणाऱ्याचे पूर्ण नाव: {{applicant}}\nपत्ता: {{address}}\nकुटुंबातील मूळ व्यक्ती / पूर्वज: {{root}}\n\nकुटुंबातील सदस्य व नातेसंबंध:\n{{relations}}\n\nवंशावळ तयार करण्याचा उद्देश: {{purpose}}\nआधारभूत कागदपत्रे / नोंदी: {{records}}\n\nही माहिती उपलब्ध कौटुंबिक माहितीनुसार तयार केली आहे. प्रत्येक नाते व नोंद अधिकृत अभिलेखांवरून पडताळा.\n\nदिनांक: {{date}}\nठिकाण: {{place}}\nमाहिती देणाऱ्याची सही: __________________";
+const fields=[
+ {key:"applicant",label:"माहिती देणाऱ्याचे पूर्ण नाव",placeholder:"पूर्ण नाव",required:true},
+ {key:"address",label:"पत्ता",placeholder:"गाव, तालुका, जिल्हा",required:true},
+ {key:"generation1",label:"पिढी १ — मूळ पूर्वज",placeholder:"उदा. रामराव पाटील — पणजोबा — मयत (१९८०); शक्य असल्यास नोंदीचा संदर्भ",required:true,rows:3},
+ {key:"generation2",label:"पिढी २ — मुले / मुली",placeholder:"उदा. गणपत रामराव पाटील — आजोबा — मयत (२०१०)\nलक्ष्मी रामराव पाटील — आत्या — हयात",required:true,rows:4},
+ {key:"generation3",label:"पिढी ३ — नातवंडे",placeholder:"उदा. शंकर गणपत पाटील — वडील — हयात\nसुमन गणपत पाटील — आत्या — मयत (२०२२)",required:false,rows:4},
+ {key:"generation4",label:"पिढी ४ — पणतू / पणती (लागू असल्यास)",placeholder:"नाव — नाते — हयात / मयत (वर्ष)",required:false,rows:3},
+ {key:"purpose",label:"वंशावळ तयार करण्याचा उद्देश",placeholder:"उद्देश निवडा",required:true,type:"select",options:["७/१२ वारस नोंद","जात पडताळणी / कुणबी नोंद","बँक / कायदेशीर कामकाज","इतर"]},
+ {key:"purposeOther",label:"इतर उद्देश / अधिक तपशील (ऐच्छिक)",placeholder:"उदा. संबंधित कार्यालयाचे नाव किंवा संदर्भ",required:false},
+ {key:"records",label:"आधारभूत कागदपत्रे / नोंदी",placeholder:"उदा. जन्म-मृत्यू नोंदी, जुने ७/१२ उतारे, शाळेचे दाखले. आधार/बँक क्रमांक लिहू नका.",required:false,rows:3},
+ {key:"date",label:"दिनांक",placeholder:"",required:false,type:"date"},
+ {key:"place",label:"ठिकाण",placeholder:"गाव / शहर",required:false}
+];
+const template="माहिती देणाऱ्याचे पूर्ण नाव: {{applicant}}\nपत्ता: {{address}}\n\nकुटुंबाची पिढीनिहाय वंशावळ\n\nपिढी १ — मूळ पूर्वज:\n{{generation1}}\n\n  ↓ पिढी २ — मुले / मुली:\n{{generation2}}\n\n    ↓ पिढी ३ — नातवंडे:\n{{generation3}}\n\n      ↓ पिढी ४ — पणतू / पणती:\n{{generation4}}\n\nवंशावळ तयार करण्याचा उद्देश: {{purpose}}\nअधिक तपशील: {{purposeOther}}\nआधारभूत कागदपत्रे / नोंदी: {{records}}\n\nवरील नमूद केलेली वंशावळ ही माझ्या वैयक्तिक माहिती व समजुतीप्रमाणे खरी व अचूक आहे. प्रत्येक नाते व नोंद अधिकृत अभिलेखांवरून पडताळून घ्यावी.\n\nदिनांक: {{date}}\nठिकाण: {{place}}\nमाहिती देणाऱ्याची सही: __________________";
 ---
-<Base lang="mr" title="वंशावळ / कुटुंब वृक्ष मसुदा जनरेटर | MarathiDesk" description="कुटुंबातील सदस्य व नातेसंबंधांची प्राथमिक यादी तयार करा.">
-<DraftBuilder title="वंशावळ / कुटुंब वृक्ष मसुदा जनरेटर" subtitle="कुटुंबातील सदस्य व नातेसंबंधांची प्राथमिक यादी तयार करा." fields={fields} template={template} locale="mr" notice="गाव, तालुका, जिल्हा"/>
+<Base lang="mr" title="वंशावळ / कुटुंब वृक्ष मसुदा जनरेटर | MarathiDesk" description="पिढीनिहाय कुटुंब सदस्य, नातेसंबंध आणि हयात-मयत स्थितीसह प्राथमिक वंशावळ मसुदा तयार करा.">
+<DraftBuilder title="वंशावळ / कुटुंब वृक्ष मसुदा जनरेटर" printTitle="वंशावळ (कुटुंब वृक्ष) — प्राथमिक नमुना" showSignature={false} subtitle="पिढीनिहाय सदस्य व नातेसंबंध नोंदवून प्राथमिक वंशावळ तयार करा." fields={fields} template={template} locale="mr" notice=""/>
 </Base>

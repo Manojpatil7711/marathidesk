@@ -1,9 +1,21 @@
 ---
 import Base from "../../layouts/Base.astro";
 import DraftBuilder from "../../components/DraftBuilder.astro";
-const fields=[{"key":"applicant","label":"जानकारी देने वाले का पूरा नाम","placeholder":"पूरा नाम","required":true},{"key":"address","label":"पता","placeholder":"गाँव, तहसील, जिला","required":true},{"key":"root","label":"परिवार के मूल पूर्वज / व्यक्ति","placeholder":"उपलब्ध जानकारी के अनुसार","required":true},{"key":"relations","label":"परिवार के सदस्य और रिश्ते","placeholder":"हर पंक्ति में: नाम — रिश्ता — वैकल्पिक स्थिति","required":true,"rows":5},{"key":"purpose","label":"वंशावली का उद्देश्य","placeholder":"उदा. राजस्व रिकॉर्ड जाँच / पारिवारिक रिकॉर्ड","required":true,"rows":2},{"key":"records","label":"आधार दस्तावेज़ / रिकॉर्ड","placeholder":"उदा. जन्म-मृत्यु रिकॉर्ड; पहचान नंबर न लिखें","required":false,"rows":3},{"key":"date","label":"दिनांक","placeholder":"","required":false,"type":"date"},{"key":"place","label":"स्थान","placeholder":"गाँव / शहर","required":false}];
-const template="परिवार वृक्ष / वंशावली — प्रारंभिक प्रारूप\n\nजानकारी देने वाले का पूरा नाम: {{applicant}}\nपता: {{address}}\nपरिवार के मूल पूर्वज / व्यक्ति: {{root}}\n\nपरिवार के सदस्य और रिश्ते:\n{{relations}}\n\nवंशावली का उद्देश्य: {{purpose}}\nआधार दस्तावेज़ / रिकॉर्ड: {{records}}\n\nयह जानकारी उपलब्ध पारिवारिक विवरण के आधार पर है। हर रिश्ता और रिकॉर्ड आधिकारिक अभिलेखों से सत्यापित करें।\n\nदिनांक: {{date}}\nस्थान: {{place}}\nSignature: __________________";
+const fields=[
+ {key:"applicant",label:"जानकारी देने वाले का पूरा नाम",placeholder:"पूरा नाम",required:true},
+ {key:"address",label:"पता",placeholder:"गाँव, तहसील, जिला",required:true},
+ {key:"generation1",label:"पीढ़ी १ — मूल पूर्वज",placeholder:"उदा. रामराव पाटिल — परदादा — दिवंगत (१९८०)",required:true,rows:3},
+ {key:"generation2",label:"पीढ़ी २ — बेटे / बेटियाँ",placeholder:"नाम — रिश्ता — जीवित / दिवंगत (वर्ष)",required:true,rows:4},
+ {key:"generation3",label:"पीढ़ी ३ — पोते / पोतियाँ",placeholder:"नाम — रिश्ता — जीवित / दिवंगत (वर्ष)",required:false,rows:4},
+ {key:"generation4",label:"पीढ़ी ४ — पड़पोते / पड़पोतियाँ (यदि लागू हो)",placeholder:"नाम — रिश्ता — जीवित / दिवंगत (वर्ष)",required:false,rows:3},
+ {key:"purpose",label:"वंशावली का उद्देश्य",placeholder:"उद्देश्य चुनें",required:true,type:"select",options:["७/१२ वारिस प्रविष्टि","जाति सत्यापन / कुणबी रिकॉर्ड","बैंक / कानूनी कार्य","अन्य"]},
+ {key:"purposeOther",label:"अन्य उद्देश्य / अतिरिक्त विवरण",placeholder:"अतिरिक्त विवरण (वैकल्पिक)",required:false},
+ {key:"records",label:"आधार दस्तावेज़ / रिकॉर्ड",placeholder:"जन्म-मृत्यु रिकॉर्ड, पुराने भूमि रिकॉर्ड; पहचान या बैंक नंबर न लिखें",required:false,rows:3},
+ {key:"date",label:"दिनांक",placeholder:"",required:false,type:"date"},
+ {key:"place",label:"स्थान",placeholder:"गाँव / शहर",required:false}
+];
+const template="जानकारी देने वाले का पूरा नाम: {{applicant}}\nपता: {{address}}\n\nपरिवार की पीढ़ीवार वंशावली\n\nपीढ़ी १ — मूल पूर्वज:\n{{generation1}}\n\n  ↓ पीढ़ी २ — बेटे / बेटियाँ:\n{{generation2}}\n\n    ↓ पीढ़ी ३ — पोते / पोतियाँ:\n{{generation3}}\n\n      ↓ पीढ़ी ४ — पड़पोते / पड़पोतियाँ:\n{{generation4}}\n\nवंशावली का उद्देश्य: {{purpose}}\nअतिरिक्त विवरण: {{purposeOther}}\nआधार दस्तावेज़ / रिकॉर्ड: {{records}}\n\nऊपर दी गई वंशावली मेरी व्यक्तिगत जानकारी और समझ के अनुसार सही है। प्रत्येक रिश्ते और प्रविष्टि का आधिकारिक अभिलेखों से सत्यापन किया जाना चाहिए।\n\nदिनांक: {{date}}\nस्थान: {{place}}\nजानकारी देने वाले के हस्ताक्षर: __________________";
 ---
-<Base lang="hi" title="वंशावली / परिवार वृक्ष प्रारूप जनरेटर | MarathiDesk" description="परिवार के सदस्यों और रिश्तों की प्रारंभिक सूची बनाएँ।">
-<DraftBuilder title="वंशावली / परिवार वृक्ष प्रारूप जनरेटर" subtitle="परिवार के सदस्यों और रिश्तों की प्रारंभिक सूची बनाएँ।" fields={fields} template={template} locale="hi" notice="गाँव, तहसील, जिला"/>
+<Base lang="hi" title="वंशावली / परिवार वृक्ष प्रारूप जनरेटर | MarathiDesk" description="पीढ़ीवार परिवार के सदस्य, रिश्ते और जीवित-दिवंगत स्थिति सहित प्रारंभिक वंशावली प्रारूप बनाएँ।">
+<DraftBuilder title="वंशावली / परिवार वृक्ष प्रारूप जनरेटर" printTitle="वंशावली (परिवार वृक्ष) — प्रारंभिक नमूना" showSignature={false} subtitle="पीढ़ीवार सदस्य और रिश्ते दर्ज करके प्रारंभिक वंशावली बनाएँ।" fields={fields} template={template} locale="hi" notice=""/>
 </Base>
