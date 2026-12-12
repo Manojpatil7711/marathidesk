@@ -79,12 +79,12 @@ function normalizeSearchText(value) {
   return String(value || "")
     .toLocaleLowerCase()
     .normalize("NFKC")
-    .replace(/[^\\p{L}\\p{N}]+/gu, " ")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim();
 }
 function filterTools(value) {
   const query = normalizeSearchText(value);
-  const terms = query.split(/\\s+/).filter((term) => term.length > 0);
+  const terms = query.split(/\s+/).filter((term) => term.length > 0);
   let visible = 0;
   for (const item of items) {
     const haystack = normalizeSearchText(item.textContent + " " + (item.dataset.keywords || ""));
