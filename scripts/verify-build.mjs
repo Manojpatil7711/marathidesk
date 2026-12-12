@@ -60,8 +60,11 @@ for (const { file, url } of localizedHtml) {
   const canonical = canonicalTag?.match(/\bhref=["']([^"']+)["']/i)?.[1];
   const canonicalUrl = canonical ? new URL(canonical) : null;
   const expectedUrl = new URL(url);
-  const normalizedPath = (value) => value.replace(/\/+$/, "") || "/";
-  if (!canonicalUrl || canonicalUrl.origin !== expectedUrl.origin || normalizedPath(canonicalUrl.pathname) !== normalizedPath(expectedUrl.pathname)) fail("Wrong or missing canonical in " + path.relative(dist, file) + ".");
+  if (!canonicalUrl || canonicalUrl.href !== expectedUrl.href) fail("Canonical URL must exactly match the sitemap URL, including trailing-slash policy, in " + path.relative(dist, file) + ".");
+  const isLocaleHomepage = /^\/(mr|hi|en)\/$/.test(expectedUrl.pathname);
+  if (isLocaleHomepage ? !expectedUrl.pathname.endsWith("/") : expectedUrl.pathname.endsWith("/")) {
+    fail("Unexpected trailing-slash policy in " + path.relative(dist, file) + ".");
+  }
   const hreflangCount = [...html.matchAll(/hreflang=/gi)].length;
   if (hreflangCount < 4) fail(`Missing language alternates in ${path.relative(dist, file)}.`);
 }
