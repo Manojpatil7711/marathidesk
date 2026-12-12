@@ -1,8 +1,8 @@
 const dictionary = {
   namaskar:"नमस्कार", namaskaar:"नमस्कार", maharashtra:"महाराष्ट्र", marathi:"मराठी",
-  majha:"माझा", maza:"माझा", maze:"माझे", majhe:"माझे", majhi:"माझी",
+  majha:"माझा", majhya:"माझ्या", maza:"माझा", maze:"माझे", majhe:"माझे", majhi:"माझी",
   naav:"नाव", nav:"नाव", aahe:"आहे", ahe:"आहे", mi:"मी", mala:"मला",
-  tumhi:"तुम्ही", tumhala:"तुम्हाला", tu:"तू", amhi:"आम्ही", aamhi:"आम्ही",
+  tumhi:"तुम्ही", tumcha:"तुमचा", tumchi:"तुमची", tumhala:"तुम्हाला", tu:"तू", amhi:"आम्ही", aamhi:"आम्ही",
   aamcha:"आमचा", apla:"आपला", apale:"आपले", kay:"काय", kase:"कसे",
   kasa:"कसा", kashi:"कशी", kuthe:"कुठे", kadhi:"कधी", ka:"का",
   dhanyavad:"धन्यवाद", dhanyawaad:"धन्यवाद", krupaya:"कृपया",
@@ -22,6 +22,7 @@ const consonants = [
 const vowels = [["aa","आ"],["ii","ई"],["ee","ई"],["uu","ऊ"],["oo","ऊ"],["ai","ऐ"],["au","औ"],["a","अ"],["i","इ"],["e","ए"],["u","उ"],["o","ओ"],["R","ऋ"]];
 const signs = {आ:"ा",ई:"ी",ऊ:"ू",ऐ:"ै",औ:"ौ",इ:"ि",ए:"े",उ:"ु",ओ:"ो",ऋ:"ृ",अ:""};
 function transliterateToken(token) {
+ if (/^[A-Z]/.test(token)) return token;
  const lower=token.toLowerCase();
  if(dictionary[lower]) return dictionary[lower];
  let out="", i=0;
