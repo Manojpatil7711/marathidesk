@@ -1,16 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import DraftBuilder from "../../components/DraftBuilder.astro";
-const fields=[
- {key:"officer",label:"प्रति (ग्राम महसूल अधिकारी / तलाठी / तहसील कार्यालय)",placeholder:"कार्यालयाचे नाव व गाव",required:true,rows:2},
- {key:"applicant",label:"अर्जदाराचे नाव",placeholder:"पूर्ण नाव",required:true},
- {key:"address",label:"पत्ता व संपर्क",placeholder:"गाव, तालुका, जिल्हा; संपर्क ऐच्छिक",required:true,rows:2},
- {key:"village",label:"गाव, तालुका, जिल्हा",placeholder:"महसूल गावाचे नाव",required:true},
- {key:"survey",label:"सर्वे / गट क्रमांक व खाते क्रमांक (लागू असल्यास)",placeholder:"अभिलेखावर असलेला क्रमांक; सार्वजनिक संगणकावर अनावश्यक वैयक्तिक माहिती टाळा.",required:true},
- {key:"type",label:"विनंतीचा प्रकार",placeholder:"उदा. वारस नोंदीबाबत चौकशी / फेरफार स्थिती / 7/12 मधील तफावत",required:true},
- {key:"details",label:"संपूर्ण बाब व संदर्भ",placeholder:"फेरफार क्रमांक, दिनांक, आधी केलेल्या अर्जाचा संदर्भ आणि नेमकी अडचण तथ्यांसह लिहा.",required:true,rows:5},
- {key:"attachments",label:"जोडपत्रे",placeholder:"उदा. संबंधित उतारा, अर्ज पावती, आवश्यक पुरावे (कार्यालयाच्या सूचनेनुसार).",rows:3}
-];
+const fields=[{key:"officer",label:"प्रति (ग्राम महसूल अधिकारी / तलाठी / तहसील कार्यालय)",placeholder:"कार्यालयाचे नाव व गाव",required:true,rows:2},{key:"applicant",label:"अर्जदाराचे नाव",placeholder:"पूर्ण नाव",required:true},{key:"address",label:"पत्ता व संपर्क",placeholder:"गाव, तालुका, जिल्हा; संपर्क ऐच्छिक",required:true,rows:2},{key:"village",label:"गाव, तालुका, जिल्हा",placeholder:"महसूल गावाचे नाव",required:true},{key:"survey",label:"सर्वे / गट क्रमांक व खाते क्रमांक (लागू असल्यास)",placeholder:"अभिलेखावर असलेला क्रमांक; सार्वजनिक संगणकावर अनावश्यक वैयक्तिक माहिती टाळा.",required:true},{key:"type",label:"विनंतीचा प्रकार",placeholder:"उदा. वारस नोंदीबाबत चौकशी / फेरफार स्थिती / 7/12 मधील तफावत",required:true},{key:"details",label:"संपूर्ण बाब व संदर्भ",placeholder:"फेरफार क्रमांक, दिनांक, आधी केलेल्या अर्जाचा संदर्भ आणि नेमकी अडचण तथ्यांसह लिहा.",required:true,rows:5},{key:"attachments",label:"जोडपत्रे",placeholder:"उदा. संबंधित उतारा, अर्ज पावती, आवश्यक पुरावे (कार्यालयाच्या सूचनेनुसार).",rows:3},{key:"applicationNo",label:"पूर्वीचा अर्ज / फेरफार क्रमांक (असल्यास)",placeholder:"अर्ज क्रमांक किंवा फेरफार क्रमांक"},{key:"applicationDate",label:"पूर्वीचा अर्ज दिनांक (असल्यास)",type:"date"},{key:"status",label:"सध्याची अर्जस्थिती",type:"select",placeholder:"स्थिती निवडा",options:["प्रलंबित","मंजूर","नामंजूर","माहित नाही"]},{key:"requestedAction",label:"नेमकी अपेक्षित कार्यवाही",placeholder:"उदा. अर्जस्थिती कळवणे / नोंदीतील त्रुटी तपासणे / आवश्यक कागदपत्रांची माहिती देणे",rows:3}];
 const template="प्रति,\n{{officer}}\n\nविषय: जमीन अभिलेख / फेरफार नोंदीबाबत विनंती अर्ज.\n\nमहोदय / महोदया,\n\nमी {{applicant}}, राहणार {{address}}, खालील जमीन अभिलेखाबाबत विनंती सादर करीत आहे.\n\nगाव: {{village}}\nसर्वे / गट / खाते क्रमांक: {{survey}}\nविनंतीचा प्रकार: {{type}}\n\nतपशील: \n{{details}}\n\nजोडपत्रे: {{attachments}}\n\nकृपया संबंधित अभिलेख व कागदपत्रे तपासून लागू नियमांनुसार मार्गदर्शन / कार्यवाही करावी. अर्ज स्वीकारल्याची पोहोच द्यावी.";
 ---
 <Base lang="mr" title="फेरफार चौकशी अर्ज मसुदा | MarathiDesk" description="जमीन फेरफार स्थिती किंवा 7/12 मधील तफावतीबाबत सामान्य मराठी विनंती अर्ज तयार करा.">
