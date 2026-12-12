@@ -21,6 +21,8 @@ function initDraftBuilder(){
     const value=input.value.trim()||"________________";
     text=text.replaceAll("{{"+input.name+"}}",value);
    }
+   text=text.split(String.raw`\n`).join(String.fromCharCode(10));
+   text=text.replace(/\{\{[^{}]+\}\}/g, "").replace(/\n[ \t]*\n(?:[ \t]*\n)+/g, "\n\n").trim();
    output.textContent=text;
    if(copyButton)copyButton.textContent=msg.copy;
   };
