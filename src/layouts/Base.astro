@@ -10,7 +10,7 @@ const canonical = siteUrl ? new URL(localizedPath(lang), siteUrl).toString() : u
 <!doctype html>
 <html lang={lang}>
 <head>
-<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="google-site-verification" content="sofA9qe5XfoR8fmG4Cdw6yjIFCzj_PzeQPLxYTmyHCs" /><meta name="theme-color" content="#101426" />
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="google-site-verification" content="sofA9qe5XfoR8fmG4Cdw6yjIFCzj_PzeQPLxYTmyHCs" /><meta name="monetag" content="2d7f4d9711ef5dae6b766a9991fdae87" /><meta name="theme-color" content="#101426" />
 <title>{title}</title><meta name="description" content={description} /><meta name="robots" content={noIndex ? "noindex,nofollow" : "index,follow,max-image-preview:large"} />
 {canonical && <link rel="canonical" href={canonical} />}
 {siteUrl && locales.map((locale) => <link rel="alternate" hreflang={locale.tag} href={new URL("/" + locale.code + routeSuffix, siteUrl).toString()} />)}
