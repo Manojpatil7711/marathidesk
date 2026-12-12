@@ -18,12 +18,16 @@ const status = document.querySelector("#tool-search-status");
 const empty = document.querySelector("#tool-search-empty");
 const items = [...document.querySelectorAll(".tool-search-item")];
 const categories = [...document.querySelectorAll("[data-tool-category]")];
+function normalizeSearchText(value) {
+ return String(value || "").toLocaleLowerCase().normalize("NFKC").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+}
 function filterTools(value) {
- const query = value.trim().toLocaleLowerCase();
+ const query = normalizeSearchText(value);
+ const terms = query.split(/\s+/).filter(Boolean);
  let visible = 0;
  for (const item of items) {
-  const haystack = (item.textContent + " " + (item.dataset.keywords || "")).toLocaleLowerCase();
-  const match = !query || haystack.includes(query);
+  const haystack = normalizeSearchText(item.textContent + " " + (item.dataset.keywords || ""));
+  const match = terms.length === 0 || terms.every((term) => haystack.includes(term));
   item.hidden = !match;
   if (match) visible++;
  }
