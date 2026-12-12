@@ -4,7 +4,7 @@ const t={"title":"महाराष्ट्र मुद्रांक शु
 ---
 <Base lang="mr" title={title+" | MarathiDesk"} description={t.desc}>
 <section class="hero"><div class="shell"><span class="eyebrow">{t.eyebrow}</span><h1>{t.title}</h1><p>{t.intro}</p><div class="actions"><a class="btn primary" href="#stamp-calc">{t.calc} ↓</a><a class="btn secondary" href="#official-links">{t.links} ↗</a></div></div></section>
-<section class="section" id="stamp-calc" data-error={errorMessage} data-title={t.title} data-copied={t.copied} data-copy-failed={t.copyFailed} data-not-applicable={t.notApplicable}><div class="shell" style="max-width:980px">
+<section class="section" id="stamp-calc" data-error={t.error} data-title={t.title} data-copied={t.copied} data-copy-failed={t.copyFailed} data-not-applicable={t.notApplicable}><div class="shell" style="max-width:980px">
 <div class="usage-panel"><strong>{t.guide}</strong><ol>{t.steps.map(s=><li>{s}</li>)}</ol></div>
 <div class="studio-card"><div class="stamp-fields">
 <label>{t.agreement}<input id="stamp-agreement" type="number" min="1" step="1" placeholder="5000000"/></label>
@@ -29,8 +29,13 @@ const t={"title":"महाराष्ट्र मुद्रांक शु
 .stamp-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.stamp-fields label{display:grid;gap:7px;font-size:13px;font-weight:800;color:#26334b}.stamp-fields input,.stamp-fields select{width:100%;box-sizing:border-box;min-height:48px;padding:12px;border:1px solid #cfd6e2;border-radius:9px;background:#fbfcff;color:#172033;font:inherit}.stamp-fields input:focus,.stamp-fields select:focus{outline:0;border-color:#6d5a9e;box-shadow:0 0 0 3px #6d5a9e20}.field-hint{font-size:12px;line-height:1.7;color:#667085;margin:12px 0}.stamp-results{margin-top:22px;padding:18px;border:1px solid #dfe4ee;border-radius:14px;background:#f7f8fb}.stamp-result-head,.stamp-grand{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px;background:#fff;border:1px solid #e1e5ee;border-radius:10px}.stamp-result-head strong,.stamp-grand strong{font-size:22px;color:#172039;font-variant-numeric:tabular-nums}.stamp-result-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}.stamp-result-grid div{background:#fff;border:1px solid #e1e5ee;border-radius:10px;padding:12px}.stamp-result-grid span{display:block;font-size:11px;color:#68738a}.stamp-result-grid strong{display:block;font-size:15px;color:#172039;margin-top:6px;overflow-wrap:anywhere}.stamp-grand{background:#172039;color:#fff}.stamp-grand strong{color:#fff}.tool-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}.error{font-size:12px;color:#a12d3a}.studio-card{background:#fff;border:1px solid #e3e7ef;border-radius:16px;padding:22px;box-shadow:0 8px 26px #1820330a}@media(max-width:620px){.stamp-fields{grid-template-columns:1fr}.stamp-result-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stamp-result-head,.stamp-grand{align-items:flex-start;flex-direction:column}.studio-card{padding:16px}}
 </style>
 <script>
-const root=document.querySelector("#stamp-calc");\nconst title=root.dataset.title;\nconst errorMessage=root.dataset.error;\nconst copiedMessage=root.dataset.copied;\nconst copyFailedMessage=root.dataset.copyFailed;
-const notApplicable=root.dataset.notApplicable;\nconst $=(id)=>document.getElementById(id);
+const root=document.querySelector("#stamp-calc");
+const title=root.dataset.title;
+const errorMessage=root.dataset.error;
+const copiedMessage=root.dataset.copied;
+const copyFailedMessage=root.dataset.copyFailed;
+const notApplicable=root.dataset.notApplicable;
+const $=(id)=>document.getElementById(id);
 const money=(n)=>new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:0}).format(n);
 let summary="";
 function calculate(){
