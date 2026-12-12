@@ -1,15 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import DraftBuilder from "../../components/DraftBuilder.astro";
-const fields=[
- {key:"officer",label:"प्रति — सक्षम अधिकारी / कार्यालय प्रमुख",placeholder:"पदनाम व कार्यालय",required:true,rows:2},
- {key:"name",label:"कर्मचाऱ्याचे पूर्ण नाव",placeholder:"पूर्ण नाव",required:true},
- {key:"designation",label:"पदनाम, विभाग व कार्यालय",placeholder:"सध्याचे पद व विभाग",required:true,rows:2},
- {key:"employee",label:"कर्मचारी क्रमांक (ऐच्छिक)",placeholder:"आवश्यक असल्यास"},
- {key:"purpose",label:"NOC कोणत्या कारणासाठी हवे आहे?",placeholder:"उदा. पासपोर्ट / उच्च शिक्षण / बाह्य अर्ज — लागू असल्यास",required:true,rows:3},
- {key:"details",label:"संबंधित तपशील",placeholder:"संस्था, पद, अभ्यासक्रम किंवा अर्जाचा संदर्भ; लागू नसल्यास रिकामे ठेवा",rows:3},
- {key:"declaration",label:"घोषणा / अतिरिक्त माहिती",placeholder:"विभागीय नियमांनुसार आवश्यक असल्यास",rows:3}
-];
+const fields=[{key:"officer",label:"प्रति — सक्षम अधिकारी / कार्यालय प्रमुख",placeholder:"पदनाम व कार्यालय",required:true,rows:2},{key:"name",label:"कर्मचाऱ्याचे पूर्ण नाव",placeholder:"पूर्ण नाव",required:true},{key:"designation",label:"पदनाम, विभाग व कार्यालय",placeholder:"सध्याचे पद व विभाग",required:true,rows:2},{key:"employee",label:"कर्मचारी क्रमांक (ऐच्छिक)",placeholder:"आवश्यक असल्यास"},{key:"purpose",label:"NOC कोणत्या कारणासाठी हवे आहे?",placeholder:"उदा. पासपोर्ट / उच्च शिक्षण / बाह्य अर्ज — लागू असल्यास",required:true,rows:3},{key:"details",label:"संबंधित तपशील",placeholder:"संस्था, पद, अभ्यासक्रम किंवा अर्जाचा संदर्भ; लागू नसल्यास रिकामे ठेवा",rows:3},{key:"declaration",label:"घोषणा / अतिरिक्त माहिती",placeholder:"विभागीय नियमांनुसार आवश्यक असल्यास",rows:3},{key:"organization",label:"NOC सादर करावयाची संस्था / प्राधिकरण",placeholder:"संस्था किंवा कार्यालयाचे नाव व पत्ता",rows:2},{key:"requiredBy",label:"NOC आवश्यक दिनांक",type:"date"},{key:"period",label:"NOC लागू असण्याचा कालावधी (लागू असल्यास)",placeholder:"उदा. अभ्यासक्रम / कार्यक्रमाचा कालावधी"}];
 const template="प्रति,\n{{officer}}\n\nविषय: ना हरकत प्रमाणपत्र (NOC) मिळण्याबाबत विनंती.\n\nमहोदय / महोदया,\n\nमी {{name}}, {{designation}} येथे कार्यरत आहे. कर्मचारी क्रमांक (लागू असल्यास): {{employee}}.\n\nमला {{purpose}} या कारणासाठी ना हरकत प्रमाणपत्राची आवश्यकता आहे. संबंधित तपशील: {{details}}.\n\nविभागीय नियम, लागू अटी व सक्षम प्राधिकाऱ्याच्या निर्णयाच्या अधीन राहून माझ्या विनंतीचा विचार करून आवश्यक कार्यवाही करावी.\n\nअतिरिक्त माहिती / घोषणा:\n{{declaration}}\n\nधन्यवाद.";
 ---
 <Base lang="mr" title="सरकारी कर्मचारी NOC अर्ज नमुना | ना हरकत प्रमाणपत्र विनंती | MarathiDesk" description="महाराष्ट्र सरकारी कर्मचाऱ्यांसाठी NOC ना हरकत प्रमाणपत्र मिळवण्याचा सामान्य मराठी विनंती अर्ज तयार करा. विभागीय नियम तपासा.">
