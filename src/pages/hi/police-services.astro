@@ -1,0 +1,17 @@
+---
+import Base from "../../layouts/Base.astro";
+import ToolCard from "../../components/ToolCard.astro";
+const portal="https://citizen.mahapolice.gov.in/Citizen/MH/index.html";
+---
+<Base lang="hi" title="पुलिस सत्यापन और प्रमाणपत्र सेवाएँ | MarathiDesk" description="महाराष्ट्र पुलिस नागरिक पोर्टल पर चरित्र प्रमाणपत्र, किरायेदार, घरेलू सहायक और कर्मचारी सत्यापन सेवाओं के लिए मार्गदर्शन।">
+<section class="hero"><div class="shell"><span class="eyebrow">POLICE CITIZEN SERVICES</span><h1>पुलिस सत्यापन और प्रमाणपत्र सेवाएँ</h1><p>नागरिकों, मकान मालिकों, संस्थाओं और नौकरी के लिए सत्यापन चाहने वाले लोगों को सही आधिकारिक पुलिस सेवा खोजने में सहायता।</p><div class="actions"><a class="btn primary" href={portal} target="_blank" rel="noopener noreferrer">महाराष्ट्र पुलिस नागरिक पोर्टल ↗</a><a class="btn secondary" href="/hi/police">पुलिस विभाग</a></div></div></section>
+<section class="section"><div class="shell"><h2>महत्त्वपूर्ण सत्यापन सेवाएँ</h2><p class="muted" style="margin:8px 0 22px">नीचे दी गई सेवाओं की उपलब्धता महाराष्ट्र पुलिस नागरिक पोर्टल पर जाँचें। पात्रता, शुल्क, दस्तावेज़ और प्रक्रिया नवीनतम आधिकारिक सूचना के अनुसार बदल सकते हैं।</p><div class="grid">
+<ToolCard href={portal} title="पुलिस चरित्र प्रमाणपत्र" description="नौकरी, वीज़ा या अन्य कारणों के लिए चरित्र प्रमाणपत्र — पोर्टल पर पात्र सेवा जाँचें।" icon="shield" label="आधिकारिक सेवा खोलें" external={true}/>
+<ToolCard href={portal} title="किरायेदार / पेइंग गेस्ट सत्यापन" description="किरायेदार या पेइंग गेस्ट की जानकारी दर्ज करने की स्थानीय पुलिस और पोर्टल प्रक्रिया जाँचें।" icon="building" label="आधिकारिक सेवा खोलें" external={true}/>
+<ToolCard href={portal} title="घरेलू सहायक सत्यापन" description="घरेलू सहायक या कामगार सत्यापन के लिए उपलब्ध पुलिस नागरिक सेवा देखें।" icon="checklist" label="आधिकारिक सेवा खोलें" external={true}/>
+<ToolCard href={portal} title="कर्मचारी / सेवक सत्यापन" description="कर्मचारी या सेवक सत्यापन के लिए पोर्टल और स्थानीय पुलिस थाने के निर्देश देखें।" icon="briefcase" label="आधिकारिक सेवा खोलें" external={true}/>
+<ToolCard href={portal} title="कार्यक्रम / जुलूस अनुमति" description="कार्यक्रम, सार्वजनिक सभा, जुलूस या ध्वनि संबंधी अनुमति की लागू आधिकारिक प्रक्रिया खोजें।" icon="file" label="आधिकारिक सेवा खोलें" external={true}/>
+<ToolCard href="/hi/police-complaint" title="लिखित पुलिस शिकायत प्रारूप" description="घटना के तथ्य लिखने के लिए सामान्य आवेदन बनाएँ। यह FIR या NC नहीं है।" icon="police" label="प्रारूप बनाएँ"/>
+</div></div></section>
+<section class="section" style="padding-top:0"><div class="shell"><h2>आवेदन से पहले यह जानकारी तैयार रखें</h2><div class="usage-panel"><ol><li>सेवा का सही प्रकार और आवेदक की भूमिका तय करें।</li><li>आधिकारिक पोर्टल पर वर्तमान दस्तावेज़ सूची, फोटो, पहचान और पते का प्रमाण जाँचें।</li><li>केवल आधिकारिक पोर्टल पर आवश्यक जानकारी भरें; OTP, पासवर्ड या अनावश्यक संवेदनशील जानकारी किसी को न दें।</li><li>आवेदन संख्या और रसीद सुरक्षित रखें। सत्यापन के लिए पुलिस थाने में बुलाए जाने पर आधिकारिक निर्देशों का पालन करें।</li></ol></div><div class="disclaimer-panel"><strong>महत्त्वपूर्ण सूचना:</strong> MarathiDesk महाराष्ट्र पुलिस या सरकार की आधिकारिक वेबसाइट नहीं है। हम पुलिस सत्यापन नहीं करते, प्रमाणपत्र जारी नहीं करते और आवेदन स्वीकार नहीं करते। सेवा की उपलब्धता, स्थानीय अधिकार क्षेत्र, शुल्क, दस्तावेज़ और समय अलग हो सकते हैं। पोर्टल पर सेवा न मिले तो संबंधित पुलिस थाने या आधिकारिक विभाग से संपर्क करें।</div><p class="notice">आधिकारिक स्रोत: Maharashtra Police Citizen Portal. सेवाओं की सूची और शर्तें बदल सकती हैं; अंतिम जानकारी पोर्टल पर देखें।</p></div></section>
+</Base>
