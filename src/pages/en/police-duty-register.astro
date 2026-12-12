@@ -1,7 +1,8 @@
 ---
 import Base from "../../layouts/Base.astro";
+import PoliceDutyPlanner from "../../components/PoliceDutyPlanner.astro";
 ---
-<Base lang="en" title="Police Manpower Availability Calculator (Demo) | MarathiDesk" description="A browser-based demonstration for authorised staffing, available personnel, leave, reserve strength and shift calculations at district and police-station level.">
+<Base lang="en" title="Police Duty Roster, Bandobast Register & Manpower Calculator | MarathiDesk" description="Administrative demo for police daily duty charts, shift attendance, work allocation, relief tracking, charge handover and manpower availability.">
 <section class="studio"><div class="shell">
 <span class="eyebrow">MANPOWER CALCULATION DEMO</span><h1 style="font-size:clamp(30px,5vw,44px);color:#151d32;margin:12px 0">Police Manpower Availability Calculator (Demo)</h1>
 <p class="muted">Review sanctioned and actually available totals. This is not an official duty register or deployment-planning system.</p>
@@ -32,4 +33,5 @@ document.querySelector("#calculate").addEventListener("click",run);document.quer
 <style>
 .planner-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}.planner-grid label{display:grid;gap:7px;font-size:13px;font-weight:800;color:#303a50}.planner-grid input,.planner-grid select,.staff-table input{width:100%;min-width:66px;border:1px solid #dce1ed;border-radius:8px;padding:9px;background:#fbfcff;color:#182033}.table-wrap{overflow-x:auto;margin-top:15px}.staff-table{border-collapse:collapse;width:100%;min-width:740px;font-size:12px}.staff-table th,.staff-table td{border:1px solid #e5e8f0;padding:9px;text-align:left}.staff-table th{background:#f0f2f8}.calc{font-weight:900;color:#51417f}.planner-result{margin-top:18px;padding:16px;border:1px solid #dfe5f2;border-radius:12px;background:#f7f8fc;color:#28334b;line-height:1.7}.planner-result h3{margin:4px 0 8px;font-size:16px}.planner-result p{margin:7px 0}.planner-result ul{margin:8px 0;padding-left:22px}@media(max-width:620px){.planner-grid{grid-template-columns:1fr}}@media print{body *{visibility:hidden!important}.studio-card,.studio-card *{visibility:visible!important}.studio-card{position:absolute;inset:0;width:100%;box-shadow:none;border:0}.tool-row{display:none!important}}
 </style>
+<PoliceDutyPlanner locale="en" />
 </Base>
