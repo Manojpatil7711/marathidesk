@@ -8,7 +8,7 @@ import Base from "../../layouts/Base.astro";
 const value=document.querySelector("#land-value"),unit=document.querySelector("#land-unit"),result=document.querySelector("#land-result"),copy=document.querySelector("#land-copy");
 const toSqM={guntha:101.17141056,acre:4046.8564224,sqft:0.09290304,hectare:10000,sqm:1};
 const labels={"guntha":"गुंठा","acre":"एकड़","sqft":"वर्ग फुट","hectare":"हेक्टेयर","sqm":"वर्ग मीटर"};
-function convert(){const n=Number(value.value);if(value.value.trim()===""||!Number.isFinite(n)||n<0){result.textContent="कृपया शून्य या उससे बड़ी सही संख्या दर्ज करें।";copy.disabled=true;return;}const sqm=n*toSqM[unit.value];const vals=[["गुंठा",sqm/toSqM.guntha],["एकड़",sqm/toSqM.acre],["वर्ग फुट",sqm/toSqM.sqft],["हेक्टेयर",sqm/toSqM.hectare],["वर्ग मीटर",sqm]];result.textContent=vals.map(([k,v])=>k+": "+v.toLocaleString("hi-IN",{maximumFractionDigits:4})).join("\\n");copy.disabled=false;}
+function convert(){const n=Number(value.value);if(value.value.trim()===""||!Number.isFinite(n)||n<0){result.textContent="कृपया शून्य या उससे बड़ी सही संख्या दर्ज करें।";copy.disabled=true;return;}const sqm=n*toSqM[unit.value];const vals=[["गुंठा",sqm/toSqM.guntha],["एकड़",sqm/toSqM.acre],["वर्ग फुट",sqm/toSqM.sqft],["हेक्टेयर",sqm/toSqM.hectare],["वर्ग मीटर",sqm]];result.textContent=vals.map(([k,v])=>k+": "+v.toLocaleString("hi-IN",{maximumFractionDigits:4})).join("\n");copy.disabled=false;}
 value.addEventListener("input",convert);unit.addEventListener("change",convert);copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(result.textContent);copy.textContent="प्रतिलिपि बन गई ✓";}catch{alert("परिणाम चुनकर प्रतिलिपि बनाएँ।");}});convert();
 </script>
 </Base>
