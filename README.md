@@ -15,6 +15,8 @@ MarathiDesk is a Marathi-first, multilingual citizen utility and document platfo
 - npm run build
 
 ## Cloudflare Pages
+- Project: marathidesk.pages.dev
+- Connected GitHub repository: Manojpatil7711/marathidesk (main)
 - Framework preset: Astro
 - Build command: npm run build
 - Build output directory: dist
