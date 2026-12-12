@@ -1,0 +1,54 @@
+---
+import Base from "../../layouts/Base.astro";
+import ToolCard from "../../components/ToolCard.astro";
+---
+<Base lang="mr" title="PDF Tools Online – Merge, Split, Rotate, Extract आणि Image to PDF | MarathiDesk" description="PDF फाइल एकत्र करा, पान वेगळे करा, निवडक पाने काढा, फिरवा आणि JPG/PNG फोटोचे PDF तयार करा. फाइल प्रक्रिया ब्राउझरमध्ये स्थानिक पातळीवर.">
+<section class="hero"><div class="shell"><span class="eyebrow">PRIVATE PDF WORKSPACE</span><h1>PDF कामे एका ठिकाणी करा.</h1><p>PDF एकत्र करा, पाने वेगळी करा, निवडक पाने काढा, पानांची दिशा बदला किंवा फोटोचे PDF बनवा. सुरुवातीला फाइल निवडा आणि आवश्यक टूल वापरा.</p><div class="actions"><a class="btn primary" href="#pdf-workspace">PDF टूल्स उघडा ↓</a><a class="btn secondary" href="/mr/tools">सर्व टूल्स</a></div></div></section>
+<section class="section" id="pdf-workspace"><div class="shell">
+<div class="section-head"><div><h2>PDF TOOLBOX</h2><p class="muted">मोबाइल आणि डेस्कटॉपसाठी सोपी PDF साधने.</p></div></div>
+<div class="pdf-grid">
+<button class="pdf-mode active" data-mode="merge">PDF MERGE <small>अनेक PDF एकत्र</small></button>
+<button class="pdf-mode" data-mode="split">PDF SPLIT <small>प्रत्येक पान वेगळे</small></button>
+<button class="pdf-mode" data-mode="extract">EXTRACT PAGES <small>निवडक पाने काढा</small></button>
+<button class="pdf-mode" data-mode="rotate">ROTATE PDF <small>पानांची दिशा बदला</small></button>
+<button class="pdf-mode" data-mode="image">JPG / PNG TO PDF <small>फोटोचे PDF बनवा</small></button>
+</div>
+<div class="pdf-panel">
+<div class="pdf-panel-head"><div><span class="eyebrow">SELECT TOOL</span><h2 id="pdf-title">PDF MERGE</h2><p id="pdf-help">दोन किंवा अधिक PDF निवडा. निवडलेल्या क्रमाने एक PDF तयार होईल.</p></div><span class="local-badge">LOCAL PROCESSING</span></div>
+<label class="file-label" for="pdf-files" id="file-label">PDF फाइल निवडा (किमान 2)</label>
+<input id="pdf-files" type="file" accept="application/pdf" multiple />
+<div id="page-options" hidden><label for="page-range">पान क्रमांक (उदा. 1, 3-5)</label><input id="page-range" type="text" placeholder="1, 3-5" /><p class="muted small">रिकामे ठेवल्यास सर्व पाने वापरली जातील. पान क्रमांक 1 पासून मोजले जातील.</p></div>
+<div id="rotate-options" hidden><label for="rotate-angle">फिरवण्याचा कोन</label><select id="rotate-angle"><option value="90">90° उजवीकडे</option><option value="180">180°</option><option value="270">90° डावीकडे</option></select></div>
+<button id="pdf-run" class="btn primary pdf-run">PDF तयार करा</button>
+<p id="pdf-status" class="pdf-status" role="status" aria-live="polite">टूल निवडा, फाइल जोडा आणि PDF तयार करा.</p>
+<div class="privacy"><strong>गोपनीयता:</strong> निवडलेली फाइल या ब्राउझरमध्ये प्रक्रिया केली जाते; MarathiDesk सर्व्हरवर अपलोड केली जात नाही. PDF प्रक्रिया करण्यासाठी pdf-lib ही ओपन-सोर्स लायब्ररी jsDelivr CDN वरून लोड होते. त्यामुळे प्रक्रिया सुरू करताना इंटरनेट आवश्यक आहे. संवेदनशील कागदपत्रे वापरण्यापूर्वी ही मर्यादा लक्षात घ्या.</div>
+</div>
+<div class="usage-panel"><strong>वापरण्याची पद्धत</strong><ol><li>वरून योग्य PDF टूल निवडा.</li><li>तुमच्या डिव्हाइसमधून फाइल निवडा.</li><li>पान क्रमांक किंवा फिरवण्याचा कोन आवश्यक असल्यास द्या.</li><li>PDF तयार करा दाबा आणि डाउनलोड पूर्ण झाल्याची खात्री करा.</li></ol></div>
+<div class="disclaimer-panel"><strong>महत्त्वाची मर्यादा:</strong> सध्या Merge, Split, Extract, Rotate आणि JPG/PNG to PDF उपलब्ध आहेत. PDF Compress, OCR, PDF to Word/Excel, eSign आणि पासवर्ड काढणे ही टूल्स अजून उपलब्ध नाहीत. पासवर्ड-संरक्षित किंवा खराब PDF फाइल उघडण्यात अपयश येऊ शकते. मूळ फाइलची प्रत स्वतःकडे ठेवा.</div>
+</div></section>
+<style>
+.pdf-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:18px}.pdf-mode{min-height:94px;border:1px solid #dfe3ee;border-radius:13px;background:#fff;padding:14px 10px;text-align:left;font-weight:900;color:#172039;cursor:pointer}.pdf-mode small{display:block;font-size:11px;font-weight:500;color:#69748a;margin-top:7px}.pdf-mode.active{background:#171d33;color:#fff;border-color:#171d33}.pdf-mode.active small{color:#cbd2e3}.pdf-panel{background:#fff;border:1px solid #e2e6ef;border-radius:18px;padding:24px;box-shadow:0 12px 36px #1b23400b}.pdf-panel-head{display:flex;justify-content:space-between;gap:14px;align-items:start}.pdf-panel h2{font-size:26px;margin:7px 0}.pdf-panel p{line-height:1.7}.local-badge{background:#edf1fa;border-radius:20px;padding:7px 10px;font-size:10px;font-weight:900;white-space:nowrap}.file-label,.pdf-panel label{display:block;font-size:13px;font-weight:800;margin:18px 0 8px}.pdf-panel input[type=file]{width:100%;border:1px dashed #aeb8ce;padding:18px;border-radius:12px;background:#fafbfe}.pdf-panel input[type=text],.pdf-panel select{width:100%;padding:13px;border:1px solid #dce1ed;border-radius:10px;background:#fff}.pdf-run{margin-top:20px}.pdf-status{padding:12px;background:#f2f4f9;border-radius:10px;font-size:13px;color:#303b53;min-height:44px}.small{font-size:12px}.privacy{margin-top:16px;padding:13px;background:#f1f3f8;border-radius:10px;font-size:12px;line-height:1.7;color:#59647a}@media(max-width:800px){.pdf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pdf-panel{padding:16px}.pdf-panel-head{display:block}.local-badge{display:inline-block;margin-top:8px}}
+</style>
+<script>
+const modes = {
+ merge:{title:"PDF MERGE",help:"दोन किंवा अधिक PDF निवडा. निवडलेल्या क्रमाने एक PDF तयार होईल.",accept:"application/pdf",multiple:true,label:"PDF फाइल निवडा (किमान 2)"},
+ split:{title:"PDF SPLIT",help:"एक PDF निवडा. प्रत्येक पान स्वतंत्र PDF म्हणून डाउनलोड होईल.",accept:"application/pdf",multiple:false,label:"एक PDF फाइल निवडा"},
+ extract:{title:"EXTRACT PAGES",help:"एक PDF निवडा आणि काढायचे पान क्रमांक द्या.",accept:"application/pdf",multiple:false,label:"एक PDF फाइल निवडा"},
+ rotate:{title:"ROTATE PDF",help:"एक PDF निवडा आणि सर्व पाने 90°, 180° किंवा 270° फिरवा.",accept:"application/pdf",multiple:false,label:"एक PDF फाइल निवडा"},
+ image:{title:"JPG / PNG TO PDF",help:"एक किंवा अधिक JPG/PNG फोटो निवडा. प्रत्येक फोटो स्वतंत्र पानावर बसेल.",accept:"image/jpeg,image/png,image/webp",multiple:true,label:"फोटो निवडा (JPG / PNG / WebP)"}
+};
+let mode="merge";
+const files=document.querySelector("#pdf-files"), status=document.querySelector("#pdf-status");
+function setMode(next){mode=next;const cfg=modes[mode];document.querySelectorAll(".pdf-mode").forEach(b=>b.classList.toggle("active",b.dataset.mode===mode));document.querySelector("#pdf-title").textContent=cfg.title;document.querySelector("#pdf-help").textContent=cfg.help;document.querySelector("#file-label").textContent=cfg.label;files.accept=cfg.accept;files.multiple=cfg.multiple;files.value="";document.querySelector("#page-options").hidden=!(mode==="extract");document.querySelector("#rotate-options").hidden=!(mode==="rotate");status.textContent="फाइल निवडा आणि PDF तयार करा.";}
+document.querySelectorAll(".pdf-mode").forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.mode)));
+function download(bytes,name){const blob=new Blob([bytes],{type:"application/pdf"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);}
+function parsePages(raw,total){if(!raw.trim())return Array.from({length:total},(_,i)=>i);const found=new Set();for(const part of raw.split(",")){const bits=part.trim().split("-").map(Number);if(bits.some(n=>!Number.isInteger(n))||bits.length>2)throw new Error("पान क्रमांक योग्य द्या. उदाहरण: 1, 3-5");const start=bits[0],end=bits.length===2?bits[1]:start;if(start<1||end<start||end>total)throw new Error("दिलेला पान क्रमांक PDF मधील पानांच्या मर्यादेत नाही.");for(let n=start;n<=end;n++)found.add(n-1);}return [...found].sort((a,b)=>a-b);}
+async function run(){const selected=[...files.files];if(!selected.length){status.textContent="कृपया फाइल निवडा.";return;}if(mode==="merge"&&selected.length<2){status.textContent="Merge साठी किमान दोन PDF निवडा.";return;}const button=document.querySelector("#pdf-run");button.disabled=true;button.textContent="प्रक्रिया सुरू आहे…";status.textContent="फाइल प्रक्रिया सुरू आहे. कृपया थांबा.";try{const {PDFDocument,degrees}=await import("https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/+esm");
+if(mode==="merge"){const out=await PDFDocument.create();for(const file of selected){const src=await PDFDocument.load(await file.arrayBuffer());const pages=await out.copyPages(src,src.getPageIndices());pages.forEach(p=>out.addPage(p));}download(await out.save(),"marathidesk-merged.pdf");status.textContent="PDF एकत्र झाला. डाउनलोड सुरू झाले.";}
+else if(mode==="split"||mode==="extract"){const src=await PDFDocument.load(await selected[0].arrayBuffer());const indices=mode==="split"?src.getPageIndices():parsePages(document.querySelector("#page-range").value,src.getPageCount());for(let i=0;i<indices.length;i++){const out=await PDFDocument.create();const [page]=await out.copyPages(src,[indices[i]]);out.addPage(page);download(await out.save(),(mode==="split"?"page-":"extracted-page-")+(indices[i]+1)+".pdf");}status.textContent=indices.length+" स्वतंत्र PDF फाइल तयार झाल्या. डाउनलोड सुरू झाले.";}
+else if(mode==="rotate"){const src=await PDFDocument.load(await selected[0].arrayBuffer());const angle=Number(document.querySelector("#rotate-angle").value);src.getPages().forEach(page=>page.setRotation(degrees((page.getRotation().angle+angle)%360)));download(await src.save(),"marathidesk-rotated.pdf");status.textContent="PDF फिरवला. डाउनलोड सुरू झाले.";}
+else if(mode==="image"){const out=await PDFDocument.create();for(const file of selected){let bytes=new Uint8Array(await file.arrayBuffer()),type=file.type;if(type==="image/webp"){const bitmap=await createImageBitmap(file);const canvas=document.createElement("canvas");canvas.width=bitmap.width;canvas.height=bitmap.height;canvas.getContext("2d").drawImage(bitmap,0,0);const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));bytes=new Uint8Array(await blob.arrayBuffer());type="image/png";bitmap.close();}const img=type==="image/png"?await out.embedPng(bytes):await out.embedJpg(bytes);const page=out.addPage([595.28,841.89]);const scale=Math.min(555/img.width,801/img.height);const w=img.width*scale,h=img.height*scale;page.drawImage(img,{x:(595.28-w)/2,y:(841.89-h)/2,width:w,height:h});}download(await out.save(),"images-to-pdf.pdf");status.textContent="फोटोचे PDF तयार झाले. डाउनलोड सुरू झाले.";}
+}catch(error){status.textContent="प्रक्रिया पूर्ण झाली नाही: "+(error?.message||"अज्ञात त्रुटी")+". दुसरी फाइल वापरून पाहा किंवा PDF तपासा.";}finally{button.disabled=false;button.textContent="PDF तयार करा";}}
+document.querySelector("#pdf-run").addEventListener("click",run);
+</script>
+</Base>
