@@ -22,25 +22,28 @@ const consonants = [
 const vowels = [["aa","आ"],["ii","ई"],["ee","ई"],["uu","ऊ"],["oo","ऊ"],["ai","ऐ"],["au","औ"],["a","अ"],["i","इ"],["e","ए"],["u","उ"],["o","ओ"],["R","ऋ"]];
 const signs = {आ:"ा",ई:"ी",ऊ:"ू",ऐ:"ै",औ:"ौ",इ:"ि",ए:"े",उ:"ु",ओ:"ो",ऋ:"ृ",अ:""};
 function transliterateToken(token) {
- if (/^[A-Z]/.test(token)) return token;
- const lower=token.toLowerCase();
- if(dictionary[lower]) return dictionary[lower];
+ const trailing = token.match(/[.,!?;:।]+$/)?.[0] || "";
+ const word = trailing ? token.slice(0, -trailing.length) : token;
+ if (/^[A-Z0-9]{2,}$/.test(word)) return token;
+ const lower=word.toLowerCase();
+ if(dictionary[lower]) return dictionary[lower] + trailing;
+ const source = /^[A-Z][a-z]/.test(word) ? lower : word;
  let out="", i=0;
- while(i<token.length){
-   const rest=token.slice(i);
+ while(i<source.length){
+   const rest=source.slice(i);
    const c=consonants.find(([key])=>rest.startsWith(key));
    if(c){
      out+=c[1]; i+=c[0].length;
-     const v=vowels.find(([key])=>token.slice(i).startsWith(key));
+     const v=vowels.find(([key])=>source.slice(i).startsWith(key));
      if(v){out+=signs[v[1]];i+=v[0].length;}
      else out+="्";
      continue;
    }
    const v=vowels.find(([key])=>rest.startsWith(key));
    if(v){out+=v[1];i+=v[0].length;continue;}
-   out+=token[i];i++;
+   out+=source[i];i++;
  }
- return out.replace(/्$/,"");
+ return out.replace(/्$/,"") + trailing;
 }
 function convertRoman(value){return value.split(/(\s+)/).map(part=>/^\s+$/.test(part)?part:transliterateToken(part)).join("");}
 export default function initTypingStudio(){
@@ -61,8 +64,7 @@ export default function initTypingStudio(){
  redoButton.addEventListener("click",()=>{if(historyIndex<history.length-1)restore(historyIndex+1);});
  document.querySelector("#clean").addEventListener("click",()=>{
    if(!editor.value.trim())return;
-   const digits={"0":"०","1":"१","2":"२","3":"३","4":"४","5":"५","6":"६","7":"७","8":"८","9":"९"};
-   const cleaned=editor.value.replace(/\r\n?/g,"\n").replace(/[ \t]*\n+[ \t]*/g," ").replace(/[ \t]{2,}/g," ").replace(/\s+([,.;:!?।])/g,"$1").replace(/[0-9]/g,d=>digits[d]).trim();
+   const cleaned=editor.value.replace(/\r\n?/g,"\n").split("\n").map(line=>line.replace(/[ \t]{2,}/g," ").replace(/[ \t]+([,.;:!?।])/g,"$1").trim()).join("\n").replace(/\n{3,}/g,"\n\n");
    if(cleaned!==editor.value){editor.value=cleaned;remember();updateCount();}
  });
  language.addEventListener("change",()=>{editor.lang=language.value;editor.focus();});
