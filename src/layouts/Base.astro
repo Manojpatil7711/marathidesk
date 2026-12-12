@@ -2,13 +2,19 @@
 const { title = "MarathiDesk", description = "Marathi, Hindi and English typing and useful digital tools.", lang = "mr", noIndex = !import.meta.env.PUBLIC_SITE_URL } = Astro.props;
 const siteUrl = import.meta.env.PUBLIC_SITE_URL?.replace(/\/$/, "");
 const canonical = siteUrl ? new URL(Astro.url.pathname, siteUrl).toString() : undefined;
+const routeSuffix = Astro.url.pathname.replace(/^\/(mr|hi|en)(?=\/|$)/, "") || "/";
+const locales = [{ code: "mr", tag: "mr-IN" }, { code: "hi", tag: "hi-IN" }, { code: "en", tag: "en-IN" }];
 ---
 <!doctype html>
 <html lang={lang}>
 <head>
 <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="theme-color" content="#101426" />
 <title>{title}</title><meta name="description" content={description} /><meta name="robots" content={noIndex ? "noindex,nofollow" : "index,follow,max-image-preview:large"} />
-{canonical && <link rel="canonical" href={canonical} />}<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+{canonical && <link rel="canonical" href={canonical} />}
+{siteUrl && locales.map((locale) => <link rel="alternate" hreflang={locale.tag} href={new URL("/" + locale.code + routeSuffix, siteUrl).toString()} />)}
+{siteUrl && <link rel="alternate" hreflang="x-default" href={new URL("/mr" + routeSuffix, siteUrl).toString()} />}
+<meta property="og:type" content="website" /><meta property="og:title" content={title} /><meta property="og:description" content={description} />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" /><slot name="head" />
 <style is:global>
