@@ -41,7 +41,7 @@ import Base from "../../layouts/Base.astro";
 </div></section>
 <script>
 const f=document.querySelector("#law-filter"),q=document.querySelector("#law-query"),items=[...document.querySelectorAll(".law-item")],c=document.querySelector("#law-count");
-function apply(){let shown=0;for(const el of items){const query=q.value.trim().toLowerCase();const ok=(f.value==="ALL"||el.dataset.law===f.value)&&(!query||el.dataset.section.includes(query)||el.dataset.search.includes(query)||el.dataset.law.toLowerCase().includes(query));el.hidden=!ok;if(ok)shown++;}c.textContent=shown+" धारा प्रविष्टियाँ दिखाई जा रही हैं।;}
+function apply(){let shown=0;for(const el of items){const query=q.value.trim().toLowerCase();const ok=(f.value==="ALL"||el.dataset.law===f.value)&&(!query||el.dataset.section.includes(query)||el.dataset.search.includes(query)||el.dataset.law.toLowerCase().includes(query));el.hidden=!ok;if(ok)shown++;}c.textContent=shown+" धारा प्रविष्टियाँ दिखाई जा रही हैं।";}
 f.addEventListener("change",apply);q.addEventListener("input",apply);apply();
 </script>
 <style>
