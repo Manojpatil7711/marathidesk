@@ -49,19 +49,32 @@ export default function initTypingStudio(){
  editor.dataset.ready="1";
  const counter=document.querySelector("#counter"), language=document.querySelector("#writing-language");
  const roman=document.querySelector("#roman-input"), preview=document.querySelector("#roman-preview");
+ const undoButton=document.querySelector("#undo"),redoButton=document.querySelector("#redo");
+ const history=[editor.value];let historyIndex=0;
+ const syncHistoryButtons=()=>{undoButton.disabled=historyIndex<=0;redoButton.disabled=historyIndex>=history.length-1;};
+ const remember=()=>{if(history[historyIndex]===editor.value)return;history.splice(historyIndex+1);history.push(editor.value);if(history.length>101)history.shift();historyIndex=history.length-1;syncHistoryButtons();};
+ const restore=(index)=>{historyIndex=index;editor.value=history[historyIndex];editor.focus();updateCount();syncHistoryButtons();};
  const updateCount=()=>{const value=editor.value.trim(),words=value?value.split(/\s+/u).length:0,chars=[...editor.value].length;counter.textContent=words+" शब्द · "+chars+" अक्षरे";};
  const updatePreview=()=>{preview.textContent=roman.value?convertRoman(roman.value):"नमस्कार";};
- editor.addEventListener("input",updateCount);
+ editor.addEventListener("input",()=>{remember();updateCount();});
+ undoButton.addEventListener("click",()=>{if(historyIndex>0)restore(historyIndex-1);});
+ redoButton.addEventListener("click",()=>{if(historyIndex<history.length-1)restore(historyIndex+1);});
+ document.querySelector("#clean").addEventListener("click",()=>{
+   if(!editor.value.trim())return;
+   const digits={"0":"०","1":"१","2":"२","3":"३","4":"४","5":"५","6":"६","7":"७","8":"८","9":"९"};
+   const cleaned=editor.value.replace(/\\r\\n?/g,"\\n").replace(/[ \\t]*\\n+[ \\t]*/g," ").replace(/[ \\t]{2,}/g," ").replace(/\\s+([,.;:!?।])/g,"$1").replace(/[0-9]/g,d=>digits[d]).trim();
+   if(cleaned!==editor.value){editor.value=cleaned;remember();updateCount();}
+ });
  language.addEventListener("change",()=>{editor.lang=language.value;editor.focus();});
  roman.addEventListener("input",updatePreview);
  document.querySelector("#roman-insert").addEventListener("click",()=>{
    if(!roman.value.trim()) return;
    const start=editor.selectionStart,end=editor.selectionEnd;
    const converted=convertRoman(roman.value);
-   editor.setRangeText(converted,start,end,"end");editor.focus();updateCount();
+   editor.setRangeText(converted,start,end,"end");remember();editor.focus();updateCount();
  });
  document.querySelector("#roman-clear").addEventListener("click",()=>{roman.value="";updatePreview();roman.focus();});
- document.querySelector("#clear").addEventListener("click",()=>{if(editor.value&&confirm("संपूर्ण मजकूर साफ करायचा आहे का?")){editor.value="";updateCount();editor.focus();}});
+ document.querySelector("#clear").addEventListener("click",()=>{if(editor.value&&confirm("संपूर्ण मजकूर साफ करायचा आहे का?")){editor.value="";remember();updateCount();editor.focus();}});
  document.querySelector("#copy").addEventListener("click",async()=>{if(!editor.value){alert("कॉपी करण्यासाठी मजकूर लिहा.");return;}try{await navigator.clipboard.writeText(editor.value);document.querySelector("#copy").textContent="कॉपी झाले ✓";}catch{editor.select();alert("मजकूर निवडला आहे. Copy वापरा.");}});
  updateCount();updatePreview();
 }
