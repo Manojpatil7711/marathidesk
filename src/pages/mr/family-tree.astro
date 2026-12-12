@@ -1,0 +1,9 @@
+---
+import Base from "../../layouts/Base.astro";
+import DraftBuilder from "../../components/DraftBuilder.astro";
+const fields=[{"key":"applicant","label":"माहिती देणाऱ्याचे पूर्ण नाव","placeholder":"","required":true},{"key":"address","label":"पत्ता","placeholder":"प्रत्येक ओळीत: नाव — नाते — ऐच्छिक नोंद","required":true},{"key":"root","label":"कुटुंबातील मूळ व्यक्ती / पूर्वज","placeholder":"","required":true},{"key":"relations","label":"कुटुंबातील सदस्य व नातेसंबंध","placeholder":"ठिकाण","required":true,"rows":5},{"key":"purpose","label":"वंशावळ तयार करण्याचा उद्देश","placeholder":"","required":false,"rows":2},{"key":"records","label":"आधारभूत कागदपत्रे / नोंदी","placeholder":"","required":false,"type":"date"},{"key":"date","label":"दिनांक","placeholder":"","required":false},{"key":"place","label":"ठिकाण","placeholder":"","required":false}];
+const template="कुटुंब वृक्ष / वंशावळ — प्राथमिक मसुदा\n\nमाहिती देणाऱ्याचे पूर्ण नाव: {{applicant}}\nपत्ता: {{address}}\nकुटुंबातील मूळ व्यक्ती / पूर्वज: {{root}}\n\nकुटुंबातील सदस्य व नातेसंबंध:\n{{relations}}\n\nवंशावळ तयार करण्याचा उद्देश: {{purpose}}\nआधारभूत कागदपत्रे / नोंदी: {{records}}\n\nही माहिती उपलब्ध कौटुंबिक माहितीनुसार तयार केली आहे. प्रत्येक नाते व नोंद अधिकृत अभिलेखांवरून पडताळा.\n\nदिनांक: {{date}}\nठिकाण: {{place}}\nमाहिती देणाऱ्याची सही: __________________";
+---
+<Base lang="mr" title="वंशावळ / कुटुंब वृक्ष मसुदा जनरेटर | MarathiDesk" description="कुटुंबातील सदस्य व नातेसंबंधांची प्राथमिक यादी तयार करा.">
+<DraftBuilder title="वंशावळ / कुटुंब वृक्ष मसुदा जनरेटर" subtitle="कुटुंबातील सदस्य व नातेसंबंधांची प्राथमिक यादी तयार करा." fields={fields} template={template} locale="mr" notice="गाव, तालुका, जिल्हा"/>
+</Base>

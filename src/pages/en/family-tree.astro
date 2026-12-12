@@ -1,0 +1,9 @@
+---
+import Base from "../../layouts/Base.astro";
+import DraftBuilder from "../../components/DraftBuilder.astro";
+const fields=[{"key":"applicant","label":"Name of person providing information","placeholder":"","required":true},{"key":"address","label":"Address","placeholder":"One per line: name — relationship — optional status","required":true},{"key":"root","label":"Earliest known ancestor / person","placeholder":"","required":true},{"key":"relations","label":"Family members and relationships","placeholder":"Place","required":true,"rows":5},{"key":"purpose","label":"Purpose of family tree","placeholder":"","required":false,"rows":2},{"key":"records","label":"Supporting documents / records","placeholder":"","required":false,"type":"date"},{"key":"date","label":"Date","placeholder":"","required":false},{"key":"place","label":"Place","placeholder":"","required":false}];
+const template="FAMILY TREE / GENEALOGY — PRELIMINARY DRAFT\n\nName of person providing information: {{applicant}}\nAddress: {{address}}\nEarliest known ancestor / person: {{root}}\n\nFamily members and relationships:\n{{relations}}\n\nPurpose of family tree: {{purpose}}\nSupporting documents / records: {{records}}\n\nThis information is based on available family details. Verify every relationship and record against official records.\n\nDate: {{date}}\nPlace: {{place}}\nSignature: __________________";
+---
+<Base lang="en" title="Family Tree / Genealogy Draft Generator | MarathiDesk" description="Prepare a preliminary list of family members and relationships.">
+<DraftBuilder title="Family Tree / Genealogy Draft Generator" subtitle="Prepare a preliminary list of family members and relationships." fields={fields} template={template} locale="en" notice="Village, taluka, district"/>
+</Base>

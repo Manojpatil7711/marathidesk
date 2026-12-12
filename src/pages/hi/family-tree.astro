@@ -1,0 +1,9 @@
+---
+import Base from "../../layouts/Base.astro";
+import DraftBuilder from "../../components/DraftBuilder.astro";
+const fields=[{"key":"applicant","label":"जानकारी देने वाले का पूरा नाम","placeholder":"","required":true},{"key":"address","label":"पता","placeholder":"हर पंक्ति में: नाम — रिश्ता — वैकल्पिक स्थिति","required":true},{"key":"root","label":"परिवार के मूल पूर्वज / व्यक्ति","placeholder":"","required":true},{"key":"relations","label":"परिवार के सदस्य और रिश्ते","placeholder":"स्थान","required":true,"rows":5},{"key":"purpose","label":"वंशावली का उद्देश्य","placeholder":"","required":false,"rows":2},{"key":"records","label":"आधार दस्तावेज़ / रिकॉर्ड","placeholder":"","required":false,"type":"date"},{"key":"date","label":"दिनांक","placeholder":"","required":false},{"key":"place","label":"स्थान","placeholder":"","required":false}];
+const template="परिवार वृक्ष / वंशावली — प्रारंभिक प्रारूप\n\nजानकारी देने वाले का पूरा नाम: {{applicant}}\nपता: {{address}}\nपरिवार के मूल पूर्वज / व्यक्ति: {{root}}\n\nपरिवार के सदस्य और रिश्ते:\n{{relations}}\n\nवंशावली का उद्देश्य: {{purpose}}\nआधार दस्तावेज़ / रिकॉर्ड: {{records}}\n\nयह जानकारी उपलब्ध पारिवारिक विवरण के आधार पर है। हर रिश्ता और रिकॉर्ड आधिकारिक अभिलेखों से सत्यापित करें।\n\nदिनांक: {{date}}\nस्थान: {{place}}\nSignature: __________________";
+---
+<Base lang="hi" title="वंशावली / परिवार वृक्ष प्रारूप जनरेटर | MarathiDesk" description="परिवार के सदस्यों और रिश्तों की प्रारंभिक सूची बनाएँ।">
+<DraftBuilder title="वंशावली / परिवार वृक्ष प्रारूप जनरेटर" subtitle="परिवार के सदस्यों और रिश्तों की प्रारंभिक सूची बनाएँ।" fields={fields} template={template} locale="hi" notice="गाँव, तहसील, जिला"/>
+</Base>
