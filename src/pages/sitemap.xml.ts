@@ -1,9 +1,13 @@
 import type { APIRoute } from "astro";
 
-// Do not publish preview-host URLs as canonical sitemap entries.
-// Set PUBLIC_SITE_URL to the final verified custom domain before enabling indexing.
+// Production uses the stable Pages hostname until a custom domain is selected.
+// Preview deployments intentionally keep this unset and remain noindex.
 const siteUrl = import.meta.env.PUBLIC_SITE_URL?.replace(/\/$/, "");
-const locales = ["mr", "hi", "en"];
+const locales = [
+  { code: "mr", hreflang: "mr-IN" },
+  { code: "hi", hreflang: "hi-IN" },
+  { code: "en", hreflang: "en-IN" }
+];
 const slugs = [
   "", "about", "bonafide-application", "case-brief", "case-study",
   "charge-handover", "contact", "correction-policy", "crime-guide",
@@ -20,15 +24,28 @@ const slugs = [
   "witness-notes", "pdf-tools"
 ];
 
-const paths = siteUrl
-  ? ["/", ...locales.flatMap((locale) =>
-      slugs.map((slug) => slug ? `/${locale}/${slug}` : `/${locale}/`)
-    )]
-  : [];
+const xmlEscape = (value: string) =>
+  value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+
+const localizedPath = (locale: string, slug: string) =>
+  slug ? `/${locale}/${slug}` : `/${locale}/`;
+
+const entries = locales.flatMap((locale) =>
+  slugs.map((slug) => {
+    const path = localizedPath(locale.code, slug);
+    const alternates = locales.map((alternate) =>
+      `<xhtml:link rel="alternate" hreflang="${alternate.hreflang}" href="${xmlEscape(siteUrl + localizedPath(alternate.code, slug))}"/>`
+    ).join("");
+    const defaultAlternate = `<xhtml:link rel="alternate" hreflang="x-default" href="${xmlEscape(siteUrl + localizedPath("mr", slug))}"/>`;
+    return `<url><loc>${xmlEscape(siteUrl + path)}</loc>${alternates}${defaultAlternate}</url>`;
+  })
+);
 
 export const GET: APIRoute = () => {
-  const urls = paths.map((path) => `<url><loc>${siteUrl}${path}</loc></url>`).join("");
-  const body = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>`;
+  const body = siteUrl
+    ? `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${entries.join("")}</urlset>`
+    : `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>`;
+
   return new Response(body, {
     headers: { "Content-Type": "application/xml; charset=utf-8" }
   });
