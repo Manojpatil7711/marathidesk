@@ -77,4 +77,22 @@ if (readFileSync(verificationPath, "utf8").trim() !== "google-site-verification:
   fail("Google Search Console verification file has unexpected content.");
 }
 
+for (const locale of ["mr", "hi", "en"]) {
+  const directorySource = readFileSync(path.resolve("src", "pages", locale, "tools.astro"), "utf8");
+  if (!directorySource.includes("function normalizeSearchText") || !directorySource.includes("terms.every")) {
+    fail(`Tool directory search is missing Unicode-aware all-term matching for /${locale}/tools.`);
+  }
+  if (!directorySource.includes("tool-search-empty") || !directorySource.includes("tool-search-status")) {
+    fail(`Tool directory search feedback is missing for /${locale}/tools.`);
+  }
+}
+const marathiDirectory = readFileSync(path.resolve("src", "pages", "mr", "tools.astro"), "utf8");
+for (const keyword of ["police takrar arj in marathi", "jamin mojni calculator marathi", "satbara hissa calculator", "marathi typing online", "rti application marathi format"]) {
+  if (!marathiDirectory.includes(keyword)) fail(`Missing priority Marathi search keyword: ${keyword}`);
+}
+for (const locale of ["hi", "en"]) {
+  const directorySource = readFileSync(path.resolve("src", "pages", locale, "tools.astro"), "utf8");
+  if (!directorySource.includes("romanMarathiAliases")) fail(`Roman Marathi search aliases are missing from /${locale}/tools.`);
+}
+
 console.log(`Build verification passed: ${localizedHtml.length} localized pages, ${noindexUrls.length} noindex pages excluded, ${locs.length} sitemap URLs, canonical/hreflang/robots and Google verification checks passed.`);
