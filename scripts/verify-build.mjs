@@ -23,7 +23,8 @@ for (const locale of ["mr", "hi", "en"]) {
   if (!existsSync(localeDir)) fail(`Missing locale output: ${locale}`);
   for (const file of collectHtml(localeDir)) {
     const relative = path.relative(dist, file).split(path.sep).join("/");
-    const urlPath = "/" + relative.replace(/index\.html$/, "");
+    const parts = relative.split("/");
+    const urlPath = parts.length === 2 ? `/${parts[0]}/` : `/${parts.slice(0, -1).join("/")}`;
     expectedUrls.push(siteUrl + urlPath);
     localizedHtml.push({ file, url: siteUrl + urlPath });
   }
