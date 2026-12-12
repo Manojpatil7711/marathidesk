@@ -1,0 +1,35 @@
+---
+const { href, title, description, icon = "document", label = "टूल उघडा", external = false, featured = false } = Astro.props;
+---
+<a class:list={["tool-card", { featured }]} href={href} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined}>
+  <span class="tool-logo" aria-hidden="true">
+    {icon === "police" && <svg viewBox="0 0 48 48"><path d="M24 4 39 10v11c0 10-6 17-15 23C15 38 9 31 9 21V10L24 4Z"/><path d="m17 24 5 5 10-11"/><path d="M18 13h12"/></svg>}
+    {icon === "file" && <svg viewBox="0 0 48 48"><path d="M13 5h15l9 9v29H13z"/><path d="M28 5v10h9M19 24h12M19 31h12M19 17h4"/></svg>}
+    {icon === "phone" && <svg viewBox="0 0 48 48"><rect x="13" y="4" width="22" height="40" rx="4"/><path d="M19 10h10M21 37h6"/><path d="m18 24 4 4 8-9"/></svg>}
+    {icon === "shield" && <svg viewBox="0 0 48 48"><path d="M24 4 40 10v12c0 9-6 16-16 22C14 38 8 31 8 22V10L24 4Z"/><path d="M17 24h14M24 17v14"/></svg>}
+    {icon === "briefcase" && <svg viewBox="0 0 48 48"><rect x="5" y="14" width="38" height="28" rx="4"/><path d="M17 14V9h14v5M5 25h38M20 25v5h8v-5"/></svg>}
+    {icon === "scale" && <svg viewBox="0 0 48 48"><path d="M24 6v35M12 13h24M8 41h32"/><path d="m12 13-8 15h16L12 13ZM36 13l-8 15h16l-8-15Z"/></svg>}
+    {icon === "land" && <svg viewBox="0 0 48 48"><path d="m6 13 13-7 11 7 12-6v28l-12 7-11-7-13 7V13Z"/><path d="m19 6 0 29M30 13v29M11 18h4M34 20h4"/></svg>}
+    {icon === "keyboard" && <svg viewBox="0 0 48 48"><rect x="4" y="10" width="40" height="28" rx="5"/><path d="M11 18h2m6 0h2m6 0h2m6 0h2M11 25h2m6 0h2m6 0h2m6 0h2M16 32h16"/></svg>}
+    {icon === "school" && <svg viewBox="0 0 48 48"><path d="m4 18 20-12 20 12-20 12L4 18Z"/><path d="M12 23v12c7 6 17 6 24 0V23M44 18v14"/></svg>}
+    {icon === "calculator" && <svg viewBox="0 0 48 48"><rect x="9" y="4" width="30" height="40" rx="4"/><rect x="15" y="10" width="18" height="8" rx="1"/><path d="M16 25h3m5 0h3m5 0h1M16 33h3m5 0h3m5 0h1"/></svg>}
+    {icon === "search" && <svg viewBox="0 0 48 48"><circle cx="21" cy="21" r="13"/><path d="m31 31 11 11M15 21h12M21 15v12"/></svg>}
+    {icon === "document" && <svg viewBox="0 0 48 48"><path d="M11 5h18l9 9v29H11z"/><path d="M29 5v10h9M18 24h13M18 31h13M18 17h5"/></svg>}
+    {icon === "checklist" && <svg viewBox="0 0 48 48"><rect x="9" y="5" width="30" height="38" rx="3"/><path d="m15 17 3 3 5-6M27 18h6M15 29l3 3 5-6M27 30h6"/></svg>}
+    {icon === "court" && <svg viewBox="0 0 48 48"><path d="m24 5 20 10H4L24 5ZM7 19h34M9 40h30M13 19v18m11-18v18m11-18v18"/></svg>}
+    {icon === "building" && <svg viewBox="0 0 48 48"><path d="M7 43V8l17-4 17 4v35M3 43h42M15 15h5m8 0h5M15 24h5m8 0h5M20 43V32h8v11"/></svg>}
+  </span>
+  <span class="tool-card-copy"><strong class="tool-card-title">{title}</strong><span class="tool-card-description">{description}</span><span class="tool-card-link">{label} →</span></span>
+</a>
+<style>
+.tool-card{display:flex;gap:16px;align-items:flex-start;min-height:154px;background:#fff;border:1px solid #e5e8f1;border-radius:18px;padding:21px;box-shadow:0 9px 28px #1b23400a;transition:transform .18s,border-color .18s,box-shadow .18s}
+.tool-card:hover{transform:translateY(-3px);border-color:#a5bce8;box-shadow:0 15px 34px #1b234012}
+.tool-logo{width:58px;height:58px;flex:0 0 58px;border-radius:17px;background:linear-gradient(145deg,#edf3ff,#eee8fb);display:grid;place-items:center;color:#3f477c;border:1px solid #dfe5f5}
+.tool-logo svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tool-card-copy{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.tool-card-title{font-size:15px;font-weight:900;line-height:1.45;letter-spacing:.1px;color:#141b30;text-transform:uppercase}
+.tool-card-description{font-size:13px;line-height:1.7;color:#657087;margin-top:6px}
+.tool-card-link{font-size:12px;font-weight:900;color:#51417f;margin-top:12px}
+.tool-card.featured{border-color:#c9d5f0;background:linear-gradient(140deg,#fff,#f7f8ff)}
+@media(max-width:760px){.tool-card{min-height:0;padding:17px}.tool-logo{width:52px;height:52px;flex-basis:52px;border-radius:15px}}
+</style>
