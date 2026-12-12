@@ -2,21 +2,22 @@
 import Base from "../../layouts/Base.astro";
 import ToolCard from "../../components/ToolCard.astro";
 ---
-<Base lang="mr" title="सर्व महत्त्वाची सरकारी कामकाज व मराठी डिजिटल टूल्स | MarathiDesk" description="पोलीस अर्ज, हरवलेली कागदपत्रे, रजा अर्ज, जमीन मोजणी आणि मराठी टायपिंगसाठी वापरण्यास तयार टूल्स.">
-<section class="hero"><div class="shell"><span class="eyebrow">MARATHIDESK TOOL CENTRE</span><h1>सर्व महत्त्वाची साधने</h1><p>काम निवडा, आवश्यक माहिती भरा आणि तयार मसुदा किंवा गणिती निकाल मिळवा.</p><div class="actions"><a class="btn primary" href="#tools">टूल्स उघडा ↓</a></div></div></section>
-<section class="section" id="tools"><div class="shell"><div class="section-head"><div><h2>तयार वापरता येणारी टूल्स</h2><p class="muted">प्रत्येक टूलमध्ये वापरण्याची पद्धत आणि मर्यादा दिल्या आहेत.</p></div></div><div class="grid">
-<ToolCard href="/mr/pdf-tools" title="PDF TOOLBOX — MERGE / SPLIT / ROTATE" description="PDF एकत्र करा, पाने वेगळी करा, निवडक पाने काढा आणि फोटोचे PDF बनवा." icon="file" label="PDF टूल्स उघडा" featured={true} />
-<ToolCard href="/mr/police-complaint" title="पोलीस तक्रार अर्ज जनरेटर" description="घटनेची माहिती भरून सामान्य लेखी अर्ज तयार करा. Copy / PDF उपलब्ध." icon="police" label="टूल वापरा" />
-<ToolCard href="/mr/lost-docs" title="हरवलेली कागदपत्रे अर्ज" description="वस्तू, हरवण्याची वेळ व ठिकाण भरून माहिती अर्ज तयार करा." icon="file" label="टूल वापरा" />
-<ToolCard href="/mr/leave-application" title="रजा अर्ज जनरेटर" description="अधिकारी, कार्यालय, कारण व रजेचा कालावधी भरून अर्ज तयार करा." icon="briefcase" label="टूल वापरा" />
-<ToolCard href="/mr/land" title="जमीन मोजणी कॅल्क्युलेटर" description="गुंठे, एकर, हेक्टर, चौरस फूट व चौरस मीटर रूपांतर करा." icon="land" label="कॅल्क्युलेटर वापरा" />
-<ToolCard href="/mr/typing" title="मराठी टायपिंग स्टुडिओ" description="Unicode मजकूर लिहा, Roman Marathi रूपांतरणाचा beta वापरा, कॉपी व स्वच्छ करा." icon="keyboard" label="स्टुडिओ उघडा" />
+<Base lang="mr" title="मराठी डिजिटल टूल्स – टायपिंग, मजकूर, संख्या व जमीन कॅल्क्युलेटर | MarathiDesk" description="मराठी टायपिंग, संख्या मराठी अक्षरात, टेक्स्ट क्लीनर, अंक रूपांतरण, जमीन मोजणी आणि महाराष्ट्रासाठी उपयुक्त डिजिटल साधने.">
+<section class="hero"><div class="shell"><span class="eyebrow">MARATHIDESK TOOL CENTRE</span><h1>मराठी डिजिटल टूल्स</h1><p>मराठी मजकूर लिहा, स्वच्छ करा, संख्या अक्षरात बदला आणि महाराष्ट्रातील मोजमाप व कागदपत्रांसाठी उपयुक्त साधने वापरा.</p><div class="actions"><a class="btn primary" href="#tools">टूल्स उघडा ↓</a><a class="btn secondary" href="/mr/typing">मराठी टायपिंग सुरू करा</a></div></div></section>
+<section class="section" id="tools"><div class="shell"><div class="section-head"><div><h2>उपयोगी मराठी डिजिटल साधने</h2><p class="muted">मोबाइलवर थेट वापरा — खाते उघडण्याची गरज नाही.</p></div></div><div class="grid">
+<ToolCard href="/mr/typing" title="MARATHI TYPING STUDIO" description="Roman Marathi ते Unicode, मराठी/हिंदी/इंग्रजी मजकूर लिहा व कॉपी करा." icon="keyboard" label="टायपिंग सुरू करा" featured={true}/>
+<ToolCard href="/mr/text-tools" title="MARATHI TEXT TOOLS" description="Text Cleaner, Word Counter, Duplicate Line Remover आणि अंक रूपांतरण." icon="document" label="मजकूर टूल्स उघडा" featured={true}/>
+<ToolCard href="/mr/number-to-words" title="NUMBER TO MARATHI WORDS" description="संख्या आणि रुपये-पैसे मराठी अक्षरात लिहा — लाख व कोटीसह." icon="calculator" label="संख्या बदला" featured={true}/>
+<ToolCard href="/mr/land" title="LAND AREA CONVERTER" description="गुंठे, एकर, हेक्टर, चौरस फूट आणि चौरस मीटर रूपांतर." icon="land" label="मोजणी करा"/>
+<ToolCard href="/mr/police-complaint" title="पोलीस तक्रार अर्ज जनरेटर" description="घटनेची माहिती भरून सामान्य लेखी अर्ज तयार करा. Copy / PDF उपलब्ध." icon="police" label="अर्ज तयार करा"/>
+<ToolCard href="/mr/lost-docs" title="हरवलेली कागदपत्रे अर्ज" description="वस्तू, हरवण्याची वेळ व ठिकाण भरून माहिती अर्ज तयार करा." icon="file" label="अर्ज तयार करा"/>
+<ToolCard href="/mr/leave-application" title="रजा अर्ज जनरेटर" description="अधिकारी, कार्यालय, कारण व रजेचा कालावधी भरून अर्ज तयार करा." icon="briefcase" label="अर्ज तयार करा"/>
+<ToolCard href="/mr/rti" title="RTI अर्ज जनरेटर" description="माहिती अधिकारासाठी अभिलेख मागणीचा मसुदा तयार करा." icon="file" label="RTI तयार करा"/>
 <ToolCard href="/mr/criminal-laws" title="BNS BNSS BSA SECTION FINDER" description="निवडक कायद्यांची कलम माहिती, झटपट शोध आणि अधिकृत निर्देशांक." icon="scale" label="कलम शोधा"/>
-<ToolCard href="/mr/case-study" title="COMPLETE CASE STUDY BUILDER" description="घटनाक्रम, साक्षीदार, पुरावे, कलमे व पुढील कार्यवाही." icon="document" label="केस स्टडी तयार करा"/>
-<ToolCard href="/mr/witness-notes" title="WITNESS RECOLLECTION WORKSHEET" description="साक्षीदाराची स्वतःची आठवण तटस्थपणे नोंदवा; अधिकृत जबाब नाही." icon="file" label="वर्कशीट उघडा"/>
-<ToolCard href="/mr/police-duty-register" title="DUTY REGISTER & MANPOWER PLANNER" description="मंजूर व उपलब्ध मनुष्यबळावर demo गणना व पाळी वाटणी." icon="calculator" label="Planner उघडा"/>
+<ToolCard href="/mr/case-study" title="CASE STUDY BUILDER" description="घटनाक्रम, साक्षीदार, पुरावे व कायदेशीर मुद्दे एकत्र करा." icon="document" label="केस स्टडी तयार करा"/>
+<ToolCard href="/mr/police-duty-register" title="DUTY REGISTER DEMO" description="काल्पनिक मनुष्यबळावर उपलब्धता व पाळी वाटणीची गणना." icon="calculator" label="Demo उघडा"/>
 </div>
-<div class="usage-panel"><strong>सर्व टूल्स वापरण्याची सामान्य पद्धत</strong><ol><li>योग्य टूल निवडा आणि त्यावरील सूचना वाचा.</li><li>फक्त आवश्यक माहिती भरा; संवेदनशील क्रमांक/माहिती टाळा.</li><li>तयार मसुदा किंवा निकाल तपासा; रिकाम्या जागा स्वतः पूर्ण करा.</li><li>कॉपी / PDF पर्याय वापरा आणि संबंधित अधिकृत कार्यालयाच्या नियमांनुसार पुढील प्रक्रिया करा.</li></ol></div>
-<div class="disclaimer-panel"><strong>सामान्य Disclaimer:</strong> MarathiDesk हे खाजगी नागरिक सहाय्य व डिजिटल टूल्स पोर्टल आहे; कोणत्याही सरकारी विभाग, पोलीस ठाणे, न्यायालय किंवा महसूल कार्यालयाचे अधिकृत संकेतस्थळ नाही. येथील अर्ज सामान्य नमुने आहेत, अधिकृत फॉर्म/नोंद/FIR/NC/मंजुरीची जागा घेत नाहीत. नियम, शुल्क, कागदपत्रे आणि प्रक्रिया बदलू शकतात; सादर करण्यापूर्वी संबंधित अधिकृत स्रोताकडून खात्री करा.</div>
+<div class="usage-panel"><strong>सर्व टूल्स वापरण्याची पद्धत</strong><ol><li>योग्य टूल निवडा आणि त्यावरील सूचना वाचा.</li><li>फक्त आवश्यक माहिती भरा; संवेदनशील क्रमांक/माहिती टाळा.</li><li>तयार मजकूर किंवा निकाल तपासा; आवश्यक असल्यास स्वतः दुरुस्ती करा.</li><li>कॉपी / डाउनलोड पर्याय वापरा आणि महत्त्वाची मूळ प्रत जतन करा.</li></ol></div>
+<div class="disclaimer-panel"><strong>सामान्य सूचना:</strong> MarathiDesk हे खाजगी नागरिक सहाय्य व डिजिटल टूल्स पोर्टल आहे; कोणत्याही सरकारी विभाग, पोलीस ठाणे, न्यायालय किंवा महसूल कार्यालयाचे अधिकृत संकेतस्थळ नाही. अर्जांचे नमुने सामान्य मसुदे आहेत; अधिकृत फॉर्म/नोंद/FIR/NC/मंजुरीची जागा घेत नाहीत. नियम, शुल्क, कागदपत्रे आणि प्रक्रिया बदलू शकतात; सादर करण्यापूर्वी संबंधित अधिकृत स्रोताकडून खात्री करा.</div>
 </div></section>
 </Base>
