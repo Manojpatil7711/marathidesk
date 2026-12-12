@@ -62,7 +62,7 @@ export default function initTypingStudio(){
  document.querySelector("#clean").addEventListener("click",()=>{
    if(!editor.value.trim())return;
    const digits={"0":"०","1":"१","2":"२","3":"३","4":"४","5":"५","6":"६","7":"७","8":"८","9":"९"};
-   const cleaned=editor.value.replace(/\\r\\n?/g,"\\n").replace(/[ \\t]*\\n+[ \\t]*/g," ").replace(/[ \\t]{2,}/g," ").replace(/\\s+([,.;:!?।])/g,"$1").replace(/[0-9]/g,d=>digits[d]).trim();
+   const cleaned=editor.value.replace(/\r\n?/g,"\n").replace(/[ \t]*\n+[ \t]*/g," ").replace(/[ \t]{2,}/g," ").replace(/\s+([,.;:!?।])/g,"$1").replace(/[0-9]/g,d=>digits[d]).trim();
    if(cleaned!==editor.value){editor.value=cleaned;remember();updateCount();}
  });
  language.addEventListener("change",()=>{editor.lang=language.value;editor.focus();});
