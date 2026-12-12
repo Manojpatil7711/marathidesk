@@ -4,7 +4,8 @@ const { title, subtitle, fields, template, notice = "हा सामान्�
 <section class="studio"><div class="shell">
   <p class="eyebrow" style="color:#66559b">MARATHIDESK DOCUMENT STUDIO</p>
   <h1 style="font-size:34px;color:#151d32;margin:12px 0">{title}</h1>
-  <p class="muted" style="margin-bottom:22px">{subtitle}</p>
+  <p class="muted" style="margin-bottom:18px">{subtitle}</p>
+  <div class="usage-panel"><strong>वापरण्याची पद्धत</strong><ol><li>खालील आवश्यक माहिती भरा. (*) असलेली माहिती आवश्यक आहे.</li><li>उजवीकडील तयार मसुदा तपासा आणि चुकीची माहिती दुरुस्त करा.</li><li>मसुदा कॉपी करा किंवा Print / PDF निवडून Save as PDF करा.</li><li>स्वाक्षरी करून संबंधित कार्यालयाच्या सूचनेनुसार सादर करा.</li></ol></div>
   <div class="draft-layout">
     <div class="studio-card">
       <h2 style="font-size:19px;margin:0 0 16px">१. आवश्यक माहिती भरा</h2>
@@ -15,7 +16,6 @@ const { title, subtitle, fields, template, notice = "हा सामान्�
         <button class="tool-btn" type="button" id="draft-reset">माहिती साफ करा</button>
         <button class="tool-btn dark" type="button" id="draft-copy">मसुदा कॉपी करा</button>
       </div>
-      <p class="notice-text">{notice}</p>
     </div>
     <div class="studio-card draft-preview-card">
       <div class="studio-top"><h2 style="font-size:19px;margin:0">२. तयार मसुदा</h2><span class="count">Live Preview</span></div>
@@ -25,15 +25,16 @@ const { title, subtitle, fields, template, notice = "हा सामान्�
         <p class="draft-sign">दिनांक: _______________<br/>ठिकाण: _______________<br/><br/>स्वाक्षरी: _______________</p>
       </article>
       <div class="tool-row">
-        <span class="count">PDF साठी Print → Save as PDF वापरा.</span>
+        <span class="count">PDF: Print → Save as PDF.</span>
         <button class="tool-btn dark" type="button" id="draft-print">Print / PDF</button>
       </div>
     </div>
   </div>
+  <div class="disclaimer-panel"><strong>महत्त्वाचा Disclaimer:</strong> {notice} MarathiDesk हे सरकारी पोर्टल नाही. हा संपादनयोग्य सामान्य नमुना आहे; अधिकृत फॉर्म, पावती, FIR/NC किंवा मंजुरीची हमी नाही. नियम व प्रक्रिया संबंधित कार्यालयानुसार बदलू शकतात. संवेदनशील वैयक्तिक माहिती गरज नसताना भरू नका.</div>
 </div></section>
 <script>
 import "../scripts/draft-builder.js";
 </script>
 <style is:global>
-.draft-layout{display:grid;grid-template-columns:minmax(280px,.9fr) minmax(0,1.1fr);gap:18px;align-items:start}.draft-fields{display:grid;gap:13px}.draft-field{display:grid;gap:6px;color:#303a50;font-size:13px;font-weight:700}.draft-field textarea{width:100%;border:1px solid #dce1ed;border-radius:10px;padding:11px;background:#fbfcff;resize:vertical;min-height:44px;color:#182033;line-height:1.6}.draft-field textarea:focus{outline:2px solid #a5c9ff;border-color:#8b79c1}.notice-text{font-size:12px;color:#69748a;line-height:1.7;margin:18px 0 0}.draft-preview-card{position:sticky;top:16px}.draft-print-area{background:#fff;padding:26px 24px;border:1px solid #e5e7ee;border-radius:10px;min-height:430px;color:#151515}.draft-print-area h2{text-align:center;font-size:18px;margin:0 0 22px}.draft-output{font-family:"Noto Sans Devanagari",sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:2;margin:0}.draft-sign{font-size:14px;line-height:1.9;margin-top:24px}.tool-btn:disabled{opacity:.45;cursor:not-allowed}@media(max-width:800px){.draft-layout{grid-template-columns:1fr}.draft-preview-card{position:static}}@media print{body *{visibility:hidden!important}.draft-print-area,.draft-print-area *{visibility:visible!important}.draft-print-area{position:absolute;inset:0;width:100%;border:0;padding:12mm!important;min-height:0}.draft-print-area h2{font-size:18pt}.draft-output,.draft-sign{font-size:12pt;color:#000}}
+.draft-layout{display:grid;grid-template-columns:minmax(280px,.9fr) minmax(0,1.1fr);gap:18px;align-items:start}.draft-fields{display:grid;gap:13px}.draft-field{display:grid;gap:6px;color:#303a50;font-size:13px;font-weight:700}.draft-field textarea{width:100%;border:1px solid #dce1ed;border-radius:10px;padding:11px;background:#fbfcff;resize:vertical;min-height:44px;color:#182033;line-height:1.6}.draft-field textarea:focus{outline:2px solid #a5c9ff;border-color:#8b79c1}.draft-preview-card{position:sticky;top:16px}.draft-print-area{background:#fff;padding:26px 24px;border:1px solid #e5e7ee;border-radius:10px;min-height:430px;color:#151515}.draft-print-area h2{text-align:center;font-size:18px;margin:0 0 22px}.draft-output{font-family:"Noto Sans Devanagari",sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:2;margin:0}.draft-sign{font-size:14px;line-height:1.9;margin-top:24px}.tool-btn:disabled{opacity:.45;cursor:not-allowed}@media(max-width:800px){.draft-layout{grid-template-columns:1fr}.draft-preview-card{position:static}}@media print{body *{visibility:hidden!important}.draft-print-area,.draft-print-area *{visibility:visible!important}.draft-print-area{position:absolute;inset:0;width:100%;border:0;padding:12mm!important;min-height:0}.draft-print-area h2{font-size:18pt}.draft-output,.draft-sign{font-size:12pt;color:#000}}
 </style>
