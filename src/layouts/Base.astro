@@ -13,7 +13,7 @@ const localizedPath = (code) => translatedSuffixes.includes(routeSuffix) ? "/" +
 <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="theme-color" content="#101426" />
 <title>{title}</title><meta name="description" content={description} /><meta name="robots" content={noIndex ? "noindex,nofollow" : "index,follow,max-image-preview:large"} />
 {canonical && <link rel="canonical" href={canonical} />}
-{siteUrl && (routeSuffix === "/" || routeSuffix === "/typing") && locales.map((locale) => <link rel="alternate" hreflang={locale.tag} href={new URL("/" + locale.code + routeSuffix, siteUrl).toString()} />)}
+{siteUrl && locales.map((locale) => <link rel="alternate" hreflang={locale.tag} href={new URL("/" + locale.code + routeSuffix, siteUrl).toString()} />)}
 {siteUrl && (routeSuffix === "/" || routeSuffix === "/typing") && <link rel="alternate" hreflang="x-default" href={new URL("/mr" + routeSuffix, siteUrl).toString()} />}
 <meta property="og:type" content="website" /><meta property="og:title" content={title} /><meta property="og:description" content={description} />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
