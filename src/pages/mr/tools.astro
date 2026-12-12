@@ -2,15 +2,121 @@
 import Base from "../../layouts/Base.astro";
 import ToolCard from "../../components/ToolCard.astro";
 ---
-<Base lang="mr" title="मराठी डिजिटल साधने | टंकलेखन, मजकूर व PDF | MarathiDesk" description="मराठी, हिंदी आणि इंग्रजी टंकलेखन, मजकूर स्वच्छता, संख्या शब्दांत रूपांतर आणि PDF प्रक्रिया करण्यासाठी थेट वापरता येणारी साधने.">
-<section class="hero"><div class="shell"><span class="eyebrow">मराठी डिजिटल साधन केंद्र</span><h1>मराठी डिजिटल साधने</h1><p>सर्वसाधारण डिजिटल कामांसाठी टंकलेखन, मजकूर संपादन, संख्या रूपांतर आणि PDF प्रक्रिया — थेट ब्राउझरमध्ये वापरा.</p><div class="actions"><a class="btn primary" href="#tools">साधने उघडा ↓</a><a class="btn secondary" href="/mr/typing">टायपिंग सुरू करा</a></div></div></section>
-<section class="section" id="tools"><div class="shell"><div class="section-head"><div><h2>सर्वसाधारण वापराची साधने</h2><p class="muted">विभागविशिष्ट अर्ज व गणक त्यांच्या संबंधित सरकारी विभागात ठेवले आहेत.</p></div></div><div class="grid" id="tool-card-grid">
-<ToolCard href="/mr/typing" title="मराठी टंकलेखन केंद्र" description="रोमन मराठीचे युनिकोडमध्ये रूपांतर करा; मराठी, हिंदी व इंग्रजी मजकूर लिहा आणि कॉपी करा." icon="keyboard" label="टायपिंग सुरू करा" featured={true}/>
-<ToolCard href="/mr/text-tools" title="मजकूर स्वच्छता व शब्द मोजणी" description="शब्द-अक्षरे मोजा, जादा स्पेस व डुप्लिकेट ओळी काढा, अंक रूपांतरित करा आणि मजकूर डाउनलोड करा." icon="document" label="मजकूर टूल्स उघडा" featured={true}/>
-<ToolCard href="/mr/number-to-words" title="संख्या मराठी शब्दांत" description="संख्या आणि रुपये-पैसे मराठी अक्षरांत लिहा — लाख व कोटीसह." icon="calculator" label="संख्या बदला" featured={true}/>
-<ToolCard href="/mr/pdf-tools" title="PDF Toolbox" description="PDF Merge, Split, Extract, Rotate आणि JPG/PNG ते PDF प्रक्रिया करा." icon="file" label="PDF टूल्स उघडा"/>
-</div>
-<div class="usage-panel"><strong>विभागनिहाय साधने कुठे मिळतील?</strong><p>पोलीस अर्ज व ड्युटी डेमो — <a href="/mr/police"><strong>पोलीस विभाग</strong></a> · जमीन मोजणी व 7/12 हिस्सा — <a href="/mr/revenue"><strong>महसूल विभाग</strong></a> · Bonafide व TC — <a href="/mr/education"><strong>शिक्षण विभाग</strong></a> · रजा, बदली व सेवा पुस्तक — <a href="/mr/government-employees"><strong>कर्मचारी विभाग</strong></a> · RTI व कायदेशीर संदर्भ — <a href="/mr/legal"><strong>कायदेशीर मदत</strong></a>.</p></div>
-<div class="disclaimer-panel"><strong>गोपनीयता व सूचना:</strong> संवेदनशील वैयक्तिक किंवा सरकारी नोंदींची माहिती सार्वजनिक साधनात टाकू नका. PDF प्रक्रिया ब्राउझरमध्ये स्थानिक पातळीवर केली जाते, असे त्या टूलच्या सूचनेत नमूद आहे. अर्जांचे मसुदे आणि गणक अधिकृत सरकारी सेवा किंवा मंजुरीची जागा घेत नाहीत.</div>
+<Base lang="mr" title="महाराष्ट्र सेवा व डिजिटल साधने | अर्ज, 7/12, पोलीस, टंकलेखन | MarathiDesk" description="महाराष्ट्रातील नागरिक, पोलीस व सरकारी कर्मचाऱ्यांसाठी अर्ज मसुदे, जमीन मोजणी, 7/12 हिस्सा, RTI, मराठी टंकलेखन आणि PDF साधने शोधा.">
+<section class="hero"><div class="shell"><span class="eyebrow">नागरिक सेवा व डिजिटल साधन निर्देशिका</span><h1>तुमचे काम शोधा. योग्य साधन उघडा.</h1><p>अर्ज, गणक, तपासणी याद्या आणि कार्यालयीन नमुने विभागानुसार मांडले आहेत. मराठी, हिंदी, English किंवा Roman Marathi शब्द वापरून शोधा.</p><div class="actions"><a class="btn primary" href="#directory">विभागनिहाय साधने ↓</a><a class="btn secondary" href="/mr/maharashtra-services">अधिकृत सेवा निर्देशिका ↗</a></div></div></section>
+<section class="section" id="directory"><div class="shell">
+<div class="tool-search-panel"><label for="tool-search">तुम्हाला कोणते काम करायचे आहे?</label><div class="tool-search-row"><input id="tool-search" type="search" placeholder="उदा. police takrar arj, 7/12, marathi typing, leave application..." autocomplete="off"/><button id="tool-search-clear" type="button">शोध साफ करा</button></div><p id="tool-search-status" aria-live="polite">सर्व विभागांतील साधने खाली दिली आहेत. शोधण्यासाठी मराठी किंवा इंग्रजी शब्द टाइप करा.</p></div>
+
+<section class="tool-category" data-tool-category><div class="section-head"><div><span class="tool-category-kicker">01 · POLICE & HOME</span><h2>पोलीस व गृह विभाग</h2><p class="muted">तक्रार मसुदे, नोंदी, तपासणी आणि पोलीस नागरिक सेवा.</p></div><a class="tool-category-link" href="/mr/police">विभाग उघडा →</a></div><div class="grid">
+<div class="tool-search-item" data-keywords="police takrar arj police complaint complaint letter तक्रार अर्ज"><ToolCard href="/mr/police-complaint" title="पोलीस तक्रार अर्ज मसुदा" description="घटनेची तथ्यात्मक माहिती मांडण्यासाठी संपादनयोग्य सामान्य अर्ज तयार करा." icon="shield" label="मसुदा तयार करा" featured={true}/></div>
+<div class="tool-search-item" data-keywords="haravlele kagadpatra lost document missing documents हरवलेली कागदपत्रे"><ToolCard href="/mr/lost-docs" title="हरवलेली कागदपत्रे नोंद मसुदा" description="हरवलेल्या कागदपत्रांची माहिती व संबंधित विनंतीचा मसुदा तयार करा." icon="file" label="मसुदा उघडा"/></div>
+<div class="tool-search-item" data-keywords="police duty register bandobast duty diary ड्युटी रजिस्टर बंदोबस्त"><ToolCard href="/mr/police-duty-register" title="पोलीस ड्युटी नोंद डेमो" description="काल्पनिक कर्मचारी संकेतांक वापरून ड्युटी नोंदींचा नमुना तयार करा." icon="checklist" label="डेमो उघडा"/></div>
+<div class="tool-search-item" data-keywords="witness notes sakshi jabab witness statement साक्षीदार नोंदी"><ToolCard href="/mr/witness-notes" title="साक्षीदार नोंदी नमुना" description="तथ्ये व निरीक्षणे व्यवस्थित नोंदवण्यासाठी सामान्य नमुना." icon="document" label="नमुना उघडा"/></div>
+<div class="tool-search-item" data-keywords="case brief case summary prakarana sankshipt प्रकरण सारांश"><ToolCard href="/mr/case-brief" title="प्रकरण संक्षेप तयार करा" description="प्रकरणाची पार्श्वभूमी, मुद्दे आणि पुढील कार्यवाही संक्षिप्त मांडण्यासाठी." icon="document" label="तयार करा"/></div>
+<div class="tool-search-item" data-keywords="case study incident report घटना अहवाल अभ्यास"><ToolCard href="/mr/case-study" title="घटना अभ्यास नोंद" description="घटनेचे विश्लेषण व शिकवण मुद्देसूद नोंदवण्यासाठी नमुना." icon="scale" label="नमुना उघडा"/></div>
+<div class="tool-search-item" data-keywords="police online service character certificate tenant verification पोलीस सेवा पडताळणी"><ToolCard href="/mr/police-services" title="पोलीस नागरिक सेवा मार्गदर्शक" description="चारित्र्य प्रमाणपत्र, पडताळणी आणि अधिकृत पोलीस सेवा दुवे." icon="shield" label="सेवा पाहा"/></div>
 </div></section>
+
+<section class="tool-category" data-tool-category><div class="section-head"><div><span class="tool-category-kicker">02 · REVENUE & LAND RECORDS</span><h2>महसूल व जमीन अभिलेख</h2><p class="muted">गुंठे, एकर, हेक्टर, 7/12 हिस्सा आणि फेरफार अर्ज.</p></div><a class="tool-category-link" href="/mr/revenue">विभाग उघडा →</a></div><div class="grid">
+<div class="tool-search-item" data-keywords="jamin mojni calculator guntha acre hectare sq ft जमीन मोजणी गुंठा एकर हेक्टर"><ToolCard href="/mr/land" title="जमीन क्षेत्रफळ रूपांतरक" description="गुंठे, एकर, हेक्टर, चौरस फूट व चौरस मीटरमधील गणिती रूपांतर." icon="calculator" label="गणना करा" featured={true}/></div>
+<div class="tool-search-item" data-keywords="7/12 satbara hissa calculator land share area share satbara हिस्सा"><ToolCard href="/mr/land-share-calculator" title="७/१२ जमीन हिस्सा गणक" description="नोंदवलेला हिस्सा व एकूण क्षेत्रफळावरून गणिती हिस्सा काढा." icon="land" label="हिस्सा मोजा" featured={true}/></div>
+<div class="tool-search-item" data-keywords="ferfar mutation application land record correction फेरफार अर्ज"><ToolCard href="/mr/mutation-help" title="फेरफार चौकशी अर्ज मसुदा" description="फेरफार स्थिती किंवा जमीन नोंदीतील तफावतीबाबत विनंती तयार करा." icon="document" label="अर्ज तयार करा"/></div>
+</div></section>
+
+<section class="tool-category" data-tool-category><div class="section-head"><div><span class="tool-category-kicker">03 · EDUCATION & STUDENTS</span><h2>शिक्षण व विद्यार्थी सेवा</h2><p class="muted">Bonafide, शाळा सोडल्याचा दाखला आणि शिष्यवृत्ती तपासणी.</p></div><a class="tool-category-link" href="/mr/education">विभाग उघडा →</a></div><div class="grid">
+<div class="tool-search-item" data-keywords="bonafide application certificate school college bonafide अर्ज"><ToolCard href="/mr/bonafide-application" title="Bonafide प्रमाणपत्र अर्ज" description="शाळा किंवा महाविद्यालयाकडे बोनाफाईड प्रमाणपत्र मागण्यासाठी मसुदा." icon="school" label="अर्ज तयार करा" featured={true}/></div>
+<div class="tool-search-item" data-keywords="tc transfer certificate school leaving certificate दाखला शाळा सोडल्याचा"><ToolCard href="/mr/tc-application" title="शाळा सोडल्याचा दाखला (TC) अर्ज" description="TC मिळवण्यासाठी आवश्यक माहिती भरून अर्ज तयार करा." icon="file" label="TC अर्ज तयार करा"/></div>
+<div class="tool-search-item" data-keywords="scholarship checklist documents mahadbt शिष्यवृत्ती कागदपत्रे"><ToolCard href="/mr/scholarship-checklist" title="शिष्यवृत्ती कागदपत्र तपासणी" description="अर्जापूर्वी सामान्य कागदपत्रे तपासा; योजनेच्या अटी स्वतंत्रपणे पडताळा." icon="checklist" label="तपासणी यादी"/></div>
+</div></section>
+
+<section class="tool-category" data-tool-category><div class="section-head"><div><span class="tool-category-kicker">04 · GOVERNMENT EMPLOYEES</span><h2>सरकारी कर्मचारी व कार्यालयीन कामकाज</h2><p class="muted">रजा, बदली, NOC, सेवा पुस्तक, कार्यभार आणि निवृत्ती तयारी.</p></div><a class="tool-category-link" href="/mr/government-employees">विभाग उघडा →</a></div><div class="grid">
+<div class="tool-search-item" data-keywords="leave application raja arj रजा अर्ज"><ToolCard href="/mr/leave-application" title="रजा अर्ज तयार करा" description="रजेचा प्रकार, कालावधी व कारणासह कार्यालयीन मसुदा." icon="briefcase" label="अर्ज तयार करा" featured={true}/></div>
+<div class="tool-search-item" data-keywords="transfer application badli arj बदली अर्ज"><ToolCard href="/mr/transfer-application" title="बदली विनंती अर्ज" description="बदली किंवा नियुक्ती ठिकाणाबाबत विनंतीचा मसुदा." icon="building" label="अर्ज तयार करा"/></div>
+<div class="tool-search-item" data-keywords="noc no objection certificate na harakat na harakat arj"><ToolCard href="/mr/noc-application" title="ना हरकत प्रमाणपत्र (NOC) अर्ज" description="NOC मिळवण्यासाठी सामान्य कार्यालयीन अर्ज तयार करा." icon="file" label="NOC अर्ज"/></div>
+<div class="tool-search-item" data-keywords="service book correction seva pustak durusti सेवा पुस्तक दुरुस्ती"><ToolCard href="/mr/service-book-correction" title="सेवा पुस्तक दुरुस्ती अर्ज" description="सेवा अभिलेखातील चुकीची नोंद दुरुस्त करण्यासाठी विनंती." icon="document" label="अर्ज तयार करा"/></div>
+<div class="tool-search-item" data-keywords="charge handover takeover karyabhar हस्तांतरण स्वीकार नोंद"><ToolCard href="/mr/charge-handover" title="कार्यभार हस्तांतरण / स्वीकार नोंद" description="अभिलेख, फाईल्स व प्रलंबित कामांच्या हस्तांतरणाची नोंद." icon="briefcase" label="नोंद तयार करा"/></div>
+<div class="tool-search-item" data-keywords="retirement checklist pension nivrutti निवृत्ती तपासणी"><ToolCard href="/mr/retirement-checklist" title="निवृत्तीपूर्व तपासणी यादी" description="सेवा अभिलेख, पेन्शन कागदपत्रे व निवृत्तीपूर्व तयारी." icon="checklist" label="यादी उघडा"/></div>
+<div class="tool-search-item" data-keywords="office file noting office work karyalay कार्यालयीन नमुने"><ToolCard href="/mr/office" title="कार्यालयीन कामकाज मार्गदर्शक" description="कार्यालयीन प्रक्रिया व नमुन्यांसाठी मार्गदर्शक पृष्ठ." icon="building" label="मार्गदर्शक उघडा"/></div>
+</div></section>
+
+<section class="tool-category" data-tool-category><div class="section-head"><div><span class="tool-category-kicker">05 · GRAM PANCHAYAT & RURAL SERVICES</span><h2>ग्रामपंचायत व ग्रामीण नागरिक सेवा</h2><p class="muted">ग्रामपंचायत अर्ज आणि ग्रामीण सेवा मार्गदर्शन.</p></div><a class="tool-category-link" href="/mr/gram-panchayat">विभाग उघडा →</a></div><div class="grid">
+<div class="tool-search-item" data-keywords="gram panchayat arj namuna gramsevak दाखला अर्ज ग्रामपंचायत"><ToolCard href="/mr/gram-panchayat" title="ग्रामपंचायत अर्ज मसुदा केंद्र" description="स्थानिक कार्यालयासाठी सामान्य विनंती अर्जाचा संपादनयोग्य मसुदा." icon="building" label="अर्ज तयार करा" featured={true}/></div>
+<div class="tool-search-item" data-keywords="gramin seva rural services village citizen ग्रामीण सेवा"><ToolCard href="/mr/gramin-seva" title="ग्रामीण नागरिक सेवा मार्गदर्शक" description="ग्रामीण भागातील नागरिक सेवांसाठी माहिती व अधिकृत दुवे." icon="building" label="मार्गदर्शक उघडा"/></div>
+</div></section>
+
+<section class="tool-category" data-tool-category><div class="section-head"><div><span class="tool-category-kicker">06 · LEGAL & RTI</span><h2>कायदेशीर संदर्भ व माहिती अधिकार</h2><p class="muted">RTI मसुदा, कायदे, संज्ञा आणि प्रकरण तयारी.</p></div><a class="tool-category-link" href="/mr/legal">विभाग उघडा →</a></div><div class="grid">
+<div class="tool-search-item" data-keywords="rti application marathi format mahiti adhikar माहिती अधिकार"><ToolCard href="/mr/rti" title="माहिती अधिकार (RTI) अर्ज मार्गदर्शन" description="माहिती मागणीचे मुद्दे व अर्ज मसुदा तयार करा; लागू प्रक्रिया तपासा." icon="scale" label="RTI मदत उघडा" featured={true}/></div>
+<div class="tool-search-item" data-keywords="lawyer desk legal case preparation vakil कायदेशीर मदत"><ToolCard href="/mr/lawyer-desk" title="कायदेशीर कार्यालय डेस्क" description="प्रकरण तयारी, कायदेशीर स्रोत आणि संबंधित संदर्भ." icon="court" label="डेस्क उघडा"/></div>
+<div class="tool-search-item" data-keywords="criminal laws kanoon criminal code फौजदारी कायदे"><ToolCard href="/mr/criminal-laws" title="फौजदारी कायदे संदर्भ" description="फौजदारी कायद्यांबाबत संदर्भ माहिती व अधिकृत स्रोत." icon="scale" label="कायदे पाहा"/></div>
+<div class="tool-search-item" data-keywords="crime guide गुन्हे मार्गदर्शक"><ToolCard href="/mr/crime-guide" title="गुन्हे व प्रक्रिया मार्गदर्शक" description="सामान्य माहिती व अधिकृत संदर्भांकडे मार्गदर्शन." icon="shield" label="मार्गदर्शक उघडा"/></div>
+<div class="tool-search-item" data-keywords="legal dictionary kanooni shabd arth कायदेशीर शब्दकोश"><ToolCard href="/mr/legal-dictionary" title="सरकारी व कायदेशीर शब्दकोश" description="प्रशासकीय व कायदेशीर संज्ञांचे सोपे अर्थ." icon="document" label="शब्दकोश उघडा"/></div>
+</div></section>
+
+<section class="tool-category" data-tool-category><div class="section-head"><div><span class="tool-category-kicker">07 · GENERAL DIGITAL TOOLS</span><h2>मराठी डिजिटल साधने</h2><p class="muted">टंकलेखन, मजकूर प्रक्रिया, संख्या रूपांतर आणि PDF.</p></div></div><div class="grid">
+<div class="tool-search-item" data-keywords="marathi typing online english to marathi typing roman marathi मराठी टंकलेखन"><ToolCard href="/mr/typing" title="मराठी टंकलेखन केंद्र" description="Roman Marathi, मराठी, हिंदी व English मजकूर लिहा आणि कॉपी करा." icon="keyboard" label="टायपिंग सुरू करा" featured={true}/></div>
+<div class="tool-search-item" data-keywords="text cleaner word counter character count duplicate lines मजकूर स्वच्छता शब्द मोजणी"><ToolCard href="/mr/text-tools" title="मजकूर स्वच्छता व शब्द मोजणी" description="शब्द-अक्षरे मोजा, अतिरिक्त स्पेस व पुनरावृत्तीच्या ओळी काढा." icon="document" label="मजकूर टूल्स उघडा"/></div>
+<div class="tool-search-item" data-keywords="number to words marathi rupees amount in words संख्या शब्दांत रुपये अक्षरी"><ToolCard href="/mr/number-to-words" title="संख्या व रुपये मराठी शब्दांत" description="संख्या, रुपये आणि पैसे मराठी अक्षरांत रूपांतरित करा." icon="calculator" label="संख्या बदला"/></div>
+<div class="tool-search-item" data-keywords="pdf merge split rotate extract jpg png to pdf PDF toolbox"><ToolCard href="/mr/pdf-tools" title="PDF Toolbox" description="PDF Merge, Split, Extract, Rotate आणि फोटोचे PDF बनवा." icon="file" label="PDF टूल्स उघडा"/></div>
+</div></section>
+
+<section class="tool-category" data-tool-category><div class="section-head"><div><span class="tool-category-kicker">08 · OTHER MAHARASHTRA SERVICES</span><h2>इतर शासकीय विभाग व अधिकृत पोर्टल</h2><p class="muted">नोंदणी, रेशन, परिवहन, वीज, कामगार, रोजगार आणि इतर सरकारी सेवा.</p></div></div><div class="grid">
+<div class="tool-search-item" data-keywords="maharashtra government services aaple sarkar official portals शासकीय सेवा"><ToolCard href="/mr/maharashtra-services" title="महाराष्ट्र शासकीय सेवा निर्देशिका" description="विभागनिहाय अधिकृत पोर्टल, नागरिक सेवा आणि शासन स्रोत शोधा." icon="checklist" label="निर्देशिका उघडा" featured={true}/></div>
+<div class="tool-search-item" data-keywords="agriculture farmer mahadbt krushi शेतकरी कृषी योजना"><ToolCard href="/mr/agriculture" title="कृषी व शेतकरी सेवा" description="MahaDBT, Farmer ID, पीक पाहणी व कृषी योजनांचे मार्गदर्शन." icon="land" label="विभाग उघडा"/></div>
+<div class="tool-search-item" data-keywords="labour worker employment mahaswayam construction kamgar कामगार रोजगार"><ToolCard href="/mr/labour" title="कामगार व रोजगार सेवा" description="बांधकाम कामगार, कामगार तक्रारी व रोजगार पोर्टल दुवे." icon="briefcase" label="विभाग उघडा"/></div>
+</div></section>
+
+<div id="tool-search-empty" class="tool-search-empty" hidden>या शब्दाशी जुळणारे साधन सापडले नाही. वेगळा शब्द वापरा किंवा सर्व विभागांची यादी पाहा.</div>
+<div class="disclaimer-panel"><strong>महत्त्वाची सूचना:</strong> MarathiDesk हे स्वतंत्र खाजगी माहिती व युटिलिटी पोर्टल आहे; शासकीय विभाग नाही. येथे तयार होणारे अर्ज सामान्य मसुदे आहेत, अधिकृत फॉर्म किंवा मंजुरीची हमी नाही. कायदेशीर, महसूल किंवा शासकीय निर्णयासाठी संबंधित अधिकृत कार्यालय व अद्ययावत नियम तपासा. संवेदनशील वैयक्तिक किंवा सरकारी माहिती सार्वजनिक साधनात टाकू नका.</div>
+</div></section>
+<script>
+const searchInput = document.querySelector("#tool-search");
+const clearButton = document.querySelector("#tool-search-clear");
+const status = document.querySelector("#tool-search-status");
+const empty = document.querySelector("#tool-search-empty");
+const items = [...document.querySelectorAll(".tool-search-item")];
+const categories = [...document.querySelectorAll("[data-tool-category]")];
+function filterTools(value) {
+  const query = value.trim().toLocaleLowerCase();
+  let visible = 0;
+  for (const item of items) {
+    const haystack = (item.textContent + " " + (item.dataset.keywords || "")).toLocaleLowerCase();
+    const match = !query || haystack.includes(query);
+    item.hidden = !match;
+    if (match) visible++;
+  }
+  for (const category of categories) {
+    category.hidden = !category.querySelector(".tool-search-item:not([hidden])");
+  }
+  empty.hidden = visible > 0;
+  status.textContent = query ? visible + " साधने / मार्गदर्शक सापडले." : "सर्व विभागांतील साधने खाली दिली आहेत. शोधण्यासाठी मराठी किंवा इंग्रजी शब्द टाइप करा.";
+}
+searchInput?.addEventListener("input", () => filterTools(searchInput.value));
+clearButton?.addEventListener("click", () => {
+  searchInput.value = "";
+  filterTools("");
+  searchInput.focus();
+});
+const initialQuery = new URLSearchParams(window.location.search).get("q") || "";
+if (searchInput) {
+  searchInput.value = initialQuery;
+  filterTools(initialQuery);
+}
+</script>
+<style>
+.tool-search-panel{background:#fff;border:1px solid #dfe4ee;border-radius:18px;padding:22px;margin:0 0 34px;box-shadow:0 10px 30px #1820330a}
+.tool-search-panel label{display:block;font-size:17px;font-weight:900;color:#182033;margin-bottom:11px}
+.tool-search-row{display:flex;gap:10px}
+.tool-search-row input{width:100%;min-width:0;min-height:52px;border:1px solid #cbd3e1;border-radius:10px;padding:12px 15px;font:inherit;font-size:15px;color:#182033;background:#fbfcff}
+.tool-search-row input:focus{outline:0;border-color:#62518e;box-shadow:0 0 0 3px #62518e20}
+.tool-search-row button{flex:0 0 auto;border:0;border-radius:10px;background:#172039;color:#fff;padding:0 17px;font-weight:800;cursor:pointer}
+.tool-search-panel p{margin:10px 0 0;color:#68738a;font-size:12px;line-height:1.6}
+.tool-category{padding:22px 0 34px;border-bottom:1px solid #e3e7ef;margin-bottom:12px}
+.tool-category .section-head{margin-bottom:18px}
+.tool-category-kicker{display:block;font-size:10px;font-weight:900;letter-spacing:1.3px;color:#62518e;margin-bottom:8px}
+.tool-category h2{font-size:clamp(22px,3vw,29px);margin:0 0 7px;color:#172039}
+.tool-category-link{font-size:12px;font-weight:900;color:#51417f;white-space:nowrap}
+.tool-search-item[hidden],.tool-category[hidden],#tool-search-empty[hidden]{display:none!important}
+.tool-search-empty{background:#fff;border:1px solid #e1e5ee;border-radius:12px;padding:22px;text-align:center;color:#59657a;font-weight:700}
+@media(max-width:600px){.tool-search-panel{padding:16px}.tool-search-row{flex-direction:column}.tool-search-row button{min-height:45px}.tool-category .section-head{align-items:flex-start;flex-direction:column}.tool-category{padding-top:18px}}
+</style>
 </Base>
