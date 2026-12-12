@@ -4,7 +4,7 @@ import ToolCard from "../../components/ToolCard.astro";
 ---
 <Base lang="mr" title="मराठी डिजिटल टूल्स – टायपिंग, मजकूर, संख्या व जमीन कॅल्क्युलेटर | MarathiDesk" description="मराठी टायपिंग, संख्या मराठी अक्षरात, टेक्स्ट क्लीनर, अंक रूपांतरण, जमीन मोजणी आणि महाराष्ट्रासाठी उपयुक्त डिजिटल साधने.">
 <section class="hero"><div class="shell"><span class="eyebrow">MARATHIDESK TOOL CENTRE</span><h1>मराठी डिजिटल टूल्स</h1><p>मराठी मजकूर लिहा, स्वच्छ करा, संख्या अक्षरात बदला आणि महाराष्ट्रातील मोजमाप व कागदपत्रांसाठी उपयुक्त साधने वापरा.</p><div class="actions"><a class="btn primary" href="#tools">टूल्स उघडा ↓</a><a class="btn secondary" href="/mr/typing">मराठी टायपिंग सुरू करा</a></div></div></section>
-<section class="section" id="tools"><div class="shell"><div class="section-head"><div><h2>उपयोगी मराठी डिजिटल साधने</h2><p class="muted">मोबाइलवर थेट वापरा — खाते उघडण्याची गरज नाही.</p></div></div><div class="grid">
+<section class="section" id="tools"><div class="shell"><div class="section-head"><div><h2>उपयोगी मराठी डिजिटल साधने</h2><p class="muted">मोबाइलवर थेट वापरा — खाते उघडण्याची गरज नाही.</p></div></div><label class="tool-search-label" for="tool-search">टूल शोधा — उदा. संख्या, मजकूर, जमीन, अर्ज</label><input id="tool-search" class="tool-search" type="search" placeholder="टूलचे नाव किंवा काम टाइप करा…"/><p id="tool-search-status" class="muted" aria-live="polite">सर्व टूल्स दाखवत आहे.</p><div class="grid" id="tool-card-grid">
 <ToolCard href="/mr/typing" title="MARATHI TYPING STUDIO" description="Roman Marathi ते Unicode, मराठी/हिंदी/इंग्रजी मजकूर लिहा व कॉपी करा." icon="keyboard" label="टायपिंग सुरू करा" featured={true}/>
 <ToolCard href="/mr/text-tools" title="MARATHI TEXT TOOLS" description="Text Cleaner, Word Counter, Duplicate Line Remover आणि अंक रूपांतरण." icon="document" label="मजकूर टूल्स उघडा" featured={true}/>
 <ToolCard href="/mr/number-to-words" title="NUMBER TO MARATHI WORDS" description="संख्या आणि रुपये-पैसे मराठी अक्षरात लिहा — लाख व कोटीसह." icon="calculator" label="संख्या बदला" featured={true}/>
@@ -21,4 +21,10 @@ import ToolCard from "../../components/ToolCard.astro";
 <div class="usage-panel"><strong>सर्व टूल्स वापरण्याची पद्धत</strong><ol><li>योग्य टूल निवडा आणि त्यावरील सूचना वाचा.</li><li>फक्त आवश्यक माहिती भरा; संवेदनशील क्रमांक/माहिती टाळा.</li><li>तयार मजकूर किंवा निकाल तपासा; आवश्यक असल्यास स्वतः दुरुस्ती करा.</li><li>कॉपी / डाउनलोड पर्याय वापरा आणि महत्त्वाची मूळ प्रत जतन करा.</li></ol></div>
 <div class="disclaimer-panel"><strong>सामान्य सूचना:</strong> MarathiDesk हे खाजगी नागरिक सहाय्य व डिजिटल टूल्स पोर्टल आहे; कोणत्याही सरकारी विभाग, पोलीस ठाणे, न्यायालय किंवा महसूल कार्यालयाचे अधिकृत संकेतस्थळ नाही. अर्जांचे नमुने सामान्य मसुदे आहेत; अधिकृत फॉर्म/नोंद/FIR/NC/मंजुरीची जागा घेत नाहीत. नियम, शुल्क, कागदपत्रे आणि प्रक्रिया बदलू शकतात; सादर करण्यापूर्वी संबंधित अधिकृत स्रोताकडून खात्री करा.</div>
 </div></section>
+<script>
+const search=document.querySelector("#tool-search"),grid=document.querySelector("#tool-card-grid"),status=document.querySelector("#tool-search-status");search.addEventListener("input",()=>{const q=search.value.trim().toLocaleLowerCase("mr");let count=0;grid.querySelectorAll(".tool-card").forEach(card=>{const match=card.textContent.toLocaleLowerCase("mr").includes(q);card.hidden=!match;if(match)count++;});status.textContent=count+" टूल्स सापडली.";});
+</script>
+<style>
+.tool-search-label{display:block;font-weight:800;font-size:14px;margin:0 0 8px}.tool-search{width:100%;padding:14px 16px;border:1px solid #dce1ed;border-radius:12px;background:#fff;font-size:15px;margin-bottom:10px}.tool-search:focus{outline:3px solid #a5c9ff66;border-color:#8274b5}#tool-card-grid .tool-card[hidden]{display:none}
+</style>
 </Base>
