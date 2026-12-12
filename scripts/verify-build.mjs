@@ -1,0 +1,72 @@
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import path from "node:path";
+
+const dist = path.resolve("dist");
+const siteUrl = process.env.PUBLIC_SITE_URL?.replace(/\/$/, "");
+const fail = (message) => {
+  console.error(`BUILD CHECK FAILED: ${message}`);
+  process.exit(1);
+};
+
+if (!siteUrl) fail("PUBLIC_SITE_URL is missing; refusing to validate an empty sitemap.");
+
+const collectHtml = (directory) =>
+  readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+    const fullPath = path.join(directory, entry.name);
+    return entry.isDirectory() ? collectHtml(fullPath) : entry.isFile() && entry.name === "index.html" ? [fullPath] : [];
+  });
+
+const expectedUrls = [];
+const localizedHtml = [];
+for (const locale of ["mr", "hi", "en"]) {
+  const localeDir = path.join(dist, locale);
+  if (!existsSync(localeDir)) fail(`Missing locale output: ${locale}`);
+  for (const file of collectHtml(localeDir)) {
+    const relative = path.relative(dist, file).split(path.sep).join("/");
+    const urlPath = "/" + relative.replace(/index\.html$/, "");
+    expectedUrls.push(siteUrl + urlPath);
+    localizedHtml.push({ file, url: siteUrl + urlPath });
+  }
+}
+
+const sitemapPath = path.join(dist, "sitemap.xml");
+const robotsPath = path.join(dist, "robots.txt");
+if (!existsSync(sitemapPath)) fail("dist/sitemap.xml was not generated.");
+if (!existsSync(robotsPath)) fail("dist/robots.txt was not generated.");
+
+const xml = readFileSync(sitemapPath, "utf8");
+const locs = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
+if (!xml.includes("<urlset") || locs.length === 0) fail("Sitemap is empty or malformed.");
+if (new Set(locs).size !== locs.length) fail("Sitemap contains duplicate URL entries.");
+if (locs.some((url) => !url.startsWith(siteUrl + "/"))) fail("Sitemap contains a URL outside the production hostname.");
+
+const expectedSet = new Set(expectedUrls);
+const actualSet = new Set(locs);
+const missing = expectedUrls.filter((url) => !actualSet.has(url));
+const unexpected = locs.filter((url) => !expectedSet.has(url));
+if (missing.length || unexpected.length) {
+  fail(`Sitemap does not match generated pages. Missing: ${missing.length}; unexpected: ${unexpected.length}.`);
+}
+
+for (const { file, url } of localizedHtml) {
+  const html = readFileSync(file, "utf8");
+  const canonical = html.match(/<link rel="canonical" href="([^"]+)"/i)?.[1];
+  if (canonical !== url) fail(`Wrong or missing canonical in ${path.relative(dist, file)}.`);
+  const robots = html.match(/<meta name="robots" content="([^"]+)"/i)?.[1] || "";
+  if (/noindex/i.test(robots)) fail(`A sitemap page is marked noindex: ${path.relative(dist, file)}.`);
+  const hreflangCount = [...html.matchAll(/hreflang=/gi)].length;
+  if (hreflangCount < 4) fail(`Missing language alternates in ${path.relative(dist, file)}.`);
+}
+
+const robots = readFileSync(robotsPath, "utf8");
+if (!robots.includes("User-agent: *") || !robots.includes("Allow: /")) fail("robots.txt does not allow crawling.");
+if (!robots.includes(`Sitemap: ${siteUrl}/sitemap.xml`)) fail("robots.txt does not point to the production sitemap.");
+if (/Disallow:\s*\//i.test(robots)) fail("robots.txt blocks the entire site.");
+
+const verificationPath = path.join(dist, "google37a46c4e54d79e25.html");
+if (!existsSync(verificationPath)) fail("Google Search Console verification file is missing from dist root.");
+if (readFileSync(verificationPath, "utf8").trim() !== "google-site-verification: google37a46c4e54d79e25.html") {
+  fail("Google Search Console verification file has unexpected content.");
+}
+
+console.log(`Build verification passed: ${localizedHtml.length} localized pages, ${locs.length} sitemap URLs, canonical/hreflang/robots and Google verification checks passed.`);
