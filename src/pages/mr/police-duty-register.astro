@@ -1,7 +1,8 @@
 ---
 import Base from "../../layouts/Base.astro";
+import PoliceDutyPlanner from "../../components/PoliceDutyPlanner.astro";
 ---
-<Base lang="mr" title="पोलीस मनुष्यबळ उपलब्धता गणक (डेमो) | MarathiDesk" description="जिल्हा व पोलीस ठाणे स्तरावरील मंजूर मनुष्यबळ, उपलब्ध कर्मचारी, रजा, राखीव संख्या आणि पाळीनिहाय गणिती नियोजनासाठी ब्राउझर-आधारित नमुना.">
+<Base lang="mr" title="पोलीस ड्युटी रोस्टर, बंदोबस्त नोंद व मनुष्यबळ गणक | MarathiDesk" description="पोलीस दैनिक ड्युटी चार्ट, पाळीनिहाय उपस्थिती, काम वाटप, रिलीव्ह नोंद, चार्ज हस्तांतरण आणि मनुष्यबळ उपलब्धता गणकाचा प्रशासकीय नमुना.">
 <section class="studio"><div class="shell">
 <span class="eyebrow">मनुष्यबळ गणना प्रात्यक्षिक</span><h1 style="font-size:clamp(30px,5vw,44px);color:#151d32;margin:12px 0">पोलीस मनुष्यबळ उपलब्धता गणक (डेमो)</h1>
 <p class="muted">मंजूर व प्रत्यक्ष उपलब्ध संख्येचा आढावा घ्या. हे अधिकृत ड्यूटी रजिस्टर किंवा तैनाती नियोजन प्रणाली नाही.</p>
@@ -32,4 +33,5 @@ document.querySelector("#calculate").addEventListener("click",run);document.quer
 <style>
 .planner-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}.planner-grid label{display:grid;gap:7px;font-size:13px;font-weight:800;color:#303a50}.planner-grid input,.planner-grid select,.staff-table input{width:100%;min-width:66px;border:1px solid #dce1ed;border-radius:8px;padding:9px;background:#fbfcff;color:#182033}.table-wrap{overflow-x:auto;margin-top:15px}.staff-table{border-collapse:collapse;width:100%;min-width:740px;font-size:12px}.staff-table th,.staff-table td{border:1px solid #e5e8f0;padding:9px;text-align:left}.staff-table th{background:#f0f2f8}.calc{font-weight:900;color:#51417f}.planner-result{margin-top:18px;padding:16px;border:1px solid #dfe5f2;border-radius:12px;background:#f7f8fc;color:#28334b;line-height:1.7}.planner-result h3{margin:4px 0 8px;font-size:16px}.planner-result p{margin:7px 0}.planner-result ul{margin:8px 0;padding-left:22px}@media(max-width:620px){.planner-grid{grid-template-columns:1fr}}@media print{body *{visibility:hidden!important}.studio-card,.studio-card *{visibility:visible!important}.studio-card{position:absolute;inset:0;width:100%;box-shadow:none;border:0}.tool-row{display:none!important}}
 </style>
+<PoliceDutyPlanner locale="mr" />
 </Base>
