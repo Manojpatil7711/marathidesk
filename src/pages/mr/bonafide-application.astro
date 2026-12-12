@@ -1,0 +1,18 @@
+---
+import Base from "../../layouts/Base.astro";
+import DraftBuilder from "../../components/DraftBuilder.astro";
+const fields=[
+ {key:"institution",label:"शाळा / महाविद्यालयाचे नाव",placeholder:"संस्थेचे पूर्ण नाव व पत्ता",required:true,rows:2},
+ {key:"student",label:"विद्यार्थ्याचे पूर्ण नाव",placeholder:"शाळेच्या नोंदीप्रमाणे नाव",required:true},
+ {key:"class",label:"इयत्ता / वर्ग / अभ्यासक्रम",placeholder:"उदा. इयत्ता १० वी / B.A. प्रथम वर्ष",required:true},
+ {key:"roll",label:"रोल नंबर / प्रवेश क्रमांक (लागू असल्यास)",placeholder:"नोंदीनुसार"},
+ {key:"year",label:"शैक्षणिक वर्ष",placeholder:"उदा. 2026-27",required:true},
+ {key:"purpose",label:"प्रमाणपत्राचा उद्देश",placeholder:"उदा. शिष्यवृत्ती / बँक / प्रवास सवलत",required:true,rows:2},
+ {key:"applicant",label:"अर्जदार / पालकाचे नाव",placeholder:"पालक अर्ज करत असल्यास नाव"},
+ {key:"address",label:"पत्ता व संपर्क (ऐच्छिक)",placeholder:"पत्ता; आवश्यक असल्यासच संपर्क क्रमांक",rows:2}
+];
+const template="प्रति,\nमा. मुख्याध्यापक / प्राचार्य,\n{{institution}}\n\nविषय: Bonafide Certificate (बोनाफाईड प्रमाणपत्र) मिळण्याबाबत विनंती.\n\nमहोदय / महोदया,\n\nमी {{student}}, आपल्या संस्थेत {{class}} या वर्गात / अभ्यासक्रमात शैक्षणिक वर्ष {{year}} मध्ये शिकत आहे. माझा रोल / प्रवेश क्रमांक (लागू असल्यास): {{roll}}.\n\nमला {{purpose}} या कारणासाठी Bonafide Certificate आवश्यक आहे. कृपया संस्थेच्या नोंदी तपासून लागू नियमांनुसार प्रमाणपत्र देण्यात यावे.\n\nअर्जदार / पालक: {{applicant}}\nपत्ता / संपर्क: {{address}}";
+---
+<Base lang="mr" title="Bonafide Certificate अर्ज | MarathiDesk" description="शाळा किंवा महाविद्यालयाकडे Bonafide Certificate मागण्यासाठी मराठी अर्जाचा संपादनयोग्य मसुदा.">
+<DraftBuilder title="Bonafide Certificate अर्ज" subtitle="विद्यार्थ्याच्या शाळा / महाविद्यालयातील नोंदीप्रमाणे माहिती भरून प्रमाणपत्र मागणीचा अर्ज तयार करा." fields={fields} template={template} notice="हा फक्त Bonafide Certificate मागण्याचा सामान्य विनंती अर्ज आहे; स्वतः Bonafide प्रमाणपत्र नाही. प्रमाणपत्र केवळ संबंधित शाळा / महाविद्यालय त्यांच्या नोंदी तपासून जारी करू शकते. आवश्यक पुरावे, शुल्क, पालकांची सही आणि अर्जाची पद्धत संस्थेनुसार बदलू शकते. सबमिट करण्यापूर्वी कार्यालयात खात्री करा."/>
+</Base>
