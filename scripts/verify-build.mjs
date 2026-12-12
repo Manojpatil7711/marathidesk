@@ -25,8 +25,11 @@ for (const locale of ["mr", "hi", "en"]) {
     const relative = path.relative(dist, file).split(path.sep).join("/");
     const parts = relative.split("/");
     const urlPath = parts.length === 2 ? `/${parts[0]}/` : `/${parts.slice(0, -1).join("/")}`;
-    expectedUrls.push(siteUrl + urlPath);
-    localizedHtml.push({ file, url: siteUrl + urlPath });
+    const html = readFileSync(file, "utf8");
+    const robotsMeta = html.match(/<meta name="robots" content="([^"]+)"/i)?.[1] || "";
+    const noindex = /noindex/i.test(robotsMeta);
+    if (!noindex) expectedUrls.push(siteUrl + urlPath);
+    localizedHtml.push({ file, url: siteUrl + urlPath, noindex });
   }
 }
 
@@ -40,6 +43,8 @@ const locs = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
 if (!xml.includes("<urlset") || locs.length === 0) fail("Sitemap is empty or malformed.");
 if (new Set(locs).size !== locs.length) fail("Sitemap contains duplicate URL entries.");
 if (locs.some((url) => !url.startsWith(siteUrl + "/"))) fail("Sitemap contains a URL outside the production hostname.");
+const noindexUrls = localizedHtml.filter((page) => page.noindex).map((page) => page.url);
+if (locs.some((url) => noindexUrls.includes(url))) fail("Sitemap contains a page marked noindex.");
 
 const expectedSet = new Set(expectedUrls);
 const actualSet = new Set(locs);
@@ -57,8 +62,6 @@ for (const { file, url } of localizedHtml) {
   const expectedUrl = new URL(url);
   const normalizedPath = (value) => value.replace(/\/+$/, "") || "/";
   if (!canonicalUrl || canonicalUrl.origin !== expectedUrl.origin || normalizedPath(canonicalUrl.pathname) !== normalizedPath(expectedUrl.pathname)) fail("Wrong or missing canonical in " + path.relative(dist, file) + ".");
-  const robots = html.match(/<meta name="robots" content="([^"]+)"/i)?.[1] || "";
-  if (/noindex/i.test(robots)) fail(`A sitemap page is marked noindex: ${path.relative(dist, file)}.`);
   const hreflangCount = [...html.matchAll(/hreflang=/gi)].length;
   if (hreflangCount < 4) fail(`Missing language alternates in ${path.relative(dist, file)}.`);
 }
@@ -74,4 +77,4 @@ if (readFileSync(verificationPath, "utf8").trim() !== "google-site-verification:
   fail("Google Search Console verification file has unexpected content.");
 }
 
-console.log(`Build verification passed: ${localizedHtml.length} localized pages, ${locs.length} sitemap URLs, canonical/hreflang/robots and Google verification checks passed.`);
+console.log(`Build verification passed: ${localizedHtml.length} localized pages, ${noindexUrls.length} noindex pages excluded, ${locs.length} sitemap URLs, canonical/hreflang/robots and Google verification checks passed.`);

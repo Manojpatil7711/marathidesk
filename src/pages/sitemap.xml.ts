@@ -21,7 +21,7 @@ const slugs = [
   "retirement-checklist", "revenue", "rti", "scholarship-checklist",
   "service-book-correction", "sources", "tc-application", "terms",
   "text-tools", "tools", "transfer-application", "typing",
-  "witness-notes", "pdf-tools"
+  "witness-notes"
 ];
 
 const xmlEscape = (value: string) =>
