@@ -1,0 +1,13 @@
+---
+import Base from "../../layouts/Base.astro";
+import ToolCard from "../../components/ToolCard.astro";
+---
+<Base lang="en" title="Advocate and Legal Office Desk | MarathiDesk" description="Organise case information, prepare a preliminary document list and find official legal service sources.">
+<section class="hero"><div class="shell"><span class="eyebrow">MAHARASHTRA CITIZEN SERVICES</span><h1>Advocate and Legal Office Desk</h1><p>Organise case information, prepare a preliminary document list and find official legal service sources.</p></div></section><section class="section"><div class="shell"><h2>Available services and tools</h2><div class="grid" style="margin-top:20px"><ToolCard href="/en/case-brief" title="Case Brief Generator" description="Client's initial statement, dated chronology, next hearing date and document list." icon="document" label="Create case brief" />
+<ToolCard href="/en/police-complaint" title="Police Complaint Draft" description="A general draft to state facts clearly; not an official FIR." icon="document" label="Create draft" />
+<ToolCard href="/en/case-study" title="Complete Case Study Builder" description="Chronology, parties, witnesses, evidence, provisions, inconsistencies and next steps." icon="document" label="Build case study" />
+<ToolCard href="/en/witness-notes" title="Witness Recollection Worksheet" description="Record a witness's own recollection, observations and uncertainties neutrally." icon="document" label="Open worksheet" />
+<ToolCard href="/en/criminal-laws" title="BNS / BNSS / BSA Section Finder" description="Brief explanations of selected provisions and an official law directory." icon="document" label="Find a section" />
+<ToolCard href="https://legalservices.maharashtra.gov.in/" title="Maharashtra State Legal Services Authority" description="Information about legal aid and Lok Adalat for eligible people." icon="document" label="Official MSLSA" external={true}/>
+<ToolCard href="https://services.ecourts.gov.in/ecourtindia_v6/" title="eCourts Services" description="Check case status and available court services through the official portal." icon="document" label="Open eCourts" external={true}/></div><div class="disclaimer-panel">These tools are for information gathering and draft organisation only. They do not provide legal opinions or prepare or certify limitation analysis, maintainability, pleadings, vakalatnama, affidavits or court filings. Applicable law, deadlines and procedure must be checked by a lawyer for each case.</div></div></section>
+</Base>
