@@ -13,7 +13,7 @@ const slugs = [
   "charge-handover", "contact", "correction-policy", "crime-guide",
   "criminal-laws", "disclaimer", "editorial-policy", "education",
   "agriculture", "government-employees", "gram-panchayat", "gramin-seva",
-  "land", "land-share-calculator", "labour", "lawyer-desk",
+  "land", "land-record-area-reader", "land-share-calculator", "labour", "lawyer-desk",
   "leave-application", "legal", "legal-dictionary", "lost-docs",
   "maharashtra-services", "mutation-help", "noc-application",
   "number-to-words", "office", "police", "police-complaint",
