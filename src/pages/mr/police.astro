@@ -1,10 +1,11 @@
 ---
 import Base from "../../layouts/Base.astro";
+import ToolCard from "../../components/ToolCard.astro";
 ---
 <Base lang="mr" title="पोलीस अर्ज व नागरिक मसुदे | MarathiDesk" description="पोलीस तक्रार अर्ज आणि हरवलेली कागदपत्रे/वस्तू याबाबत सामान्य मसुदे व मार्गदर्शन.">
 <section class="hero"><div class="shell"><span class="eyebrow">CITIZEN DOCUMENTS</span><h1>पोलीस विभाग</h1><p>पोलीस ठाण्यात अर्ज देताना उपयोगी पडणारे सामान्य मसुदे आणि प्रक्रिया समजून घेण्यासाठी माहिती.</p><div class="actions"><a class="btn primary" href="/mr/police-complaint">तक्रार अर्ज तयार करा →</a><a class="btn secondary" href="/mr/lost-docs">हरवलेल्या कागदपत्रांचा अर्ज →</a></div></div></section>
 <section class="section"><div class="shell"><div class="section-head"><div><h2>उपलब्ध मसुदे</h2><p class="muted">माहिती भरा, मसुदा तपासा आणि Print / PDF करा.</p></div></div><div class="grid">
-<a class="tile" href="/mr/police-complaint"><div class="tile-icon">१</div><h3>पोलीस तक्रार अर्ज</h3><p>घटनेची माहिती देण्यासाठी सामान्य लेखी अर्जाचा संपादनयोग्य नमुना.</p><span class="tile-link">मसुदा उघडा →</span></a>
-<a class="tile" href="/mr/lost-docs"><div class="tile-icon">२</div><h3>हरवलेली कागदपत्रे / वस्तू</h3><p>कागदपत्रे किंवा वस्तू हरवल्याची माहिती देण्यासाठी सामान्य अर्ज.</p><span class="tile-link">मसुदा उघडा →</span></a>
+<ToolCard href="/mr/police-complaint" title="पोलीस तक्रार अर्ज जनरेटर" description="घटनेची माहिती देण्यासाठी सामान्य लेखी अर्जाचा संपादनयोग्य नमुना." icon="police" label="मसुदा उघडा" />
+<ToolCard href="/mr/lost-docs" title="हरवलेली कागदपत्रे अर्ज" description="कागदपत्रे किंवा वस्तू हरवल्याची माहिती देण्यासाठी सामान्य अर्ज." icon="file" label="मसुदा उघडा" />
 </div><p class="notice-text">महत्त्वाचे: हा अधिकृत पोलीस फॉर्म, FIR किंवा NC ची जागा घेणारा दस्तऐवज नाही. चोरी, हरवणे, धमकी किंवा इतर घटनेनुसार योग्य प्रक्रिया वेगळी असू शकते. तातडीच्या मदतीसाठी अधिकृत आपत्कालीन सेवेशी संपर्क साधा.</p></div></section>
 </Base>
