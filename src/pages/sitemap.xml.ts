@@ -11,7 +11,7 @@ const locales = [
 const slugs = [
   "", "about", "bonafide-application", "case-brief", "case-study",
   "charge-handover", "contact", "correction-policy", "crime-guide",
-  "criminal-laws", "disclaimer", "editorial-policy", "education", "family-tree", "self-declaration",
+  "criminal-laws", "disclaimer", "editorial-policy", "education", "family-tree", "self-declaration", "stamp-duty-calculator",
   "agriculture", "government-employees", "gram-panchayat", "gramin-seva",
   "land", "land-record-area-reader", "land-share-calculator", "labour", "lawyer-desk",
   "leave-application", "legal", "legal-dictionary", "lost-docs",

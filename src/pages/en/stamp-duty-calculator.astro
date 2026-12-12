@@ -1,0 +1,59 @@
+---
+import Base from "../../layouts/Base.astro";
+const t={"title":"Maharashtra Stamp Duty & Registration Fee Calculator","desc":"Estimate stamp duty and registration fee for a Maharashtra property conveyance using agreement value and ready reckoner value.","eyebrow":"MAHARASHTRA PROPERTY COST ESTIMATOR","intro":"A preliminary estimate for an ordinary property sale deed, based on the higher of agreement value and IGR ready reckoner value. Verify and enter local surcharges separately.","guide":"How to calculate","steps":["Enter the agreement value and the IGR e-ASR ready reckoner value.","Choose the property's local area category; the corresponding base stamp duty rate will apply.","Verify the applicable local surcharge / cess with the official office and enter its percentage. Without it, the total remains incomplete.","Select the women concession only if a residential property is purchased solely in the name of woman/women.","Review the estimate and confirm the final amount through i-SARITA / the Sub-Registrar office."],"agreement":"Agreement value (₹)","asr":"Ready reckoner / e-ASR value (₹)","area":"Property location / area","areaOptions":[["urban","Municipal corporation / council / nagar panchayat / cantonment / MMR influence area"],["rural","Gram Panchayat area (outside MMR influence area)"]],"property":"Property type","residential":"Residential","commercial":"Commercial / open land","buyer":"Purchaser ownership","male":"Male / mixed joint purchasers","women":"Women purchasers only","surcharge":"Local surcharge / cess (%)","surchargeHint":"This rate varies by location. Verify with IGR / Sub-Registrar; entering 0 without checking leaves the total incomplete.","base":"Base stamp duty rate","calc":"Calculate estimate","basis":"Value used for duty","duty":"Base stamp duty","concession":"Women concession","extra":"Local surcharge / cess","stamp":"Estimated total stamp duty","reg":"Estimated registration fee","total":"Total preliminary estimate","note":"Preliminary registration fee formula: ₹100 up to ₹10,000; thereafter ₹10 for every additional ₹1,000 or part thereof; maximum ₹30,000. Actual fees may differ if the official table is amended.","warning":"Important limitations","warn":"This calculator gives a preliminary estimate only for an ordinary conveyance / sale deed of immovable property. Gift deeds, leases, mortgages, development agreements, powers of attorney, special agricultural land transactions and other exemptions are excluded. The 5% / 4% rates are the base rates under Article 25(b) of the Maharashtra Stamp Act; local surcharge / metro cess / LBT or other levies may apply separately. Enter the correct ready reckoner value. Document handling, scanning, lawyer, agent and service charges are excluded. Pay only the final amount calculated through the official i-SARITA process.","links":"Official verification links","copy":"Copy estimate","status":"","female":"Women concession: 1 percentage-point reduction in the base Article 25(b) rate for a residential property purchased solely by woman/women. Not available where a male co-purchaser is named.","placeholder":"e.g. 0.5","error":"Enter both values above zero and a surcharge of zero or more.","source":"Legal reference: Maharashtra Stamp Act, Schedule I, Article 25(b). Verify local surcharge and final valuation with IGR."};
+---
+<Base lang="en" title={t.title+" | MarathiDesk"} description={t.desc}>
+<section class="hero"><div class="shell"><span class="eyebrow">{t.eyebrow}</span><h1>{t.title}</h1><p>{t.intro}</p><div class="actions"><a class="btn primary" href="#stamp-calc">{t.calc} ↓</a><a class="btn secondary" href="#official-links">{t.links} ↗</a></div></div></section>
+<section class="section" id="stamp-calc"><div class="shell" style="max-width:980px">
+<div class="usage-panel"><strong>{t.guide}</strong><ol>{t.steps.map(s=><li>{s}</li>)}</ol></div>
+<div class="studio-card"><div class="stamp-fields">
+<label>{t.agreement}<input id="stamp-agreement" type="number" min="1" step="1" placeholder="5000000"/></label>
+<label>{t.asr}<input id="stamp-asr" type="number" min="1" step="1" placeholder="5200000"/></label>
+<label>{t.area}<select id="stamp-area">{t.areaOptions.map(o=><option value={o[0]}>{o[1]}</option>)}</select></label>
+<label>{t.property}<select id="stamp-property"><option value="residential">{t.residential}</option><option value="commercial">{t.commercial}</option></select></label>
+<label>{t.buyer}<select id="stamp-buyer"><option value="male">{t.male}</option><option value="women">{t.women}</option></select></label>
+<label>{t.surcharge}<input id="stamp-surcharge" type="number" min="0" max="20" step="0.01" value="0"/></label>
+</div>
+<p class="field-hint">{t.surchargeHint}</p><p class="field-hint">{t.female}</p>
+<div class="tool-row"><button id="stamp-calculate" class="tool-btn dark" type="button">{t.calc}</button><span id="stamp-error" class="error" role="status" aria-live="polite"></span></div>
+<div id="stamp-results" class="stamp-results" hidden>
+<div class="stamp-result-head"><span>{t.basis}</span><strong id="stamp-basis">—</strong></div>
+<div class="stamp-result-grid"><div><span>{t.base}</span><strong id="stamp-base">—</strong></div><div><span>{t.duty}</span><strong id="stamp-duty">—</strong></div><div><span>{t.concession}</span><strong id="stamp-concession">—</strong></div><div><span>{t.extra}</span><strong id="stamp-extra">—</strong></div><div><span>{t.stamp}</span><strong id="stamp-total-duty">—</strong></div><div><span>{t.reg}</span><strong id="stamp-reg">—</strong></div></div>
+<div class="stamp-grand"><span>{t.total}</span><strong id="stamp-grand">—</strong></div>
+<p class="field-hint">{t.note}</p><button id="stamp-copy" class="tool-btn" type="button">{t.copy}</button><span id="stamp-copy-status" class="field-hint" aria-live="polite"></span>
+</div></div>
+<div class="disclaimer-panel"><strong>{t.warning}:</strong> {t.warn}</div>
+<div class="usage-panel" id="official-links"><strong>{t.links}</strong><ul><li><a href="https://igrmaharashtra.gov.in/" target="_blank" rel="noopener noreferrer">IGR Maharashtra — Department of Registration and Stamps</a></li><li><a href="https://easr.igrmaharashtra.gov.in/" target="_blank" rel="noopener noreferrer">IGR e-ASR — Ready Reckoner</a></li><li><a href="https://pdeigr.maharashtra.gov.in/" target="_blank" rel="noopener noreferrer">i-SARITA Public Data Entry</a></li><li><a href="https://gras.mahakosh.gov.in/" target="_blank" rel="noopener noreferrer">GRAS — Government payment portal</a></li><li><a href="https://old-lj.maharashtra.gov.in/Site/Upload/Acts/Act_No_60_of_1958_13-03-2026.pdf" target="_blank" rel="noopener noreferrer">Maharashtra Stamp Act — Article 25(b)</a></li></ul><p class="field-hint">{t.source}</p></div>
+</div></section>
+<style>
+.stamp-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.stamp-fields label{display:grid;gap:7px;font-size:13px;font-weight:800;color:#26334b}.stamp-fields input,.stamp-fields select{width:100%;box-sizing:border-box;min-height:48px;padding:12px;border:1px solid #cfd6e2;border-radius:9px;background:#fbfcff;color:#172033;font:inherit}.stamp-fields input:focus,.stamp-fields select:focus{outline:0;border-color:#6d5a9e;box-shadow:0 0 0 3px #6d5a9e20}.field-hint{font-size:12px;line-height:1.7;color:#667085;margin:12px 0}.stamp-results{margin-top:22px;padding:18px;border:1px solid #dfe4ee;border-radius:14px;background:#f7f8fb}.stamp-result-head,.stamp-grand{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px;background:#fff;border:1px solid #e1e5ee;border-radius:10px}.stamp-result-head strong,.stamp-grand strong{font-size:22px;color:#172039;font-variant-numeric:tabular-nums}.stamp-result-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}.stamp-result-grid div{background:#fff;border:1px solid #e1e5ee;border-radius:10px;padding:12px}.stamp-result-grid span{display:block;font-size:11px;color:#68738a}.stamp-result-grid strong{display:block;font-size:15px;color:#172039;margin-top:6px;overflow-wrap:anywhere}.stamp-grand{background:#172039;color:#fff}.stamp-grand strong{color:#fff}.tool-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}.error{font-size:12px;color:#a12d3a}.studio-card{background:#fff;border:1px solid #e3e7ef;border-radius:16px;padding:22px;box-shadow:0 8px 26px #1820330a}@media(max-width:620px){.stamp-fields{grid-template-columns:1fr}.stamp-result-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stamp-result-head,.stamp-grand{align-items:flex-start;flex-direction:column}.studio-card{padding:16px}}
+</style>
+<script>
+const $=(id)=>document.getElementById(id);
+const money=(n)=>new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:0}).format(n);
+let summary="";
+function calculate(){
+ const agreement=Number($("stamp-agreement").value),asr=Number($("stamp-asr").value),surcharge=Number($("stamp-surcharge").value);
+ const error=$("stamp-error");$("stamp-copy-status").textContent="";
+ if(!Number.isFinite(agreement)||!Number.isFinite(asr)||agreement<=0||asr<=0||!Number.isFinite(surcharge)||surcharge<0||surcharge>20){error.textContent=t.error;$("stamp-results").hidden=true;summary="";return;}
+ error.textContent="";
+ const basis=Math.max(agreement,asr);
+ const baseRate=$("stamp-area").value==="rural"?4:5;
+ const eligible=$("stamp-property").value==="residential"&&$("stamp-buyer").value==="women";
+ const concession=eligible?1:0;
+ const finalBase=Math.max(0,baseRate-concession);
+ const baseDuty=basis*finalBase/100;
+ const local=basis*surcharge/100;
+ const stamp=baseDuty+local;
+ const fee=Math.min(30000,basis<=10000?100:100+Math.ceil((basis-10000)/1000)*10);
+ const total=stamp+fee;
+ const vals={"stamp-basis":money(basis),"stamp-base":baseRate+"%","stamp-duty":money(baseDuty),"stamp-concession":concession? "−1% ("+money(basis/100)+")":"लागू नाही","stamp-extra":surcharge+"% ("+money(local)+")","stamp-total-duty":money(stamp),"stamp-reg":money(fee),"stamp-grand":money(total)};
+ for(const [id,v] of Object.entries(vals))$(id).textContent=v;
+ $("stamp-results").hidden=false;
+ summary=[t.title,"Agreement value: "+money(agreement),"Ready reckoner value: "+money(asr),"Duty basis: "+money(basis),"Base duty rate: "+finalBase+"%","Local surcharge: "+surcharge+"%","Stamp duty estimate: "+money(stamp),"Registration fee estimate: "+money(fee),"Total preliminary estimate: "+money(total),"Final amount must be verified with IGR / Sub-Registrar."].join("\n");
+}
+$("stamp-calculate").addEventListener("click",calculate);
+["stamp-agreement","stamp-asr","stamp-surcharge","stamp-area","stamp-property","stamp-buyer"].forEach(id=>$(id).addEventListener("input",()=>{if(!$("stamp-results").hidden)calculate();}));
+$("stamp-copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(summary);$("stamp-copy-status").textContent="Copied."; }catch{$("stamp-copy-status").textContent="Copy failed; select the result and copy manually.";}});
+</script>
+</Base>
