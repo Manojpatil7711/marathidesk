@@ -51,13 +51,15 @@ export default function initTypingStudio(){
  if(!editor || editor.dataset.ready==="1") return;
  editor.dataset.ready="1";
  const counter=document.querySelector("#counter"), language=document.querySelector("#writing-language");
+ const locale=document.documentElement.lang;
+ const labels={mr:{words:"शब्द",chars:"अक्षरे",clear:"संपूर्ण मजकूर साफ करायचा आहे का?",empty:"कॉपी करण्यासाठी मजकूर लिहा.",done:"कॉपी झाले ✓",fail:"मजकूर निवडला आहे. Copy वापरा."},hi:{words:"शब्द",chars:"अक्षर",clear:"क्या आप पूरा पाठ हटाना चाहते हैं?",empty:"कॉपी करने के लिए पाठ लिखें।",done:"कॉपी हो गया ✓",fail:"पाठ चुन लिया गया है। Copy का उपयोग करें।"},en:{words:"words",chars:"characters",clear:"Clear all text?",empty:"Enter text to copy.",done:"Copied ✓",fail:"Text selected. Use Copy."}}[locale]||{words:"words",chars:"characters",clear:"Clear all text?",empty:"Enter text to copy.",done:"Copied ✓",fail:"Text selected. Use Copy."};
  const roman=document.querySelector("#roman-input"), preview=document.querySelector("#roman-preview");
  const undoButton=document.querySelector("#undo"),redoButton=document.querySelector("#redo");
  const history=[editor.value];let historyIndex=0;
  const syncHistoryButtons=()=>{undoButton.disabled=historyIndex<=0;redoButton.disabled=historyIndex>=history.length-1;};
  const remember=()=>{if(history[historyIndex]===editor.value)return;history.splice(historyIndex+1);history.push(editor.value);if(history.length>101)history.shift();historyIndex=history.length-1;syncHistoryButtons();};
  const restore=(index)=>{historyIndex=index;editor.value=history[historyIndex];editor.focus();updateCount();syncHistoryButtons();};
- const updateCount=()=>{const value=editor.value.trim(),words=value?value.split(/\s+/u).length:0,chars=[...editor.value].length;counter.textContent=words+" शब्द · "+chars+" अक्षरे";};
+ const updateCount=()=>{const value=editor.value.trim(),words=value?value.split(/\s+/u).length:0,chars=[...editor.value].length;counter.textContent=words+" "+labels.words+" · "+chars+" "+labels.chars;};
  const updatePreview=()=>{preview.textContent=roman.value?convertRoman(roman.value):"नमस्कार";};
  editor.addEventListener("input",()=>{remember();updateCount();});
  undoButton.addEventListener("click",()=>{if(historyIndex>0)restore(historyIndex-1);});
@@ -76,7 +78,7 @@ export default function initTypingStudio(){
    editor.setRangeText(converted,start,end,"end");remember();editor.focus();updateCount();
  });
  document.querySelector("#roman-clear").addEventListener("click",()=>{roman.value="";updatePreview();roman.focus();});
- document.querySelector("#clear").addEventListener("click",()=>{if(editor.value&&confirm("संपूर्ण मजकूर साफ करायचा आहे का?")){editor.value="";remember();updateCount();editor.focus();}});
- document.querySelector("#copy").addEventListener("click",async()=>{if(!editor.value){alert("कॉपी करण्यासाठी मजकूर लिहा.");return;}try{await navigator.clipboard.writeText(editor.value);document.querySelector("#copy").textContent="कॉपी झाले ✓";}catch{editor.select();alert("मजकूर निवडला आहे. Copy वापरा.");}});
+ document.querySelector("#clear").addEventListener("click",()=>{if(editor.value&&confirm(labels.clear)){editor.value="";remember();updateCount();editor.focus();}});
+ document.querySelector("#copy").addEventListener("click",async()=>{if(!editor.value){alert(labels.empty);return;}try{await navigator.clipboard.writeText(editor.value);document.querySelector("#copy").textContent=labels.done;}catch{editor.select();alert(labels.fail);}});
  updateCount();updatePreview();
 }
