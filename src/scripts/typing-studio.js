@@ -13,7 +13,7 @@ const dictionary = {
   ghar:"घर", paani:"पाणी", pani:"पाणी", paisa:"पैसा", paise:"पैसे",
   shala:"शाळा", pustak:"पुस्तक", mulga:"मुलगा", mulgi:"मुलगी",
   aaj:"आज", udya:"उद्या", kal:"काल", ata:"आता", nahi:"नाही",
-  ho:"हो", nako:"नको", barobar:"बरोबर", lihा:"लिहा"
+  ho:"हो", nako:"नको", barobar:"बरोबर", liha:"लिहा"
 };
 const consonants = [
  ["ksh","क्ष"],["dny","ज्ञ"],["gy","ज्ञ"],["chh","छ"],["sh","श"],["kh","ख"],["gh","घ"],["ch","च"],["jh","झ"],["th","थ"],["dh","ध"],["ph","फ"],["bh","भ"],["zh","झ"],["ng","ङ"],["ny","ञ"],
@@ -52,14 +52,14 @@ export default function initTypingStudio(){
  editor.dataset.ready="1";
  const counter=document.querySelector("#counter"), language=document.querySelector("#writing-language");
  const locale=document.documentElement.lang;
- const labels={mr:{words:"शब्द",chars:"अक्षरे",clear:"संपूर्ण मजकूर साफ करायचा आहे का?",empty:"कॉपी करण्यासाठी मजकूर लिहा.",done:"कॉपी झाले ✓",fail:"मजकूर निवडला आहे. Copy वापरा."},hi:{words:"शब्द",chars:"अक्षर",clear:"क्या आप पूरा पाठ हटाना चाहते हैं?",empty:"कॉपी करने के लिए पाठ लिखें।",done:"कॉपी हो गया ✓",fail:"पाठ चुन लिया गया है। Copy का उपयोग करें।"},en:{words:"words",chars:"characters",clear:"Clear all text?",empty:"Enter text to copy.",done:"Copied ✓",fail:"Text selected. Use Copy."}}[locale]||{words:"words",chars:"characters",clear:"Clear all text?",empty:"Enter text to copy.",done:"Copied ✓",fail:"Text selected. Use Copy."};
+ const labels={mr:{words:"शब्द",chars:"अक्षरे",clear:"संपूर्ण मजकूर साफ करायचा आहे का?",empty:"कॉपी करण्यासाठी मजकूर लिहा.",done:"कॉपी झाले ✓",fail:"मजकूर निवडला आहे. प्रत तयार करा."},hi:{words:"शब्द",chars:"अक्षर",clear:"क्या आप पूरा पाठ हटाना चाहते हैं?",empty:"कॉपी करने के लिए पाठ लिखें।",done:"कॉपी हो गया ✓",fail:"पाठ चुन लिया गया है। प्रतिलिपि बनाएँ।"},en:{words:"words",chars:"characters",clear:"Clear all text?",empty:"Enter text to copy.",done:"Copied ✓",fail:"Text selected. Use Copy."}}[locale]||{words:"words",chars:"characters",clear:"Clear all text?",empty:"Enter text to copy.",done:"Copied ✓",fail:"Text selected. Use Copy."};
  const roman=document.querySelector("#roman-input"), preview=document.querySelector("#roman-preview");
  const undoButton=document.querySelector("#undo"),redoButton=document.querySelector("#redo");
  const history=[editor.value];let historyIndex=0;
  const syncHistoryButtons=()=>{undoButton.disabled=historyIndex<=0;redoButton.disabled=historyIndex>=history.length-1;};
  const remember=()=>{if(history[historyIndex]===editor.value)return;history.splice(historyIndex+1);history.push(editor.value);if(history.length>101)history.shift();historyIndex=history.length-1;syncHistoryButtons();};
  const restore=(index)=>{historyIndex=index;editor.value=history[historyIndex];editor.focus();updateCount();syncHistoryButtons();};
- const updateCount=()=>{const value=editor.value.trim();const words=typeof Intl!=="undefined"&&Intl.Segmenter?[...new Intl.Segmenter(locale,{granularity:"word"}).segment(value)].filter(x=>x.isWordLike).length:(value?value.split(/\s+/u).length:0);const chars=typeof Intl!=="undefined"&&Intl.Segmenter?[...new Intl.Segmenter(locale,{granularity:"grapheme"}).segment(editor.value)].length:[...editor.value].length;counter.textContent=words+" "+labels.words+" · "+chars+" "+labels.chars;};
+ const updateCount=()=>{const value=editor.value.trim(),activeLocale=language.value||locale;const words=typeof Intl!=="undefined"&&Intl.Segmenter?[...new Intl.Segmenter(activeLocale,{granularity:"word"}).segment(value)].filter(x=>x.isWordLike).length:(value?value.split(/\s+/u).length:0);const chars=typeof Intl!=="undefined"&&Intl.Segmenter?[...new Intl.Segmenter(activeLocale,{granularity:"grapheme"}).segment(editor.value)].length:[...editor.value].length;counter.textContent=words+" "+labels.words+" · "+chars+" "+labels.chars;};
  const updatePreview=()=>{preview.textContent=roman.value?convertRoman(roman.value):"नमस्कार";};
  editor.addEventListener("input",()=>{remember();updateCount();});
  undoButton.addEventListener("click",()=>{if(historyIndex>0)restore(historyIndex-1);});
@@ -69,7 +69,7 @@ export default function initTypingStudio(){
    const cleaned=editor.value.replace(/\r\n?/g,"\n").split("\n").map(line=>line.replace(/[ \t]{2,}/g," ").replace(/[ \t]+([,.;:!?।])/g,"$1").trim()).join("\n").replace(/\n{3,}/g,"\n\n");
    if(cleaned!==editor.value){editor.value=cleaned;remember();updateCount();}
  });
- language.addEventListener("change",()=>{editor.lang=language.value;editor.focus();});
+ language.addEventListener("change",()=>{editor.lang=language.value;updateCount();editor.focus();});
  roman.addEventListener("input",updatePreview);
  document.querySelector("#roman-insert").addEventListener("click",()=>{
    if(!roman.value.trim()) return;
