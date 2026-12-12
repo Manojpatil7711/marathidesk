@@ -4,7 +4,7 @@ const t={"title":"Maharashtra Stamp Duty & Registration Fee Calculator","desc":"
 ---
 <Base lang="en" title={t.title+" | MarathiDesk"} description={t.desc}>
 <section class="hero"><div class="shell"><span class="eyebrow">{t.eyebrow}</span><h1>{t.title}</h1><p>{t.intro}</p><div class="actions"><a class="btn primary" href="#stamp-calc">{t.calc} ↓</a><a class="btn secondary" href="#official-links">{t.links} ↗</a></div></div></section>
-<section class="section" id="stamp-calc" data-error={t.error} data-title={t.title} data-copied={t.copied} data-copy-failed={t.copyFailed} data-not-applicable={t.notApplicable}><div class="shell" style="max-width:980px">
+<section class="section" id="stamp-calc" data-error={t.error} data-title={t.title} data-copied={t.copied} data-copy-failed={t.copyFailed} data-not-applicable={t.notApplicable} data-summary-agreement={t.summaryAgreement} data-summary-asr={t.summaryAsr} data-summary-basis={t.summaryBasis} data-summary-rate={t.summaryRate} data-summary-surcharge={t.summarySurcharge} data-summary-stamp={t.summaryStamp} data-summary-reg={t.summaryReg} data-summary-total={t.summaryTotal} data-summary-seller={t.summarySeller} data-summary-verify={t.summaryVerify}><div class="shell" style="max-width:980px">
 <div class="usage-panel"><strong>{t.guide}</strong><ol>{t.steps.map(s=><li>{s}</li>)}</ol></div>
 <div class="studio-card"><div class="stamp-fields">
 <label>{t.agreement}<input id="stamp-agreement" type="number" min="1" step="1" placeholder="5000000"/><small class="field-help">{t.agreementHelp}</small></label>
