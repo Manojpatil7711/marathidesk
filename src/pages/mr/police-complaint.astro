@@ -1,0 +1,18 @@
+---
+import Base from "../../layouts/Base.astro";
+import DraftBuilder from "../../components/DraftBuilder.astro";
+const fields=[
+ {key:"officer",label:"प्रति (पोलीस ठाण्याचे नाव)",placeholder:"उदा. वरिष्ठ पोलीस निरीक्षक, ______ पोलीस ठाणे",required:true},
+ {key:"applicant",label:"अर्जदाराचे पूर्ण नाव",placeholder:"तुमचे पूर्ण नाव",required:true},
+ {key:"address",label:"पूर्ण पत्ता व संपर्क क्रमांक",placeholder:"पत्ता, मोबाईल क्रमांक",required:true,rows:3},
+ {key:"date",label:"घटनेची तारीख व अंदाजे वेळ",placeholder:"दिनांक आणि वेळ",required:true},
+ {key:"place",label:"घटनेचे ठिकाण",placeholder:"गाव / परिसर / पत्ता",required:true},
+ {key:"details",label:"घटनेचा तपशील",placeholder:"काय घडले, कोण सहभागी होते, उपलब्ध माहिती; तथ्येच लिहा.",required:true,rows:5},
+ {key:"evidence",label:"उपलब्ध पुरावे / साक्षीदार",placeholder:"असल्यास तपशील; नसल्यास रिकामे ठेवा.",rows:3},
+ {key:"request",label:"आपली विनंती",placeholder:"घटनेची नोंद घेऊन योग्य ती कायदेशीर कार्यवाही करावी.",rows:2}
+];
+const template="प्रति,\n{{officer}}\n\nविषय: घटनेबाबत लेखी तक्रार अर्ज.\n\nमहोदय / महोदया,\n\nमी {{applicant}}, राहणार {{address}}, आपणास कळवू इच्छितो/इच्छिते की, दिनांक {{date}} रोजी {{place}} येथे पुढील घटना घडली:\n\n{{details}}\n\nउपलब्ध पुरावे / साक्षीदार: {{evidence}}\n\nमाझी विनंती: {{request}}\n\nवरील माहिती माझ्या माहितीनुसार खरी आहे. कृपया अर्ज स्वीकारून लागू प्रक्रियेनुसार मार्गदर्शन व योग्य ती कार्यवाही करावी.";
+---
+<Base lang="mr" title="पोलीस तक्रार अर्ज नमुना | MarathiDesk" description="माहिती भरून सामान्य मराठी पोलीस तक्रार अर्जाचा मसुदा तयार करा, कॉपी करा किंवा PDF म्हणून प्रिंट करा.">
+<DraftBuilder title="पोलीस तक्रार अर्ज — सामान्य मसुदा" subtitle="घटनेची माहिती स्वतःच्या शब्दांत भरा. मसुदा लगेच तयार होईल; सादर करण्यापूर्वी तपासा." fields={fields} template={template} notice="हा सामान्य लेखी अर्जाचा मसुदा आहे; FIR, NC किंवा अधिकृत पोलीस फॉर्म नाही. घटनेनुसार पोलीस योग्य प्रक्रिया ठरवतील. तातडीचा धोका असल्यास त्वरित अधिकृत आपत्कालीन मदत घ्या."}/>
+</Base>
