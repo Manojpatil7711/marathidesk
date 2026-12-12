@@ -1,29 +1,30 @@
 ---
 import Base from "../../layouts/Base.astro";
+import ToolCard from "../../components/ToolCard.astro";
 ---
 <Base lang="mr" title="MarathiDesk | मराठी अर्ज, नमुने आणि डिजिटल टूल्स" description="महाराष्ट्रासाठी मराठी अर्ज नमुने, पोलीस व कार्यालयीन मसुदे, जमीन मोजणी आणि डिजिटल टूल्स.">
 <section class="hero"><div class="shell"><span class="eyebrow">MAHARASHTRA CITIZEN DESK</span><h1>सरकारी कामांसाठी<br/>उपयोगी डिजिटल मदत.</h1><p>महत्त्वाची साधने आधी वापरा. अर्जाचे नमुने तयार करा, जमीन मोजणी करा आणि मराठी मजकूर संपादित करा.</p><div class="actions"><a class="btn primary" href="/mr/tools">सर्व महत्त्वाची टूल्स →</a><a class="btn secondary" href="#departments">विभाग निवडा</a></div></div></section>
 <section class="section" id="important-tools"><div class="shell"><div class="section-head"><div><h2>महत्त्वाची साधने</h2><p class="muted">सर्वाधिक उपयोगी टूल्स — थेट उघडा आणि वापरा.</p></div></div><div class="grid">
-<a class="tile" href="/mr/police-complaint"><div class="tile-icon">१</div><h3>पोलीस तक्रार अर्ज</h3><p>माहिती भरा → मसुदा तयार → कॉपी / PDF.</p><span class="tile-link">अर्ज तयार करा →</span></a>
-<a class="tile" href="/mr/lost-docs"><div class="tile-icon">२</div><h3>हरवलेली कागदपत्रे अर्ज</h3><p>हरवलेल्या वस्तूची माहिती देण्यासाठी सामान्य अर्ज.</p><span class="tile-link">अर्ज तयार करा →</span></a>
-<a class="tile" href="/mr/leave-application"><div class="tile-icon">३</div><h3>रजा अर्ज जनरेटर</h3><p>कारण व कालावधी भरून संपादनयोग्य अर्ज तयार करा.</p><span class="tile-link">रजा अर्ज तयार करा →</span></a>
-<a class="tile" href="/mr/land"><div class="tile-icon">⌂</div><h3>जमीन मोजणी कॅल्क्युलेटर</h3><p>गुंठे, एकर, हेक्टर, चौ.फूट व चौ.मीटर रूपांतर.</p><span class="tile-link">मोजणी करा →</span></a>
-<a class="tile" href="/mr/revenue"><div class="tile-icon">७/१२</div><h3>महसूल व 7/12 सेवा</h3><p>7/12, 8A, फेरफार आणि अधिकृत सरकारी पोर्टल लिंक.</p><span class="tile-link">महसूल सेवा उघडा →</span></a>
-<a class="tile" href="/mr/education"><div class="tile-icon">EDU</div><h3>शिक्षण व विद्यार्थी सेवा</h3><p>Bonafide, TC अर्ज आणि Scholarship Checklist.</p><span class="tile-link">विद्यार्थी सेवा उघडा →</span></a>
-<a class="tile" href="/mr/gram-panchayat"><div class="tile-icon">४</div><h3>ग्रामपंचायत अर्ज</h3><p>दाखला किंवा स्थानिक सेवा विनंतीचा मसुदा तयार करा.</p><span class="tile-link">अर्ज तयार करा →</span></a>
-<a class="tile" href="/mr/rti"><div class="tile-icon">५</div><h3>RTI अर्ज जनरेटर</h3><p>माहिती अधिकारासाठी अभिलेख मागणीचा मसुदा तयार करा.</p><span class="tile-link">RTI तयार करा →</span></a>
-<a class="tile" href="/mr/typing"><div class="tile-icon">अ</div><h3>मराठी टायपिंग स्टुडिओ</h3><p>मराठी / हिंदी / इंग्रजी मजकूर लिहा, कॉपी व स्वच्छ करा.</p><span class="tile-link">टायपिंग सुरू करा →</span></a>
+<ToolCard href="/mr/police-complaint" title="पोलीस तक्रार अर्ज जनरेटर" description="माहिती भरा → मसुदा तयार → कॉपी / PDF." icon="police" label="अर्ज तयार करा" />
+<ToolCard href="/mr/lost-docs" title="हरवलेली कागदपत्रे अर्ज" description="हरवलेल्या वस्तूची माहिती देण्यासाठी सामान्य अर्ज." icon="file" label="अर्ज तयार करा" />
+<ToolCard href="/mr/leave-application" title="रजा अर्ज जनरेटर" description="कारण व कालावधी भरून संपादनयोग्य अर्ज तयार करा." icon="briefcase" label="रजा अर्ज तयार करा" />
+<ToolCard href="/mr/land" title="जमीन मोजणी कॅल्क्युलेटर" description="गुंठे, एकर, हेक्टर, चौ.फूट व चौ.मीटर रूपांतर." icon="land" label="मोजणी करा" />
+<ToolCard href="/mr/revenue" title="महसूल व 7/12 सेवा" description="7/12, 8A, फेरफार आणि अधिकृत सरकारी पोर्टल लिंक." icon="building" label="महसूल सेवा उघडा" />
+<ToolCard href="/mr/education" title="शिक्षण व विद्यार्थी सेवा" description="Bonafide, TC अर्ज आणि Scholarship Checklist." icon="school" label="विद्यार्थी सेवा उघडा" />
+<ToolCard href="/mr/gram-panchayat" title="ग्रामपंचायत अर्ज" description="दाखला किंवा स्थानिक सेवा विनंतीचा मसुदा तयार करा." icon="building" label="अर्ज तयार करा" />
+<ToolCard href="/mr/rti" title="RTI अर्ज जनरेटर" description="माहिती अधिकारासाठी अभिलेख मागणीचा मसुदा तयार करा." icon="file" label="RTI तयार करा" />
+<ToolCard href="/mr/typing" title="मराठी टायपिंग स्टुडिओ" description="मराठी / हिंदी / इंग्रजी मजकूर लिहा, कॉपी व स्वच्छ करा." icon="keyboard" label="टायपिंग सुरू करा" />
 </div></div></section>
 <section class="section" id="departments" style="padding-top:0"><div class="shell"><div class="section-head"><div><h2>सेवा विभाग</h2><p class="muted">तुमच्या कामानुसार योग्य विभाग निवडा.</p></div></div><div class="grid">
-<a class="tile" href="/mr/police"><div class="tile-icon">⚖</div><h3>पोलीस विभाग</h3><p>तक्रार अर्ज, हरवलेली कागदपत्रे आणि नागरिकांसाठी प्राथमिक मार्गदर्शन.</p><span class="tile-link">विभाग उघडा →</span></a>
-<a class="tile" href="/mr/legal"><div class="tile-icon">§</div><h3>कायदेशीर मसुदे</h3><p>हमीपत्र, संमतीपत्र आणि वैयक्तिक कायदेशीर मसुद्यांची माहिती.</p><span class="tile-link">विभाग उघडा →</span></a>
-<a class="tile" href="/mr/office"><div class="tile-icon">▤</div><h3>सरकारी व कार्यालयीन अर्ज</h3><p>रजा अर्ज आणि कार्यालयीन विनंती नमुने.</p><span class="tile-link">विभाग उघडा →</span></a>
-<a class="tile" href="/mr/land"><div class="tile-icon">⌂</div><h3>जमीन मोजणी</h3><p>क्षेत्रफळ रूपांतरण कॅल्क्युलेटर.</p><span class="tile-link">विभाग उघडा →</span></a>
-<a class="tile" href="/mr/revenue"><div class="tile-icon">७/१२</div><h3>महसूल व जमीन अभिलेख</h3><p>7/12, 8A, ई-हक्क, फेरफार आणि दाखले.</p><span class="tile-link">विभाग उघडा →</span></a>
-<a class="tile" href="/mr/education"><div class="tile-icon">EDU</div><h3>शिक्षण व विद्यार्थी सेवा</h3><p>विद्यार्थी अर्ज, TC आणि शिष्यवृत्ती मार्गदर्शन.</p><span class="tile-link">विभाग उघडा →</span></a>
-<a class="tile" href="/mr/gram-panchayat"><div class="tile-icon">ग्रा</div><h3>ग्रामपंचायत सेवा</h3><p>दाखले व स्थानिक सेवा विनंती अर्ज.</p><span class="tile-link">विभाग उघडा →</span></a>
-<a class="tile" href="/mr/rti"><div class="tile-icon">RTI</div><h3>माहिती अधिकार</h3><p>माहिती अधिकार अर्जाचा मसुदा व मार्गदर्शन.</p><span class="tile-link">विभाग उघडा →</span></a>
-<a class="tile" href="/mr/tools"><div class="tile-icon">अ</div><h3>मराठी डिजिटल टूल्स</h3><p>टायपिंग, मजकूर स्वच्छता आणि इतर साधने.</p><span class="tile-link">टूल्स उघडा →</span></a>
+<ToolCard href="/mr/police" title="पोलीस विभाग" description="तक्रार अर्ज, हरवलेली कागदपत्रे आणि नागरिकांसाठी प्राथमिक मार्गदर्शन." icon="document" label="विभाग उघडा" />
+<ToolCard href="/mr/legal" title="कायदेशीर मसुदे" description="हमीपत्र, संमतीपत्र आणि वैयक्तिक कायदेशीर मसुद्यांची माहिती." icon="document" label="विभाग उघडा" />
+<ToolCard href="/mr/office" title="सरकारी व कार्यालयीन अर्ज" description="रजा अर्ज आणि कार्यालयीन विनंती नमुने." icon="document" label="विभाग उघडा" />
+<ToolCard href="/mr/land" title="जमीन मोजणी कॅल्क्युलेटर" description="क्षेत्रफळ रूपांतरण कॅल्क्युलेटर." icon="land" label="विभाग उघडा" />
+<ToolCard href="/mr/revenue" title="महसूल व 7/12 सेवा" description="7/12, 8A, ई-हक्क, फेरफार आणि दाखले." icon="building" label="विभाग उघडा" />
+<ToolCard href="/mr/education" title="शिक्षण व विद्यार्थी सेवा" description="विद्यार्थी अर्ज, TC आणि शिष्यवृत्ती मार्गदर्शन." icon="school" label="विभाग उघडा" />
+<ToolCard href="/mr/gram-panchayat" title="ग्रामपंचायत अर्ज" description="दाखले व स्थानिक सेवा विनंती अर्ज." icon="building" label="विभाग उघडा" />
+<ToolCard href="/mr/rti" title="RTI अर्ज जनरेटर" description="माहिती अधिकार अर्जाचा मसुदा व मार्गदर्शन." icon="file" label="विभाग उघडा" />
+<ToolCard href="/mr/tools" title="मराठी डिजिटल टूल्स" description="टायपिंग, मजकूर स्वच्छता आणि इतर साधने." icon="document" label="टूल्स उघडा" />
 </div></div></section>
 <section class="band" id="about"><div class="shell band-inner"><div><h2>स्वतंत्र नागरिक सहाय्य पोर्टल</h2><p class="muted">हे अधिकृत सरकारी संकेतस्थळ नाही. नमुने सामान्य मसुदे आहेत; लागू नियम व प्रक्रिया तपासूनच वापरा.</p></div><a class="btn primary" href="/mr/tools">सर्व टूल्स पाहा →</a></div></section>
 </Base>
