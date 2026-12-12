@@ -59,7 +59,7 @@ export default function initTypingStudio(){
  const syncHistoryButtons=()=>{undoButton.disabled=historyIndex<=0;redoButton.disabled=historyIndex>=history.length-1;};
  const remember=()=>{if(history[historyIndex]===editor.value)return;history.splice(historyIndex+1);history.push(editor.value);if(history.length>101)history.shift();historyIndex=history.length-1;syncHistoryButtons();};
  const restore=(index)=>{historyIndex=index;editor.value=history[historyIndex];editor.focus();updateCount();syncHistoryButtons();};
- const updateCount=()=>{const value=editor.value.trim(),words=value?value.split(/\s+/u).length:0,chars=[...editor.value].length;counter.textContent=words+" "+labels.words+" · "+chars+" "+labels.chars;};
+ const updateCount=()=>{const value=editor.value.trim();const words=typeof Intl!=="undefined"&&Intl.Segmenter?[...new Intl.Segmenter(locale,{granularity:"word"}).segment(value)].filter(x=>x.isWordLike).length:(value?value.split(/\s+/u).length:0);const chars=typeof Intl!=="undefined"&&Intl.Segmenter?[...new Intl.Segmenter(locale,{granularity:"grapheme"}).segment(editor.value)].length:[...editor.value].length;counter.textContent=words+" "+labels.words+" · "+chars+" "+labels.chars;};
  const updatePreview=()=>{preview.textContent=roman.value?convertRoman(roman.value):"नमस्कार";};
  editor.addEventListener("input",()=>{remember();updateCount();});
  undoButton.addEventListener("click",()=>{if(historyIndex>0)restore(historyIndex-1);});
