@@ -1,20 +1,35 @@
 ---
 import Base from "../../layouts/Base.astro";
+import ToolCard from "../../components/ToolCard.astro";
 ---
-<Base lang="hi" title="MarathiDesk | नागरिक सेवाएँ और डिजिटल साधन" description="महाराष्ट्र के नागरिकों के लिए आवेदन प्रारूप, भूमि मापन और उपयोगी डिजिटल साधन।">
-<section class="hero"><div class="shell"><span class="eyebrow">महाराष्ट्र नागरिक सहायता केंद्र</span><h1>रोज़मर्रा के कामों के लिए<br/>सरल डिजिटल सहायता।</h1><p>आवेदन के प्रारूप तैयार करें, भूमि का माप निकालें और नागरिक सेवाओं की उपयोगी जानकारी एक ही स्थान पर पाएँ।</p><div class="actions"><a class="btn primary" href="#tools">उपयोगी साधन देखें →</a><a class="btn secondary" href="#services">सेवा विभाग देखें</a></div></div></section>
-<section class="section" id="tools"><div class="shell"><h2>उपयोगी डिजिटल साधन</h2><p class="muted">अपना काम चुनें और संबंधित साधन खोलें।</p><div class="grid" style="margin-top:24px">
-<a class="tile" href="/hi/typing"><div class="tile-icon">अ</div><h3>टंकण केंद्र</h3><p>मराठी, हिंदी और अंग्रेज़ी में लिखें, संपादित करें और पाठ की प्रतिलिपि बनाएँ।</p><span class="tile-link">टंकण केंद्र खोलें →</span></a>
-<a class="tile" href="/hi/land"><div class="tile-icon">⌂</div><h3>भूमि क्षेत्रफल परिवर्तक</h3><p>गुंठा, एकड़, हेक्टेयर, वर्ग फुट और वर्ग मीटर में रूपांतरण करें।</p><span class="tile-link">गणक खोलें →</span></a>
-<a class="tile" href="/hi/land-share-calculator"><div class="tile-icon">÷</div><h3>7/12 भूमि हिस्सा गणक</h3><p>भूमि अभिलेख में दर्ज भिन्न के आधार पर क्षेत्रफल का हिस्सा निकालें।</p><span class="tile-link">हिस्सा निकालें →</span></a>
-<a class="tile" href="/hi/gramin-seva"><div class="tile-icon">♧</div><h3>ग्रामीण नागरिक सेवाएँ</h3><p>किसान, भूमि अभिलेख, ग्राम पंचायत और ग्रामीण रोज़गार की आधिकारिक कड़ियाँ।</p><span class="tile-link">सेवाएँ देखें →</span></a>
-<a class="tile" href="/hi/revenue"><div class="tile-icon">▤</div><h3>भूमि और राजस्व सेवाएँ</h3><p>7/12, 8A और नामांतरण अभिलेखों की जानकारी और आधिकारिक कड़ियाँ।</p><span class="tile-link">मार्गदर्शिका खोलें →</span></a>
-<a class="tile" href="/hi/maharashtra-services"><div class="tile-icon">▦</div><h3>महाराष्ट्र सरकारी सेवा निर्देशिका</h3><p>महत्त्वपूर्ण सरकारी विभागों और आधिकारिक पोर्टलों की सूची।</p><span class="tile-link">निर्देशिका खोलें →</span></a>
+<Base lang="hi" title="MarathiDesk | महाराष्ट्र सरकारी सेवाएँ, आवेदन और डिजिटल साधन" description="महाराष्ट्र के नागरिकों, पुलिस और सरकारी कर्मचारियों के लिए विभागवार सहायता, आवेदन प्रारूप और उपयोगी डिजिटल साधन।">
+<section class="hero"><div class="shell"><span class="eyebrow">महाराष्ट्र नागरिक सहायता मंच</span><h1>आपका सरकारी काम।<br/>सही विभाग में। आसान तरीके से।</h1><p>पुलिस, राजस्व, शिक्षा, ग्राम पंचायत और सरकारी कर्मचारी सेवाएँ अलग-अलग खोजें। आवेदन प्रारूप और डिजिटल साधन अलग विभाग में उपयोग करें।</p><div class="actions"><a class="btn primary" href="#departments">विभाग चुनें ↓</a><a class="btn secondary" href="/hi/tools">डिजिटल साधन खोलें →</a></div></div></section>
+<section class="section" id="departments"><div class="shell"><div class="section-head"><div><h2>सरकारी विभागों के अनुसार सहायता</h2><p class="muted">हर विभाग के लिए अलग मार्गदर्शन, आवेदन और आधिकारिक पोर्टल लिंक।</p></div></div><div class="grid">
+<ToolCard href="/hi/police" title="पुलिस और गृह विभाग" description="नागरिक शिकायत, खोए दस्तावेज़, पुलिस सत्यापन और ड्यूटी रजिस्टर प्रारूप।" icon="shield" label="पुलिस विभाग खोलें" featured={true}/>
+<ToolCard href="/hi/revenue" title="राजस्व और भूमि अभिलेख" description="7/12, 8A, नामांतरण, उत्तराधिकार प्रविष्टि और ई-हक्क मार्गदर्शन।" icon="land" label="राजस्व विभाग खोलें" featured={true}/>
+<ToolCard href="/hi/education" title="शिक्षा और विद्यार्थी सेवाएँ" description="Bonafide, स्कूल छोड़ने का प्रमाणपत्र, छात्रवृत्ति और MahaDBT मार्गदर्शन।" icon="school" label="शिक्षा विभाग खोलें" featured={true}/>
+<ToolCard href="/hi/gram-panchayat" title="ग्राम पंचायत और स्थानीय नागरिक सेवाएँ" description="ग्राम पंचायत आवेदन, प्रमाणपत्र और स्थानीय कार्यालयों के लिए प्रारूप।" icon="building" label="ग्राम पंचायत सेवाएँ"/>
+<ToolCard href="/hi/government-employees" title="सरकारी कर्मचारी सेवाएँ" description="अवकाश, स्थानांतरण, NOC, सेवा पुस्तिका, कार्यभार हस्तांतरण और सेवानिवृत्ति तैयारी।" icon="briefcase" label="कर्मचारी विभाग खोलें"/>
+<ToolCard href="/hi/lawyer-desk" title="कानून और कानूनी सहायता" description="कानूनी प्रारूप, केस तैयारी, आपराधिक कानून और सूचना का अधिकार।" icon="scale" label="कानूनी सहायता खोलें"/>
+<ToolCard href="/hi/maharashtra-services" title="अन्य सभी सरकारी विभागों की निर्देशिका" description="श्रम, रोजगार, खाद्य आपूर्ति, पंजीकरण, परिवहन, बिजली और अन्य आधिकारिक पोर्टल खोजें।" icon="list" label="पूरी सेवा निर्देशिका"/>
 </div></div></section>
-<section class="section" id="services" style="padding-top:0"><div class="shell"><h2>सेवा विभाग</h2><p class="muted">नागरिकों की सामान्य आवश्यकताओं के लिए स्वतंत्र मार्गदर्शिकाएँ और आवेदन प्रारूप।</p><div class="grid" style="margin-top:24px">
-<a class="tile" href="/hi/police"><h3>पुलिस सेवाएँ</h3><p>शिकायत प्रारूप, खोए हुए दस्तावेज़ों के आवेदन और सामान्य जानकारी।</p><span class="tile-link">विभाग देखें →</span></a>
-<a class="tile" href="/hi/education"><h3>शिक्षा और विद्यार्थी सेवाएँ</h3><p>विद्यार्थी आवेदन, प्रमाणपत्र और छात्रवृत्ति जाँच सूची।</p><span class="tile-link">विभाग देखें →</span></a>
-<a class="tile" href="/hi/gram-panchayat"><h3>ग्राम पंचायत सेवाएँ</h3><p>स्थानीय प्रमाणपत्र और अनुरोधों के लिए सामान्य आवेदन प्रारूप।</p><span class="tile-link">विभाग देखें →</span></a>
+<section class="section" id="quick-actions"><div class="shell"><div class="section-head"><div><h2>सीधे अपना काम शुरू करें</h2><p class="muted">जानकारी पढ़ने के बजाय साधन खोलें, विवरण भरें और अपना प्रारूप या परिणाम तैयार करें।</p></div></div><div class="grid">
+<ToolCard href="/hi/police-complaint" title="पुलिस शिकायत आवेदन तैयार करें" description="शिकायत का विवरण भरें, प्रारूप जाँचें और प्रिंट/PDF के लिए तैयार करें।" icon="file-pen-line" label="आवेदन तैयार करें" featured={true}/>
+<ToolCard href="/hi/bonafide-application" title="Bonafide आवेदन तैयार करें" description="विद्यार्थी का विवरण भरकर स्कूल/कॉलेज के लिए आवेदन प्रारूप बनाएँ।" icon="graduation-cap" label="Bonafide आवेदन"/>
+<ToolCard href="/hi/tc-application" title="स्कूल छोड़ने के प्रमाणपत्र का आवेदन" description="TC के लिए आवश्यक जानकारी भरकर आवेदन प्रारूप बनाएँ।" icon="file-text" label="TC आवेदन"/>
+<ToolCard href="/hi/leave-application" title="अवकाश आवेदन तैयार करें" description="अवकाश का प्रकार, अवधि और कारण भरकर कार्यालयीन आवेदन बनाएँ।" icon="calendar-days" label="अवकाश आवेदन"/>
+<ToolCard href="/hi/rti" title="RTI आवेदन सहायता और प्रारूप" description="सूचना माँगने के बिंदु तैयार करें और सही प्रक्रिया जाँचें।" icon="scale" label="RTI सहायता"/>
+<ToolCard href="/hi/land" title="भूमि क्षेत्रफल की गणना करें" description="गुंठा, एकड़, हेक्टेयर, वर्ग फुट और वर्ग मीटर में तुरंत गणना करें।" icon="calculator" label="गणना शुरू करें"/>
+<ToolCard href="/hi/land-share-calculator" title="7/12 में भूमि हिस्सा निकालें" description="दर्ज भिन्न के आधार पर भूमि क्षेत्रफल का हिस्सा निकालें।" icon="calculator" label="हिस्सा निकालें"/>
+<ToolCard href="/hi/typing" title="मराठी/हिंदी पाठ टाइप करें" description="मराठी, हिंदी और अंग्रेज़ी पाठ लिखें, संपादित करें और कॉपी करें।" icon="keyboard" label="टाइपिंग शुरू करें"/>
+</div><p class="muted" style="margin-top:16px">ध्यान दें: यहाँ तैयार आवेदन संपादन योग्य प्रारूप हैं। आधिकारिक आवेदन संबंधित सरकारी कार्यालय या अधिकृत पोर्टल की प्रक्रिया के अनुसार जमा करें।</p></div></section>
+<section class="section" id="digital-tools" style="background:#eef1f8"><div class="shell"><div class="section-head"><div><h2>मराठी डिजिटल साधन</h2><p class="muted">ये साधन सरकारी विभागों से अलग हैं। खोलते ही सीधे उपयोग शुरू करें।</p></div><a class="btn secondary" style="color:#182033;border-color:#cbd2e2" href="/hi/tools">सभी साधन →</a></div><div class="grid">
+<ToolCard href="/hi/typing" title="मराठी टंकण केंद्र" description="मराठी, हिंदी और अंग्रेज़ी में लिखें, संपादित करें और कॉपी करें।" icon="keyboard" label="टंकण शुरू करें" featured={true}/>
+<ToolCard href="/hi/text-tools" title="पाठ साफ़ करने के साधन" description="शब्द गिनें, अतिरिक्त खाली जगह और दोहराई गई पंक्तियाँ हटाएँ।" icon="file-text" label="पाठ साधन खोलें"/>
+<ToolCard href="/hi/number-to-words" title="संख्या मराठी शब्दों में" description="अंकों और रुपये-पैसे की राशि को मराठी शब्दों में बदलें।" icon="calculator" label="संख्या बदलें"/>
+<ToolCard href="/hi/land" title="भूमि क्षेत्रफल गणक" description="गुंठा, एकड़, हेक्टेयर, वर्ग फुट और वर्ग मीटर में रूपांतरण करें।" icon="ruler" label="क्षेत्रफल मापें"/>
+<ToolCard href="/hi/land-share-calculator" title="7/12 भूमि हिस्सा गणक" description="दर्ज हिस्से के अनुसार क्षेत्रफल की गणना करें।" icon="calculator" label="हिस्सा मापें"/>
+<ToolCard href="/hi/legal-dictionary" title="सरकारी और कानूनी शब्दों के सरल अर्थ" description="7/12, नामांतरण, उत्तराधिकार, RTI और कानूनी शब्दों के अर्थ समझें।" icon="book-open" label="शब्द खोजें"/>
 </div></div></section>
-<section class="band"><div class="shell band-inner"><div><h2>स्वतंत्र नागरिक सहायता वेबसाइट</h2><p class="muted">MarathiDesk सरकारी वेबसाइट नहीं है। आवेदन प्रारूप सामान्य संदर्भ हैं; वर्तमान नियम और प्रक्रिया आधिकारिक स्रोतों से जाँचें।</p></div><a class="btn primary" href="/hi/typing">टंकण केंद्र खोलें →</a></div></section>
+<section class="band"><div class="shell band-inner"><div><h2>सही आवेदन या सेवा खोज रहे हैं?</h2><p class="muted">विभाग चुनें, आवश्यक जानकारी जाँचें और अंतिम प्रक्रिया संबंधित आधिकारिक सरकारी पोर्टल पर पूरी करें।</p></div><a class="btn primary" href="/hi/maharashtra-services">सरकारी सेवा निर्देशिका →</a></div></section>
 </Base>
