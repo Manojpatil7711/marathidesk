@@ -7,7 +7,7 @@ import Base from "../../layouts/Base.astro";
 <script>
 const value=document.querySelector("#land-value"),unit=document.querySelector("#land-unit"),result=document.querySelector("#land-result"),copy=document.querySelector("#land-copy");
 const toSqM={guntha:101.17141056,acre:4046.8564224,sqft:0.09290304,hectare:10000,sqm:1};
-function convert(){const n=Number(value.value);if(value.value.trim()===""||!Number.isFinite(n)||n<0){result.textContent="कृपया शून्य किंवा त्यापेक्षा मोठी योग्य संख्या भरा.";copy.disabled=true;return;}const sqm=n*toSqM[unit.value];const vals=[["गुंठे",sqm/toSqM.guntha],["एकर",sqm/toSqM.acre],["चौरस फूट",sqm/toSqM.sqft],["हेक्टर",sqm/toSqM.hectare],["चौरस मीटर",sqm]];result.textContent=vals.map(([k,v])=>k+": "+v.toLocaleString("en-IN",{maximumFractionDigits:4})).join("\\n");copy.disabled=false;}
+function convert(){const n=Number(value.value);if(value.value.trim()===""||!Number.isFinite(n)||n<0){result.textContent="कृपया शून्य किंवा त्यापेक्षा मोठी योग्य संख्या भरा.";copy.disabled=true;return;}const sqm=n*toSqM[unit.value];const vals=[["गुंठे",sqm/toSqM.guntha],["एकर",sqm/toSqM.acre],["चौरस फूट",sqm/toSqM.sqft],["हेक्टर",sqm/toSqM.hectare],["चौरस मीटर",sqm]];result.textContent=vals.map(([k,v])=>k+": "+v.toLocaleString("en-IN",{maximumFractionDigits:4})).join("\n");copy.disabled=false;}
 value.addEventListener("input",convert);unit.addEventListener("change",convert);copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(result.textContent);copy.textContent="कॉपी झाले ✓";}catch{alert("परिणाम निवडून कॉपी करा.");}});convert();
 </script>
 </Base>
