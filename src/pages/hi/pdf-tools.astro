@@ -2,18 +2,18 @@
 import Base from "../../layouts/Base.astro";
 ---
 <Base lang="hi" title="PDF साधन — जोड़ें, अलग करें, घुमाएँ और तस्वीरों से PDF बनाएँ | MarathiDesk" description="PDF फ़ाइलें जोड़ें, पृष्ठ अलग करें, चुने हुए पृष्ठ निकालें, पृष्ठ घुमाएँ और JPG/PNG तस्वीरों से PDF बनाएँ। फ़ाइल आपके ब्राउज़र में ही संसाधित होती है।">
-<section class="hero"><div class="shell"><span class="eyebrow">PRIVATE PDF WORKSPACE</span><h1>PDF के सभी काम एक ही जगह करें।</h1><p>PDF फ़ाइलें जोड़ें, पृष्ठ अलग करें, चुने हुए पृष्ठ निकालें, पृष्ठ घुमाएँ या तस्वीरों से PDF बनाएँ। फ़ाइल चुनें और आवश्यक साधन का उपयोग करें।</p><div class="actions"><a class="btn primary" href="#pdf-workspace">PDF साधन खोलें ↓</a><a class="btn secondary" href="/hi/tools">सभी साधन</a></div></div></section>
+<section class="hero"><div class="shell"><span class="eyebrow">ब्राउज़र आधारित PDF कार्यक्षेत्र</span><h1>PDF के सभी काम एक ही जगह करें।</h1><p>PDF फ़ाइलें जोड़ें, पृष्ठ अलग करें, चुने हुए पृष्ठ निकालें, पृष्ठ घुमाएँ या तस्वीरों से PDF बनाएँ। फ़ाइल चुनें और आवश्यक साधन का उपयोग करें।</p><div class="actions"><a class="btn primary" href="#pdf-workspace">PDF साधन खोलें ↓</a><a class="btn secondary" href="/hi/tools">सभी साधन</a></div></div></section>
 <section class="section" id="pdf-workspace"><div class="shell">
 <div class="section-head"><div><h2>PDF TOOLBOX</h2><p class="muted">मोबाइल और डेस्कटॉप के लिए सरल PDF साधन।</p></div></div>
 <div class="pdf-grid">
-<button class="pdf-mode active" data-mode="merge">PDF MERGE <small>कई PDF जोड़ें</small></button>
-<button class="pdf-mode" data-mode="split">PDF SPLIT <small>हर पृष्ठ अलग करें</small></button>
-<button class="pdf-mode" data-mode="extract">EXTRACT PAGES <small>चुने हुए पृष्ठ निकालें</small></button>
-<button class="pdf-mode" data-mode="rotate">ROTATE PDF <small>पृष्ठ घुमाएँ</small></button>
-<button class="pdf-mode" data-mode="image">JPG / PNG TO PDF <small>तस्वीरों से PDF बनाएँ</small></button>
+<button class="pdf-mode active" data-mode="merge">PDF जोड़ें <small>कई PDF जोड़ें</small></button>
+<button class="pdf-mode" data-mode="split">PDF विभाजित करें <small>हर पृष्ठ अलग करें</small></button>
+<button class="pdf-mode" data-mode="extract">पृष्ठ निकालें <small>चुने हुए पृष्ठ निकालें</small></button>
+<button class="pdf-mode" data-mode="rotate">PDF घुमाएँ <small>पृष्ठ घुमाएँ</small></button>
+<button class="pdf-mode" data-mode="image">चित्र से PDF <small>तस्वीरों से PDF बनाएँ</small></button>
 </div>
 <div class="pdf-panel">
-<div class="pdf-panel-head"><div><span class="eyebrow">साधन चुनें</span><h2 id="pdf-title">PDF MERGE</h2><p id="pdf-help">दो या अधिक PDF चुनें। चुने गए क्रम में एक PDF बनेगी।</p></div><span class="local-badge">LOCAL PROCESSING</span></div>
+<div class="pdf-panel-head"><div><span class="eyebrow">साधन चुनें</span><h2 id="pdf-title">PDF जोड़ें</h2><p id="pdf-help">दो या अधिक PDF चुनें। चुने गए क्रम में एक PDF बनेगी।</p></div><span class="local-badge">LOCAL PROCESSING</span></div>
 <label class="file-label" for="pdf-files" id="file-label">PDF फ़ाइल चुनें (कम से कम 2)</label>
 <input id="pdf-files" type="file" accept="application/pdf" multiple />
 <div id="page-options" hidden><label for="page-range">पृष्ठ संख्या (जैसे 1, 3-5)</label><input id="page-range" type="text" placeholder="1, 3-5" /><p class="muted small">खाली छोड़ने पर सभी पृष्ठ लिए जाएँगे। पृष्ठ संख्या 1 से शुरू होती है।</p></div>
@@ -30,11 +30,11 @@ import Base from "../../layouts/Base.astro";
 </style>
 <script>
 const modes = {
- merge:{title:"PDF MERGE",help:"दो या अधिक PDF चुनें। चुने गए क्रम में एक PDF बनेगी।",accept:"application/pdf",multiple:true,label:"PDF फ़ाइल चुनें (कम से कम 2)"},
- split:{title:"PDF SPLIT",help:"एक PDF चुनें। हर पृष्ठ अलग PDF के रूप में डाउनलोड होगा।",accept:"application/pdf",multiple:false,label:"एक PDF फ़ाइल चुनें"},
- extract:{title:"EXTRACT PAGES",help:"एक PDF चुनें और निकालने के लिए पृष्ठ संख्या दर्ज करें।",accept:"application/pdf",multiple:false,label:"एक PDF फ़ाइल चुनें"},
- rotate:{title:"ROTATE PDF",help:"एक PDF चुनें और सभी पृष्ठों को 90°, 180° या 270° घुमाएँ।",accept:"application/pdf",multiple:false,label:"एक PDF फ़ाइल चुनें"},
- image:{title:"JPG / PNG TO PDF",help:"एक या अधिक JPG/PNG तस्वीरें चुनें। हर तस्वीर अलग पृष्ठ पर रखी जाएगी।",accept:"image/jpeg,image/png,image/webp",multiple:true,label:"तस्वीरें चुनें (JPG / PNG / WebP)"}
+ merge:{title:"PDF जोड़ें",help:"दो या अधिक PDF चुनें। चुने गए क्रम में एक PDF बनेगी।",accept:"application/pdf",multiple:true,label:"PDF फ़ाइल चुनें (कम से कम 2)"},
+ split:{title:"PDF विभाजित करें",help:"एक PDF चुनें। हर पृष्ठ अलग PDF के रूप में डाउनलोड होगा।",accept:"application/pdf",multiple:false,label:"एक PDF फ़ाइल चुनें"},
+ extract:{title:"पृष्ठ निकालें",help:"एक PDF चुनें और निकालने के लिए पृष्ठ संख्या दर्ज करें।",accept:"application/pdf",multiple:false,label:"एक PDF फ़ाइल चुनें"},
+ rotate:{title:"PDF घुमाएँ",help:"एक PDF चुनें और सभी पृष्ठों को 90°, 180° या 270° घुमाएँ।",accept:"application/pdf",multiple:false,label:"एक PDF फ़ाइल चुनें"},
+ image:{title:"चित्र से PDF",help:"एक या अधिक JPG/PNG तस्वीरें चुनें। हर तस्वीर अलग पृष्ठ पर रखी जाएगी।",accept:"image/jpeg,image/png,image/webp",multiple:true,label:"तस्वीरें चुनें (JPG / PNG / WebP)"}
 };
 let mode="merge";
 const files=document.querySelector("#pdf-files"), status=document.querySelector("#pdf-status");
