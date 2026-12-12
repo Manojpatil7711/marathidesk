@@ -1,0 +1,87 @@
+---
+const { locale = "mr" } = Astro.props;
+const ui = {
+  mr: { eyebrow:"महसूल व जमीन अभिलेख", title:"७/१२ क्षेत्रफळ वाचक", intro:"७/१२ उताऱ्यावरील हेक्टर–आर–चौरस मीटर क्षेत्रफळ वाचा. उदाहरण: 0.45.50 म्हणजे 0 हेक्टर, 45 आर आणि 50 चौरस मीटर.", how:"कसे वापरावे?", steps:"उताऱ्यावरील हेक्टर, आर आणि चौरस मीटरची मूल्ये स्वतंत्र भरा. उदाहरण बटण वापरून 0.45.50 तपासू शकता.", hectare:"हेक्टर (Hectare)", are:"आर (Are)", sqm:"चौरस मीटर (Sq. m)", example:"उदाहरण भरा: 0.45.50", clear:"रीसेट", copy:"निकाल कॉपी करा", reference:"महत्त्वाची माहिती", unitNote:"महाराष्ट्र भूमिअभिलेख विभागानुसार शेतीच्या क्षेत्रासाठी हेक्टर–आर आणि अकृषिक क्षेत्रासाठी चौरस मीटर हे एकक वापरले जातात. 1 हेक्टर = 100 आर = 10,000 चौ.मी.; 1 आर = 100 चौ.मी.", official:"महाराष्ट्र भूमिअभिलेख विभाग", disclaimer:"हे केवळ गणिती रूपांतर साधन आहे. हा अधिकृत ७/१२ उतारा, मोजणी नकाशा, मालकीचा पुरावा किंवा सरकारी प्रमाणपत्र नाही. मूळ उताऱ्यावरील एकक तपासा आणि अधिकृत कामासाठी भूमिअभिलेख विभागाची पडताळणी करा." },
+  hi: { eyebrow:"राजस्व और भूमि अभिलेख", title:"7/12 क्षेत्रफल रीडर", intro:"7/12 उतारे में दर्ज हेक्टेयर–आर–वर्ग मीटर क्षेत्रफल पढ़ें और दूसरे मापों में बदलें। उदाहरण: 0.45.50 का अर्थ 0 हेक्टेयर, 45 आर और 50 वर्ग मीटर है।", how:"इसे कैसे उपयोग करें?", steps:"उतारे में दिए हेक्टेयर, आर और वर्ग मीटर के मान अलग-अलग भरें। उदाहरण बटन से 0.45.50 जाँच सकते हैं।", hectare:"हेक्टेयर (Hectare)", are:"आर (Are)", sqm:"वर्ग मीटर (Sq. m)", example:"उदाहरण भरें: 0.45.50", clear:"रीसेट", copy:"परिणाम कॉपी करें", reference:"महत्त्वपूर्ण जानकारी", unitNote:"महाराष्ट्र भूमि अभिलेख विभाग के अनुसार कृषि भूमि के लिए हेक्टेयर–आर और गैर-कृषि भूमि के लिए वर्ग मीटर का उपयोग किया जाता है। 1 हेक्टेयर = 100 आर = 10,000 वर्ग मीटर; 1 आर = 100 वर्ग मीटर।", official:"महाराष्ट्र भूमि अभिलेख विभाग", disclaimer:"यह केवल गणितीय रूपांतरण साधन है। यह आधिकारिक 7/12 उतारा, मापन नक्शा, स्वामित्व प्रमाण या सरकारी प्रमाणपत्र नहीं है। मूल उतारे में दिया माप जाँचें और आधिकारिक कार्य के लिए भूमि अभिलेख विभाग से पुष्टि करें।" },
+  en: { eyebrow:"REVENUE & LAND RECORDS", title:"7/12 Land Area Reader", intro:"Read the hectare–are–square metre area shown on a Maharashtra 7/12 extract and convert it to other units. Example: 0.45.50 means 0 hectares, 45 ares and 50 square metres.", how:"How to use", steps:"Enter the hectare, are and square metre values exactly as shown on the extract. Use the example button to test 0.45.50.", hectare:"Hectare", are:"Are", sqm:"Square metres", example:"Load example: 0.45.50", clear:"Reset", copy:"Copy result", reference:"Important information", unitNote:"The Maharashtra Land Records Department states that agricultural land is commonly recorded in hectare–are units, while non-agricultural land is recorded in square metres. 1 hectare = 100 ares = 10,000 sq m; 1 are = 100 sq m.", official:"Maharashtra Land Records Department", disclaimer:"This is a mathematical conversion tool only. It is not an official 7/12 extract, survey map, proof of ownership or government certificate. Check the unit printed on the original record and confirm official matters with the Land Records Department." }
+};
+const t = ui[locale] || ui.mr;
+---
+<section class="hero"><div class="shell"><span class="eyebrow">{t.eyebrow}</span><h1>{t.title}</h1><p>{t.intro}</p></div></section>
+<section class="section"><div class="shell">
+  <div class="usage-panel"><strong>{t.how}</strong><p>{t.steps}</p></div>
+  <div class="studio-card" data-land-record-reader>
+    <div class="land-record-fields">
+      <label>{t.hectare}<input type="number" min="0" step="1" value="0" inputmode="numeric" data-area="hectare"/></label>
+      <label>{t.are}<input type="number" min="0" step="1" value="0" inputmode="numeric" data-area="are"/></label>
+      <label>{t.sqm}<input type="number" min="0" step="1" value="0" inputmode="numeric" data-area="sqm"/></label>
+    </div>
+    <div class="tool-row"><div class="tool-actions"><button type="button" class="tool-btn dark" data-example>{t.example}</button><button type="button" class="tool-btn" data-reset>{t.clear}</button></div><button type="button" class="tool-btn dark" data-copy>{t.copy}</button></div>
+    <div class="land-record-output" data-output aria-live="polite"></div>
+  </div>
+  <div class="usage-panel land-record-reference"><strong>{t.reference}</strong><p>{t.unitNote}</p><a href="https://bhumiabhilekh.maharashtra.gov.in/" target="_blank" rel="noopener noreferrer">{t.official} ↗</a></div>
+  <div class="disclaimer-panel"><strong>Important / महत्त्वाचे:</strong> {t.disclaimer}</div>
+</div></section>
+<script>
+const reader = document.querySelector("[data-land-record-reader]");
+if (reader && !reader.dataset.initialized) {
+  reader.dataset.initialized = "true";
+  const locale = document.documentElement.lang === "hi" ? "hi" : document.documentElement.lang === "en" ? "en" : "mr";
+  const labels = {
+    mr: {record:"नोंदीतील स्वरूप",total:"एकूण क्षेत्रफळ",sqm:"चौरस मीटर",hectare:"हेक्टर",are:"आर",acre:"एकर",guntha:"गुंठे",sqft:"चौरस फूट",sqyd:"चौरस यार्ड",error:"कृपया शून्य किंवा त्यापेक्षा मोठी पूर्ण संख्या भरा. दशांश वापरू नका.",copied:"निकाल कॉपी झाला.",copyFail:"कॉपी करता आली नाही. निकाल निवडून कॉपी करा."},
+    hi: {record:"रिकॉर्ड का प्रारूप",total:"कुल क्षेत्रफल",sqm:"वर्ग मीटर",hectare:"हेक्टेयर",are:"आर",acre:"एकड़",guntha:"गुंठा",sqft:"वर्ग फुट",sqyd:"वर्ग गज",error:"कृपया शून्य या उससे बड़ी पूर्ण संख्या भरें। दशमलव का उपयोग न करें।",copied:"परिणाम कॉपी हो गया।",copyFail:"कॉपी नहीं हो सका। परिणाम चुनकर कॉपी करें।"},
+    en: {record:"Record format",total:"Total area",sqm:"square metres",hectare:"hectares",are:"ares",acre:"acres",guntha:"guntha",sqft:"square feet",sqyd:"square yards",error:"Enter non-negative whole numbers only. Do not use decimals.",copied:"Result copied.",copyFail:"Could not copy. Select and copy the result manually."}
+  }[locale];
+  const inputs = {
+    hectare: reader.querySelector('[data-area="hectare"]'),
+    are: reader.querySelector('[data-area="are"]'),
+    sqm: reader.querySelector('[data-area="sqm"]')
+  };
+  const output = reader.querySelector("[data-output]");
+  const copyButton = reader.querySelector("[data-copy]");
+  const number = (value) => Number(value).toLocaleString("en-IN", {maximumFractionDigits:4});
+  let latestText = "";
+  function calculate() {
+    const values = Object.values(inputs).map((input) => input.value.trim());
+    if (values.some((value) => value === "" || !Number.isSafeInteger(Number(value)) || Number(value) < 0)) {
+      output.textContent = labels.error; latestText = ""; copyButton.disabled = true; return;
+    }
+    const total = Number(inputs.hectare.value) * 10000 + Number(inputs.are.value) * 100 + Number(inputs.sqm.value);
+    if (!Number.isSafeInteger(total)) { output.textContent = labels.error; latestText = ""; copyButton.disabled = true; return; }
+    const h = Math.floor(total / 10000);
+    const remaining = total - h * 10000;
+    const a = Math.floor(remaining / 100);
+    const m = remaining - a * 100;
+    const record = h + "." + String(a).padStart(2,"0") + "." + String(m).padStart(2,"0");
+    latestText = [
+      labels.record + ": " + record,
+      labels.total + ": " + number(total) + " " + labels.sqm,
+      labels.hectare + ": " + number(total / 10000),
+      labels.are + ": " + number(total / 100),
+      labels.acre + ": " + number(total / 4046.8564224),
+      labels.guntha + ": " + number(total / 101.17141056),
+      labels.sqft + ": " + number(total * 10.7639104167),
+      labels.sqyd + ": " + number(total * 1.1959900463)
+    ].join("\n");
+    output.textContent = latestText; copyButton.disabled = false;
+  }
+  Object.values(inputs).forEach((input) => input.addEventListener("input", calculate));
+  reader.querySelector("[data-example]").addEventListener("click", () => { inputs.hectare.value="0"; inputs.are.value="45"; inputs.sqm.value="50"; calculate(); });
+  reader.querySelector("[data-reset]").addEventListener("click", () => { inputs.hectare.value="0"; inputs.are.value="0"; inputs.sqm.value="0"; calculate(); });
+  copyButton.addEventListener("click", async () => {
+    if (!latestText) return;
+    try { await navigator.clipboard.writeText(latestText); copyButton.textContent = labels.copied; }
+    catch { output.textContent = latestText + "\n\n" + labels.copyFail; }
+  });
+  calculate();
+}
+</script>
+<style>
+.land-record-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:12px}
+.land-record-fields label{display:grid;gap:7px;color:#26314a;font-size:13px;font-weight:800}
+.land-record-fields input{width:100%;min-width:0;border:1px solid #dce1ed;border-radius:10px;padding:13px 14px;background:#fbfcff;color:#172039;font:inherit;font-weight:600}
+.land-record-fields input:focus{outline:3px solid #8471bd25;border-color:#8471bd}
+.land-record-output{margin-top:18px;padding:18px;background:#f3f5fa;border:1px solid #e2e7f1;border-radius:12px;color:#172039;font-size:14px;line-height:1.9;white-space:pre-line;min-height:70px;font-variant-numeric:tabular-nums}
+.land-record-reference a{display:inline-block;margin-top:8px;color:#51417f;font-weight:800}
+@media(max-width:640px){.land-record-fields{grid-template-columns:1fr}.land-record-fields input{padding:12px}}
+</style>
