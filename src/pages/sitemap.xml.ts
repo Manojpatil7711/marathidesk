@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-const siteUrl=import.meta.env.PUBLIC_SITE_URL?.replace(/\/$/,"");
+const siteUrl=(import.meta.env.PUBLIC_SITE_URL||"https://marathidesk.pages.dev").replace(/\/$/,"");
 const locales=["mr","hi","en"];
 const slugs=["","about","bonafide-application","case-brief","case-study","charge-handover","contact","correction-policy","crime-guide","criminal-laws","disclaimer","editorial-policy","education","government-employees","gram-panchayat","gramin-seva","land","land-share-calculator","lawyer-desk","leave-application","legal","legal-dictionary","lost-docs","maharashtra-services","mutation-help","noc-application","number-to-words","office","pdf-tools","police","police-complaint","police-duty-register","police-services","privacy","retirement-checklist","revenue","rti","scholarship-checklist","service-book-correction","sources","tc-application","terms","text-tools","tools","transfer-application","typing","witness-notes"];
 const paths=["/",...locales.flatMap(locale=>slugs.map(slug=>slug?"/"+locale+"/"+slug:"/"+locale+"/"))];
