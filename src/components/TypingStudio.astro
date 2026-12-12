@@ -8,6 +8,7 @@ const copy = {
 ---
 <section class="studio"><div class="shell">
 <div style="margin-bottom:22px"><span class="eyebrow" style="color:#65559b">MARATHIDESK STUDIO</span><h1 style="font-size:38px;color:#151d32;margin:12px 0 8px;letter-spacing:-1px">{copy.title}</h1><p class="muted">{copy.intro}</p></div>
+<div class="usage-panel"><strong>वापरण्याची पद्धत</strong><ol><li>मुख्य बॉक्समध्ये मराठी, हिंदी किंवा इंग्रजी मजकूर टाइप / पेस्ट करा.</li><li>Undo / Redo ने बदल मागे घ्या किंवा पुन्हा लागू करा.</li><li>Text Cleaner ने अतिरिक्त spaces, अनावश्यक line breaks व विरामचिन्हांपूर्वीची जागा स्वच्छ करा; इंग्रजी अंक देवनागरीत बदलू शकतात.</li><li>Roman Marathi बॉक्समध्ये इंग्रजी अक्षरांत शब्द लिहा, पूर्वदृश्य तपासा आणि Insert निवडा.</li><li>Copy करून मजकूर आपल्या डिव्हाइसवर सेव्ह करा.</li></ol></div>
 <div class="studio-card">
 <div class="studio-top"><h2 style="margin:0;font-size:18px">{copy.text}</h2><label class="count" for="writing-language">{copy.language} <select id="writing-language" class="tool-btn"><option value="mr">मराठी</option><option value="hi">हिंदी</option><option value="en">English</option></select></label></div>
 <textarea id="editor" class="editor" lang="mr" placeholder={copy.placeholder} spellcheck="true"></textarea>
@@ -18,7 +19,7 @@ const copy = {
 <div style="margin-top:15px"><div class="count" style="margin-bottom:7px">{copy.preview}</div><div id="roman-preview" class="editor" style="min-height:72px;white-space:pre-wrap;background:#f3f5fa" aria-live="polite">नमस्कार</div></div>
 <div class="tool-row"><span class="count">{copy.approximate}</span><div class="tool-actions"><button class="tool-btn" id="roman-clear" type="button">{copy.clearRoman}</button><button class="tool-btn dark" id="roman-insert" type="button">{copy.insert}</button></div></div>
 </div>
-<div class="privacy">{copy.privacy}</div>
+<div class="privacy">{copy.privacy}</div><div class="disclaimer-panel"><strong>महत्त्वाचा Disclaimer:</strong> Roman Marathi रूपांतरण हे Beta / अंदाजाधारित आहे; प्रत्येक शब्द, नाव किंवा व्याकरण अचूक असेलच असे नाही. अधिकृत अर्ज, कायदेशीर कागदपत्र किंवा परीक्षेच्या उत्तरात वापरण्यापूर्वी संपूर्ण मजकूर स्वतः तपासा. Text Cleaner वापरण्यापूर्वी मूळ मजकूराची प्रत ठेवा.</div>
 </div>
 <p style="margin-top:20px"><a class="tile-link" href="/mr/typing">मराठी</a> · <a class="tile-link" href="/hi/typing">हिंदी</a> · <a class="tile-link" href="/en/typing">English</a></p>
 </div></section>
