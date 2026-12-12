@@ -1,11 +1,16 @@
 ---
-const { title, subtitle, fields, template, notice = "हा सामान्य मसुदा आहे. परिस्थितीनुसार बदल करा आणि सादर करण्यापूर्वी संबंधित कार्यालय/तज्ज्ञांकडून तपासा." } = Astro.props;
+const { title, subtitle, fields, template, locale = "mr", notice = "हा सामान्य मसुदा आहे. परिस्थितीनुसार बदल करा आणि सादर करण्यापूर्वी संबंधित कार्यालय/तज्ज्ञांकडून तपासा." } = Astro.props;
+const ui = {
+ mr: {eyebrow:"MARATHIDESK DOCUMENT STUDIO",how:"वापरण्याची पद्धत",steps:["खालील आवश्यक माहिती भरा. (*) असलेली माहिती आवश्यक आहे.","उजवीकडील तयार मसुदा तपासा आणि चुकीची माहिती दुरुस्त करा.","{ui.copy} किंवा {ui.print} निवडून Save as PDF करा.","स्वाक्षरी करून संबंधित कार्यालयाच्या सूचनेनुसार सादर करा."],fields:"{ui.fields}",preview:"{ui.preview}",live:"थेट पूर्वदृश्य",reset:"{ui.reset}",copy:"मसुदा कॉपी करा",pdf:"{ui.pdf}",print:"Print / PDF",disclaimer:"महत्त्वाची सूचना:",privacy:"MarathiDesk हे सरकारी पोर्टल नाही. हा संपादनयोग्य सामान्य नमुना आहे; अधिकृत फॉर्म, पावती, FIR/NC किंवा मंजुरीची हमी नाही. नियम व प्रक्रिया संबंधित कार्यालयानुसार बदलू शकतात. संवेदनशील वैयक्तिक माहिती गरज नसताना भरू नका."},
+ hi: {eyebrow:"MARATHIDESK दस्तावेज़ केंद्र",how:"उपयोग करने का तरीका",steps:["नीचे आवश्यक जानकारी भरें। (*) से चिह्नित जानकारी अनिवार्य है।","तैयार प्रारूप का पूर्वावलोकन जाँचें और गलत जानकारी सुधारें।","प्रारूप कॉपी करें या Print / PDF चुनकर Save as PDF करें।","हस्ताक्षर करें और संबंधित कार्यालय के निर्देशों के अनुसार जमा करें।"],fields:"१. आवश्यक जानकारी भरें",preview:"२. तैयार प्रारूप",live:"तत्काल पूर्वावलोकन",reset:"जानकारी मिटाएँ",copy:"प्रारूप कॉपी करें",pdf:"PDF: Print → Save as PDF.",print:"Print / PDF",disclaimer:"महत्त्वपूर्ण सूचना:",privacy:"MarathiDesk सरकारी पोर्टल नहीं है। यह संपादन योग्य सामान्य प्रारूप है; आधिकारिक फॉर्म, रसीद, FIR/NC या स्वीकृति की गारंटी नहीं। नियम और प्रक्रिया संबंधित कार्यालय के अनुसार बदल सकते हैं। अनावश्यक संवेदनशील व्यक्तिगत जानकारी न भरें।"},
+ en: {eyebrow:"MARATHIDESK DOCUMENT STUDIO",how:"How to use",steps:["Fill in the required information below. Fields marked (*) are required.","Review the generated draft and correct any inaccurate information.","Copy the draft or choose Print / PDF and select Save as PDF.","Sign it and submit it according to the relevant office instructions."],fields:"1. Enter the required information",preview:"2. Draft preview",live:"Live preview",reset:"Clear information",copy:"Copy draft",pdf:"PDF: Print → Save as PDF.",print:"Print / PDF",disclaimer:"Important notice:",privacy:"MarathiDesk is not a government portal. This is an editable general template, not an official form, receipt, FIR/NC or guarantee of approval. Rules and procedures may vary by office. Do not enter sensitive personal information unless necessary."}
+}[locale];
 ---
 <section class="studio"><div class="shell">
-  <p class="eyebrow" style="color:#66559b">MARATHIDESK DOCUMENT STUDIO</p>
+  <p class="eyebrow" style="color:#66559b">{ui.eyebrow}</p>
   <h1 style="font-size:34px;color:#151d32;margin:12px 0">{title}</h1>
   <p class="muted" style="margin-bottom:18px">{subtitle}</p>
-  <div class="usage-panel"><strong>वापरण्याची पद्धत</strong><ol><li>खालील आवश्यक माहिती भरा. (*) असलेली माहिती आवश्यक आहे.</li><li>उजवीकडील तयार मसुदा तपासा आणि चुकीची माहिती दुरुस्त करा.</li><li>मसुदा कॉपी करा किंवा Print / PDF निवडून Save as PDF करा.</li><li>स्वाक्षरी करून संबंधित कार्यालयाच्या सूचनेनुसार सादर करा.</li></ol></div>
+  <div class="usage-panel"><strong>{ui.how}</strong><ol>{ui.steps.map((step) => <li>{step}</li>)}</ol></div>
   <div class="draft-layout">
     <div class="studio-card">
       <h2 style="font-size:19px;margin:0 0 16px">१. आवश्यक माहिती भरा</h2>
@@ -18,7 +23,7 @@ const { title, subtitle, fields, template, notice = "हा सामान्�
       </div>
     </div>
     <div class="studio-card draft-preview-card">
-      <div class="studio-top"><h2 style="font-size:19px;margin:0">२. तयार मसुदा</h2><span class="count">Live Preview</span></div>
+      <div class="studio-top"><h2 style="font-size:19px;margin:0">२. तयार मसुदा</h2><span class="count">{ui.live}</span></div>
       <article class="draft-print-area">
         <h2>{title}</h2>
         <pre class="draft-output" data-template={template}>{template}</pre>
@@ -30,7 +35,7 @@ const { title, subtitle, fields, template, notice = "हा सामान्�
       </div>
     </div>
   </div>
-  <div class="disclaimer-panel"><strong>महत्त्वाचा Disclaimer:</strong> {notice} MarathiDesk हे सरकारी पोर्टल नाही. हा संपादनयोग्य सामान्य नमुना आहे; अधिकृत फॉर्म, पावती, FIR/NC किंवा मंजुरीची हमी नाही. नियम व प्रक्रिया संबंधित कार्यालयानुसार बदलू शकतात. संवेदनशील वैयक्तिक माहिती गरज नसताना भरू नका.</div>
+  <div class="disclaimer-panel"><strong>{ui.disclaimer}</strong> {notice} {ui.privacy}</div>
 </div></section>
 <script>
 import "../scripts/draft-builder.js";
