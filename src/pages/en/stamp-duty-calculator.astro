@@ -56,7 +56,7 @@ function calculate(){
  const vals={"stamp-basis":money(basis),"stamp-base":baseRate+"%","stamp-duty":money(baseDuty),"stamp-concession":concession? "−1% ("+money(basis/100)+")":notApplicable,"stamp-extra":surcharge+"% ("+money(local)+")","stamp-total-duty":money(stamp),"stamp-reg":money(fee),"stamp-grand":money(total)};
  for(const [id,v] of Object.entries(vals))$(id).textContent=v;
  $("stamp-results").hidden=false;
- summary=[t.title,"Agreement value: "+money(agreement),"Ready reckoner value: "+money(asr),"Duty basis: "+money(basis),"Base duty rate: "+finalBase+"%","Local surcharge: "+surcharge+"%","Stamp duty estimate: "+money(stamp),"Registration fee estimate: "+money(fee),"Total preliminary estimate: "+money(total),"Final amount must be verified with IGR / Sub-Registrar."].join("\n");
+ summary=[title,"Agreement value: "+money(agreement),"Ready reckoner value: "+money(asr),"Duty basis: "+money(basis),"Base duty rate: "+finalBase+"%","Local surcharge: "+surcharge+"%","Stamp duty estimate: "+money(stamp),"Registration fee estimate: "+money(fee),"Total preliminary estimate: "+money(total),"Final amount must be verified with IGR / Sub-Registrar."].join("\n");
 }
 $("stamp-calculate").addEventListener("click",calculate);
 ["stamp-agreement","stamp-asr","stamp-surcharge","stamp-area","stamp-property","stamp-buyer"].forEach(id=>$(id).addEventListener("input",()=>{if(!$("stamp-results").hidden)calculate();}));
