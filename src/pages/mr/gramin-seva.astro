@@ -1,0 +1,38 @@
+---
+import Base from "../../layouts/Base.astro";
+import ToolCard from "../../components/ToolCard.astro";
+---
+<Base lang="mr" title="ग्रामीण नागरिक सेवा केंद्र | शेतकरी, जमीन, ग्रामपंचायत | MarathiDesk" description="महाराष्ट्रातील ग्रामीण नागरिकांसाठी जमीन व 7/12, शेतकरी योजना, पीक नोंद, ग्रामपंचायत, दाखले, रोजगार व सामाजिक सुरक्षा सेवांचे मार्गदर्शन आणि अधिकृत पोर्टल दुवे.">
+<section class="hero"><div class="shell"><span class="eyebrow">RURAL MAHARASHTRA CITIZEN DESK</span><h1>ग्रामीण नागरिक सेवा केंद्र</h1><p>शेतकरी, जमीनमालक, ग्रामस्थ, विद्यार्थी आणि ज्येष्ठ नागरिकांसाठी आवश्यक सरकारी सेवा, अर्ज मार्गदर्शन आणि उपयोगी कॅल्क्युलेटर — एकाच ठिकाणी.</p><div class="actions"><a class="btn primary" href="#land">जमीन व शेतकरी सेवा ↓</a><a class="btn secondary" href="#citizen">नागरिक सेवा ↓</a></div></div></section>
+
+<section class="section" id="land"><div class="shell"><h2>जमीन, 7/12 आणि महसूल सेवा</h2><p class="muted">जमीन नोंदी पाहणे, गणिती मोजणी आणि अर्ज प्रक्रियेचे मार्गदर्शन.</p><div class="grid">
+<ToolCard href="/mr/land" title="जमीन क्षेत्रफळ रूपांतर" description="गुंठा, एकर, हेक्टर, चौरस फूट आणि चौरस मीटरमध्ये रूपांतर." icon="calculator" label="कॅल्क्युलेटर उघडा" featured={true}/>
+<ToolCard href="/mr/land-share-calculator" title="7/12 हिस्सा गणना" description="नोंदवलेल्या अपूर्णांकानुसार क्षेत्रफळाचे अंकगणिती विभाजन." icon="calculator" label="हिस्सा मोजा" featured={true}/>
+<ToolCard href="/mr/revenue" title="7/12, 8A व डिजिटल सातबारा" description="भूलेख, डिजिटल स्वाक्षरीत अभिलेख आणि महाभूमी सेवा." icon="land" label="महसूल सेवा उघडा"/>
+<ToolCard href="/mr/mutation-help" title="वारस नोंद व फेरफार मार्गदर्शन" description="वारस नोंद, फेरफार स्थिती किंवा अभिलेखातील तफावतीसाठी सामान्य विनंती मसुदा." icon="document" label="मार्गदर्शन घ्या"/>
+<ToolCard href="https://bhumiabhilekh.maharashtra.gov.in/Services" title="जमीन मोजणी व भूमिअभिलेख सेवा" description="ई-मोजणी आणि इतर भूमिअभिलेख सेवांची अधिकृत माहिती तपासा." icon="building" label="अधिकृत सेवा ↗" external={true}/>
+</div></div></section>
+
+<section class="section" id="farmer"><div class="shell"><h2>शेतकरी आणि शेतीविषयक सेवा</h2><p class="muted">Farmer ID, पीक नोंद, अनुदान, विमा व शेतकरी योजनांसाठी अधिकृत पोर्टल.</p><div class="grid">
+<ToolCard href="https://mahadbt.maharashtra.gov.in/Farmer/AgriLogin/AgriLogin" title="MAHADBT FARMER SCHEMES" description="शेतकरी Farmer ID द्वारे लॉगिन, योजना घटक, अर्ज स्थिती आणि लाभार्थी माहिती." icon="sprout" label="शेतकरी पोर्टल ↗" external={true} featured={true}/>
+<ToolCard href="https://mhfr.agristack.gov.in/" title="FARMER ID / AGRISTACK" description="Farmer Registry आणि जमीन जोडणीबाबत अधिकृत नोंदणी माहिती. OTP कोणालाही सांगू नका." icon="id-card" label="Farmer Registry ↗" external={true}/>
+<ToolCard href="https://pmkisan.gov.in/" title="PM-KISAN" description="पात्रता, लाभार्थी स्थिती, e-KYC आणि अधिकृत PM-KISAN माहिती." icon="indian-rupee" label="PM-KISAN उघडा ↗" external={true}/>
+<ToolCard href="https://mhdcs.agristack.gov.in/" title="DIGITAL CROP SURVEY" description="महाराष्ट्र डिजिटल पीक सर्वेक्षणासाठी अधिकृत पोर्टल व नोंदणी माहिती." icon="sprout" label="पीक सर्वेक्षण ↗" external={true}/>
+<ToolCard href="https://mahadbt.maharashtra.gov.in/Farmer/" title="शेती अनुदान व अर्ज स्थिती" description="कृषी यांत्रिकीकरण, सिंचन, फलोत्पादन व उपलब्ध घटकांसाठी सूचना तपासा." icon="file" label="योजना तपासा ↗" external={true}/>
+</div><div class="usage-panel"><strong>शेतकऱ्यांसाठी लक्षात ठेवा</strong><ul><li>MahaDBT Farmer पोर्टलवर Farmer ID आवश्यक असू शकतो; अधिकृत सूचनांनुसार प्रक्रिया तपासा.</li><li>जमीन इतर गावात असल्यास Farmer ID शी सर्व संबंधित जमिनी जोडण्याबाबत CSC कडून मार्गदर्शन घ्या.</li><li>पीक सर्वेक्षणाची हंगामनिहाय मुदत व पद्धत अधिकृत पोर्टल/अॅपवर तपासा.</li><li>अनुदान मंजुरी, अर्जाची निवड किंवा पैसे मिळण्याची हमी कोणतेही खाजगी संकेतस्थळ देऊ शकत नाही.</li></ul></div></div></section>
+
+<section class="section" id="citizen"><div class="shell"><h2>ग्रामपंचायत आणि नागरिक सेवा</h2><div class="grid">
+<ToolCard href="/mr/gram-panchayat" title="ग्रामपंचायत अर्ज व दाखले" description="ग्रामपंचायत कार्यालयाकडे दाखला किंवा स्थानिक सेवा विनंतीसाठी मसुदा." icon="building" label="अर्ज तयार करा"/>
+<ToolCard href="https://aaplesarkar.mahaonline.gov.in/" title="आपले सरकार — दाखले" description="उत्पन्न, रहिवासी, जात आणि इतर उपलब्ध सेवा; पात्रता व कागदपत्रे तपासा." icon="file" label="अधिकृत पोर्टल ↗" external={true}/>
+<ToolCard href="https://mahafood.gov.in/" title="रेशन कार्ड व सार्वजनिक वितरण" description="रेशन कार्ड, अन्नधान्य वितरण व अन्न-नागरी पुरवठा विभागाची माहिती." icon="users" label="अन्न विभाग ↗" external={true}/>
+<ToolCard href="https://nrega.nic.in/" title="मनरेगा — ग्रामीण रोजगार" description="ग्रामीण रोजगार हमी योजनेची अधिकृत माहिती व संबंधित सेवा." icon="briefcase" label="मनरेगा ↗" external={true}/>
+<ToolCard href="https://pmayg.nic.in/" title="प्रधानमंत्री आवास योजना — ग्रामीण" description="ग्रामीण घरकुल योजनेची अधिकृत माहिती व लाभार्थी तपासणी." icon="home" label="PMAY-G ↗" external={true}/>
+<ToolCard href="/mr/rti" title="सरकारी माहिती मिळवा — RTI" description="माहिती अधिकार अर्जाचा सामान्य मसुदा आणि अर्ज करण्याचे मार्गदर्शन." icon="file" label="RTI मसुदा"/>
+</div></div></section>
+
+<section class="section" id="support"><div class="shell"><h2>इतर ग्रामीण कुटुंब सहाय्य</h2><div class="grid">
+<ToolCard href="/mr/education" title="विद्यार्थी व शिष्यवृत्ती" description="Bonafide, TC आणि शिष्यवृत्ती अर्जासाठी तपासणी यादी." icon="school" label="विद्यार्थी सेवा"/>
+<ToolCard href="/mr/maharashtra-services" title="महाराष्ट्र सरकारी सेवा निर्देशिका" description="विविध विभागांची अधिकृत सेवा व पोर्टल दुवे." icon="building" label="सर्व सेवा पाहा"/>
+<ToolCard href="/mr/legal-dictionary" title="कायदेशीर व महसूल शब्दकोश" description="7/12, फेरफार, वारस नोंद आणि सरकारी संज्ञांचे सोपे अर्थ." icon="book-open" label="शब्दकोश उघडा"/>
+</div><div class="disclaimer-panel"><strong>महत्त्वाची सूचना:</strong> MarathiDesk हे सरकारी संकेतस्थळ नाही आणि कोणत्याही शासकीय विभागाशी संलग्न नाही. आम्ही अर्ज मंजूर करत नाही, प्रमाणपत्रे जारी करत नाही किंवा सरकारी नोंदी बदलत नाही. अधिकृत अर्ज, पात्रता, मुदत, शुल्क आणि कागदपत्रांसाठी संबंधित सरकारी पोर्टल किंवा ग्रामपंचायत/तहसील/कृषी कार्यालयातील अद्ययावत सूचना अंतिम मानाव्यात. आधार, OTP, पासवर्ड किंवा बँक तपशील कोणत्याही अनोळखी व्यक्तीला देऊ नका.</div><p class="notice">अधिकृत पोर्टल दुवे तपासून जोडले आहेत. पोर्टलची उपलब्धता व योजना अटी बदलू शकतात. शेवटचे दुवा पुनरावलोकन: 12 डिसेंबर 2026.</p></div></section>
+</Base>
