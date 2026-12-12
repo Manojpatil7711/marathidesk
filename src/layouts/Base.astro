@@ -13,8 +13,8 @@ const localizedPath = (code) => "/" + code + (routeSuffix === "/" ? "/" : routeS
 <title>{title}</title><meta name="description" content={description} /><meta name="robots" content={noIndex ? "noindex,nofollow" : "index,follow,max-image-preview:large"} />
 {canonical && <link rel="canonical" href={canonical} />}
 {siteUrl && locales.map((locale) => <link rel="alternate" hreflang={locale.tag} href={new URL("/" + locale.code + routeSuffix, siteUrl).toString()} />)}
-{siteUrl && (routeSuffix === "/" || routeSuffix === "/typing") && <link rel="alternate" hreflang="x-default" href={new URL("/mr" + routeSuffix, siteUrl).toString()} />}
-<meta property="og:type" content="website" /><meta property="og:title" content={title} /><meta property="og:description" content={description} />
+{siteUrl && <link rel="alternate" hreflang="x-default" href={new URL("/mr" + routeSuffix, siteUrl).toString()} />}
+<meta property="og:type" content="website" /><meta property="og:title" content={title} /><meta property="og:description" content={description} />{canonical && <meta property="og:url" content={canonical} />}
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" /><slot name="head" />
