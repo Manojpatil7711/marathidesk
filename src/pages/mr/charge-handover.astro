@@ -1,16 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import DraftBuilder from "../../components/DraftBuilder.astro";
-const fields=[
- {key:"office",label:"कार्यालय / विभाग",placeholder:"कार्यालयाचे नाव",required:true},
- {key:"outgoing",label:"कार्यभार सोपवणाऱ्या अधिकाऱ्याचे नाव व पद",placeholder:"नाव व पदनाम",required:true,rows:2},
- {key:"incoming",label:"कार्यभार स्वीकारणाऱ्या अधिकाऱ्याचे नाव व पद",placeholder:"नाव व पदनाम",required:true,rows:2},
- {key:"order",label:"आदेश क्रमांक व दिनांक",placeholder:"लागू असल्यास आदेशाचा संदर्भ"},
- {key:"date",label:"कार्यभार हस्तांतरण दिनांक व वेळ",placeholder:"दिनांक व वेळ",required:true},
- {key:"items",label:"हस्तांतरित नोंदी / कागदपत्रे / वस्तू",placeholder:"फाईल्स, रजिस्टर, चाव्या, उपकरणे इत्यादींची यादी",required:true,rows:5},
- {key:"pending",label:"प्रलंबित कामे / विशेष सूचना",placeholder:"प्रलंबित प्रकरणे व आवश्यक नोंदी",rows:4},
- {key:"remarks",label:"शेरा / तफावत असल्यास",placeholder:"नोंदवायचा शेरा",rows:3}
-];
+const fields=[{key:"office",label:"कार्यालय / विभाग",placeholder:"कार्यालयाचे नाव",required:true},{key:"outgoing",label:"कार्यभार सोपवणाऱ्या अधिकाऱ्याचे नाव व पद",placeholder:"नाव व पदनाम",required:true,rows:2},{key:"incoming",label:"कार्यभार स्वीकारणाऱ्या अधिकाऱ्याचे नाव व पद",placeholder:"नाव व पदनाम",required:true,rows:2},{key:"order",label:"आदेश क्रमांक व दिनांक",placeholder:"लागू असल्यास आदेशाचा संदर्भ"},{key:"date",label:"कार्यभार हस्तांतरण दिनांक व वेळ",placeholder:"दिनांक व वेळ",required:true},{key:"items",label:"हस्तांतरित नोंदी / कागदपत्रे / वस्तू",placeholder:"फाईल्स, रजिस्टर, चाव्या, उपकरणे इत्यादींची यादी",required:true,rows:5},{key:"pending",label:"प्रलंबित कामे / विशेष सूचना",placeholder:"प्रलंबित प्रकरणे व आवश्यक नोंदी",rows:4},{key:"remarks",label:"शेरा / तफावत असल्यास",placeholder:"नोंदवायचा शेरा",rows:3},{key:"inventory",label:"वस्तू / मालमत्ता / फाइलनिहाय तपशील",placeholder:"प्रत्येक वस्तूचा क्रमांक, संख्या, स्थिती आणि संदर्भ स्वतंत्र ओळीत लिहा.",rows:5},{key:"verification",label:"प्रत्यक्ष पडताळणीची स्थिती",type:"select",placeholder:"स्थिती निवडा",options:["सर्व वस्तू व नोंदी पडताळल्या","काही वस्तू / नोंदी प्रलंबित","पडताळणी पूर्ण नाही"],required:true},{key:"witness",label:"साक्षीदार / कार्यालय प्रमुखाचे नाव व पद (लागू असल्यास)",placeholder:"नाव आणि पदनाम"}];
 const template="कार्यालय: {{office}}\n\nकार्यभार हस्तांतरण व स्वीकार नोंद\n\nकार्यभार सोपवणारे: {{outgoing}}\nकार्यभार स्वीकारणारे: {{incoming}}\nआदेश संदर्भ: {{order}}\nहस्तांतरण दिनांक व वेळ: {{date}}\n\nहस्तांतरित नोंदी / कागदपत्रे / वस्तू:\n{{items}}\n\nप्रलंबित कामे / विशेष सूचना:\n{{pending}}\n\nशेरा / तफावत:\n{{remarks}}\n\nवरील तपशील कार्यालयीन अभिलेख व प्रत्यक्ष पडताळणीनुसार नोंदविण्यात येत आहेत.\n\nकार्यभार सोपवणाऱ्याची स्वाक्षरी: __________\nकार्यभार स्वीकारणाऱ्याची स्वाक्षरी: __________\nसाक्षी / कार्यालय प्रमुख (लागू असल्यास): __________";
 ---
 <Base lang="mr" title="कार्यभार हस्तांतरण नोंद नमुना | Charge Handover Memo | MarathiDesk" description="सरकारी कार्यालयासाठी कार्यभार हस्तांतरण व स्वीकार नोंदीचा संपादनयोग्य मराठी मसुदा तयार करा.">
