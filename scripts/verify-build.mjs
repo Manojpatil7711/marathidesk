@@ -51,8 +51,12 @@ if (missing.length || unexpected.length) {
 
 for (const { file, url } of localizedHtml) {
   const html = readFileSync(file, "utf8");
-  const canonical = html.match(/<link rel="canonical" href="([^"]+)"/i)?.[1];
-  if (canonical !== url) fail(`Wrong or missing canonical in ${path.relative(dist, file)}.`);
+  const canonicalTag = [...html.matchAll(/<link\b[^>]*>/gi)].map((match) => match[0]).find((tag) => /\brel=["']canonical["']/i.test(tag));
+  const canonical = canonicalTag?.match(/\bhref=["']([^"']+)["']/i)?.[1];
+  const canonicalUrl = canonical ? new URL(canonical) : null;
+  const expectedUrl = new URL(url);
+  const normalizedPath = (value) => value.replace(/\/+$/, "") || "/";
+  if (!canonicalUrl || canonicalUrl.origin !== expectedUrl.origin || normalizedPath(canonicalUrl.pathname) !== normalizedPath(expectedUrl.pathname)) fail("Wrong or missing canonical in " + path.relative(dist, file) + ".");
   const robots = html.match(/<meta name="robots" content="([^"]+)"/i)?.[1] || "";
   if (/noindex/i.test(robots)) fail(`A sitemap page is marked noindex: ${path.relative(dist, file)}.`);
   const hreflangCount = [...html.matchAll(/hreflang=/gi)].length;
