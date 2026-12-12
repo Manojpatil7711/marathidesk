@@ -1,0 +1,66 @@
+const dictionary = {
+  namaskar:"नमस्कार", namaskaar:"नमस्कार", maharashtra:"महाराष्ट्र", marathi:"मराठी",
+  majha:"माझा", maza:"माझा", maze:"माझे", majhe:"माझे", majhi:"माझी",
+  naav:"नाव", nav:"नाव", aahe:"आहे", ahe:"आहे", mi:"मी", mala:"मला",
+  tumhi:"तुम्ही", tumhala:"तुम्हाला", tu:"तू", amhi:"आम्ही", aamhi:"आम्ही",
+  aamcha:"आमचा", apla:"आपला", apale:"आपले", kay:"काय", kase:"कसे",
+  kasa:"कसा", kashi:"कशी", kuthe:"कुठे", kadhi:"कधी", ka:"का",
+  dhanyavad:"धन्यवाद", dhanyawaad:"धन्यवाद", krupaya:"कृपया",
+  shubhechha:"शुभेच्छा", abhar:"आभार", arj:"अर्ज", police:"पोलीस",
+  sarkar:"सरकार", mahiti:"माहिती", madat:"मदत", pahije:"पाहिजे",
+  kara:"करा", karu:"करू", karaycha:"करायचा", malaa:"मला",
+  changla:"चांगला", changli:"चांगली", changale:"चांगले",
+  ghar:"घर", paani:"पाणी", pani:"पाणी", paisa:"पैसा", paise:"पैसे",
+  shala:"शाळा", pustak:"पुस्तक", mulga:"मुलगा", mulgi:"मुलगी",
+  aaj:"आज", udya:"उद्या", kal:"काल", ata:"आता", nahi:"नाही",
+  ho:"हो", nako:"नको", barobar:"बरोबर", lihा:"लिहा"
+};
+const consonants = [
+ ["ksh","क्ष"],["dny","ज्ञ"],["gy","ज्ञ"],["chh","छ"],["sh","श"],["kh","ख"],["gh","घ"],["ch","च"],["jh","झ"],["th","थ"],["dh","ध"],["ph","फ"],["bh","भ"],["zh","झ"],["ng","ङ"],["ny","ञ"],
+ ["k","क"],["g","ग"],["c","च"],["j","ज"],["T","ट"],["D","ड"],["N","ण"],["t","त"],["d","द"],["n","न"],["p","प"],["b","ब"],["m","म"],["y","य"],["r","र"],["l","ल"],["v","व"],["w","व"],["s","स"],["h","ह"],["L","ळ"],["ळ","ळ"],["f","फ"],["q","क"],["z","ज़"]
+];
+const vowels = [["aa","आ"],["ii","ई"],["ee","ई"],["uu","ऊ"],["oo","ऊ"],["ai","ऐ"],["au","औ"],["a","अ"],["i","इ"],["e","ए"],["u","उ"],["o","ओ"],["R","ऋ"]];
+const signs = {आ:"ा",ई:"ी",ऊ:"ू",ऐ:"ै",औ:"ौ",इ:"ि",ए:"े",उ:"ु",ओ:"ो",ऋ:"ृ",अ:""};
+function transliterateToken(token) {
+ const lower=token.toLowerCase();
+ if(dictionary[lower]) return dictionary[lower];
+ let out="", i=0;
+ while(i<token.length){
+   const rest=token.slice(i);
+   const c=consonants.find(([key])=>rest.startsWith(key));
+   if(c){
+     out+=c[1]; i+=c[0].length;
+     const v=vowels.find(([key])=>token.slice(i).startsWith(key));
+     if(v){out+=signs[v[1]];i+=v[0].length;}
+     else out+="्";
+     continue;
+   }
+   const v=vowels.find(([key])=>rest.startsWith(key));
+   if(v){out+=v[1];i+=v[0].length;continue;}
+   out+=token[i];i++;
+ }
+ return out.replace(/्$/,"");
+}
+function convertRoman(value){return value.split(/(\s+)/).map(part=>/^\s+$/.test(part)?part:transliterateToken(part)).join("");}
+export default function initTypingStudio(){
+ const editor=document.querySelector("#editor");
+ if(!editor || editor.dataset.ready==="1") return;
+ editor.dataset.ready="1";
+ const counter=document.querySelector("#counter"), language=document.querySelector("#writing-language");
+ const roman=document.querySelector("#roman-input"), preview=document.querySelector("#roman-preview");
+ const updateCount=()=>{const value=editor.value.trim(),words=value?value.split(/\s+/u).length:0,chars=[...editor.value].length;counter.textContent=words+" शब्द · "+chars+" अक्षरे";};
+ const updatePreview=()=>{preview.textContent=roman.value?convertRoman(roman.value):"नमस्कार";};
+ editor.addEventListener("input",updateCount);
+ language.addEventListener("change",()=>{editor.lang=language.value;editor.focus();});
+ roman.addEventListener("input",updatePreview);
+ document.querySelector("#roman-insert").addEventListener("click",()=>{
+   if(!roman.value.trim()) return;
+   const start=editor.selectionStart,end=editor.selectionEnd;
+   const converted=convertRoman(roman.value);
+   editor.setRangeText(converted,start,end,"end");editor.focus();updateCount();
+ });
+ document.querySelector("#roman-clear").addEventListener("click",()=>{roman.value="";updatePreview();roman.focus();});
+ document.querySelector("#clear").addEventListener("click",()=>{if(editor.value&&confirm("संपूर्ण मजकूर साफ करायचा आहे का?")){editor.value="";updateCount();editor.focus();}});
+ document.querySelector("#copy").addEventListener("click",async()=>{if(!editor.value){alert("कॉपी करण्यासाठी मजकूर लिहा.");return;}try{await navigator.clipboard.writeText(editor.value);document.querySelector("#copy").textContent="कॉपी झाले ✓";}catch{editor.select();alert("मजकूर निवडला आहे. Copy वापरा.");}});
+ updateCount();updatePreview();
+}

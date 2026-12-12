@@ -1,0 +1,28 @@
+---
+const { locale = "mr" } = Astro.props;
+const copy = {
+ mr: { title:"टायपिंग स्टुडिओ", intro:"मराठी, हिंदी आणि इंग्रजी मजकूर लिहा. Roman Marathi टाइप करून देवनागरीत रूपांतरही करा.", text:"तुमचा मजकूर", language:"भाषा", placeholder:"येथे मजकूर लिहा...", roman:"इंग्रजी अक्षरांत टाइप करा", romanHint:"उदा. namaskar, majha naav Manoj aahe", preview:"रूपांतराचा नमुना", insert:"मजकुरात जोडा", clearRoman:"साफ करा", copy:"मजकूर कॉपी करा", clear:"मजकूर साफ करा", privacy:"तुमचा मजकूर या आवृत्तीत ब्राउझरमध्येच प्रक्रिया होतो. तो सर्व्हरवर पाठवला जात नाही किंवा आपोआप सेव्ह होत नाही. महत्त्वाचा मजकूर स्वतः कॉपी करून ठेवा.", count:"शब्द", chars:"अक्षरे", approximate:"हा प्राथमिक अंदाज आहे. योग्य शब्दासाठी पूर्वदृश्य तपासा आणि आवश्यक असल्यास संपादन करा." },
+ hi: { title:"टाइपिंग स्टूडियो", intro:"हिंदी, मराठी और अंग्रेज़ी में लिखें। Roman Marathi को देवनागरी में बदलें।", text:"आपका टेक्स्ट", language:"भाषा", placeholder:"यहाँ अपना पाठ लिखें...", roman:"English अक्षरों में टाइप करें", romanHint:"उदा. namaskar, majha naav Manoj aahe", preview:"रूपांतरण पूर्वावलोकन", insert:"टेक्स्ट में जोड़ें", clearRoman:"साफ़ करें", copy:"कॉपी करें", clear:"टेक्स्ट हटाएँ", privacy:"इस संस्करण में आपका टेक्स्ट ब्राउज़र में ही रहता है। इसे सर्वर पर नहीं भेजा जाता और अपने आप सेव नहीं होता।", count:"शब्द", chars:"अक्षर", approximate:"यह शुरुआती अनुमान है। सही परिणाम जाँचें और ज़रूरत हो तो संपादित करें." },
+ en: { title:"Typing Studio", intro:"Write in Marathi, Hindi or English. Type Roman Marathi and preview its Devanagari conversion.", text:"Your text", language:"Language", placeholder:"Type your text here...", roman:"Type using English letters", romanHint:"Example: namaskar, majha naav Manoj aahe", preview:"Conversion preview", insert:"Insert into text", clearRoman:"Clear", copy:"Copy text", clear:"Clear text", privacy:"In this version, your text stays in your browser. It is not sent to our server or saved automatically.", count:"words", chars:"characters", approximate:"This is an initial transliteration suggestion. Review and edit the result before use." }
+}[locale];
+---
+<section class="studio"><div class="shell">
+<div style="margin-bottom:22px"><span class="eyebrow" style="color:#65559b">MARATHIDESK STUDIO</span><h1 style="font-size:38px;color:#151d32;margin:12px 0 8px;letter-spacing:-1px">{copy.title}</h1><p class="muted">{copy.intro}</p></div>
+<div class="studio-card">
+<div class="studio-top"><h2 style="margin:0;font-size:18px">{copy.text}</h2><label class="count" for="writing-language">{copy.language} <select id="writing-language" class="tool-btn"><option value="mr">मराठी</option><option value="hi">हिंदी</option><option value="en">English</option></select></label></div>
+<textarea id="editor" class="editor" lang="mr" placeholder={copy.placeholder} spellcheck="true"></textarea>
+<div class="tool-row"><span class="count" id="counter" aria-live="polite">0 {copy.count} · 0 {copy.chars}</span><div class="tool-actions"><button class="tool-btn" id="clear" type="button">{copy.clear}</button><button class="tool-btn dark" id="copy" type="button">{copy.copy}</button></div></div>
+<div style="border-top:1px solid #e9ecf3;margin-top:22px;padding-top:20px">
+<div class="studio-top"><div><h3 style="margin:0 0 5px;font-size:16px">Roman Marathi → मराठी</h3><p class="muted" style="font-size:12px">{copy.romanHint}</p></div><span class="count">Beta</span></div>
+<label for="roman-input" class="count">{copy.roman}</label><input id="roman-input" class="editor" style="min-height:unset;margin-top:7px" type="text" autocomplete="off" placeholder="namaskar, majha naav Manoj aahe" />
+<div style="margin-top:15px"><div class="count" style="margin-bottom:7px">{copy.preview}</div><div id="roman-preview" class="editor" style="min-height:72px;white-space:pre-wrap;background:#f3f5fa" aria-live="polite">नमस्कार</div></div>
+<div class="tool-row"><span class="count">{copy.approximate}</span><div class="tool-actions"><button class="tool-btn" id="roman-clear" type="button">{copy.clearRoman}</button><button class="tool-btn dark" id="roman-insert" type="button">{copy.insert}</button></div></div>
+</div>
+<div class="privacy">{copy.privacy}</div>
+</div>
+<p style="margin-top:20px"><a class="tile-link" href="/mr/typing">मराठी</a> · <a class="tile-link" href="/hi/typing">हिंदी</a> · <a class="tile-link" href="/en/typing">English</a></p>
+</div></section>
+<script>
+import initTypingStudio from "../scripts/typing-studio.js";
+initTypingStudio();
+</script>
