@@ -38,9 +38,19 @@ const enDescriptions = {
 "agriculture":"Find guidance for MahaDBT, Farmer ID, crop survey and agriculture schemes.",
 "labour":"Find labour welfare, worker registration, complaints and employment portal links."
 };
+const enLabels = {
+"police-complaint":"Create draft","lost-docs":"Open draft","police-duty-register":"Open demo","witness-notes":"Open template","case-brief":"Build summary","case-study":"Open template","police-services":"View services",
+"land":"Convert area","land-share-calculator":"Calculate share","mutation-help":"Create enquiry draft",
+"bonafide-application":"Create application","tc-application":"Create TC draft","scholarship-checklist":"View checklist",
+"leave-application":"Create application","transfer-application":"Create application","noc-application":"Create NOC request","service-book-correction":"Create request","charge-handover":"Create record","retirement-checklist":"View checklist","office":"Open guide",
+"gram-panchayat":"Create draft","gramin-seva":"Open guide","rti":"Open RTI guide","lawyer-desk":"Open desk","criminal-laws":"View references","crime-guide":"Open guide","legal-dictionary":"Open dictionary",
+"typing":"Start typing","text-tools":"Open text tools","number-to-words":"Convert number","pdf-tools":"Open PDF tools",
+"maharashtra-services":"Open directory","agriculture":"Open department","labour":"Open department"
+};
 for (const group of groups) for (const tool of group.tools) {
  const slug = tool.href.split("/").pop();
  if (enDescriptions[slug]) tool.description = enDescriptions[slug];
+ if (enLabels[slug]) tool.label = enLabels[slug];
 }
 ---
 <Base lang="en" title="Maharashtra Services and Digital Tools | Forms, 7/12, Police, Typing | MarathiDesk" description="Find application drafts, land calculators, 7/12 share tools, RTI guidance, typing and PDF utilities for Maharashtra citizens and government staff.">
