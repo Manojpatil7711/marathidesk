@@ -4,7 +4,7 @@ const siteUrl = import.meta.env.PUBLIC_SITE_URL?.replace(/\/$/, "");
 const canonical = siteUrl ? new URL(Astro.url.pathname, siteUrl).toString() : undefined;
 const routeSuffix = Astro.url.pathname.replace(/^\/(mr|hi|en)(?=\/|$)/, "") || "/";
 const locales = [{ code: "mr", tag: "mr-IN" }, { code: "hi", tag: "hi-IN" }, { code: "en", tag: "en-IN" }];
-const translatedSuffixes = ["/", "/typing", "/gramin-seva", "/revenue", "/land", "/land-share-calculator", "/maharashtra-services", "/about", "/contact", "/privacy", "/disclaimer", "/terms", "/editorial-policy", "/sources", "/correction-policy"];
+const translatedSuffixes = ["/", "/typing", "/gramin-seva", "/revenue", "/land", "/land-share-calculator", "/maharashtra-services", "/about", "/contact", "/privacy", "/disclaimer", "/terms", "/editorial-policy", "/sources", "/correction-policy", "/police", "/crime-guide", "/legal", "/lawyer-desk", "/education", "/government-employees"];
 const localizedPath = (code) => translatedSuffixes.includes(routeSuffix) ? "/" + code + (routeSuffix === "/" ? "/" : routeSuffix) : "/" + code + "/";
 ---
 <!doctype html>
