@@ -1,12 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
+import TypingStudio from "../../components/TypingStudio.astro";
 ---
-<Base lang="mr" title="मराठी टायपिंग स्टुडिओ | MarathiDesk" description="मराठी, हिंदी आणि इंग्रजी Unicode मजकूर लिहा, संपादित करा आणि कॉपी करा.">
-<section class="studio"><div class="shell"><div style="margin-bottom:22px"><span class="eyebrow" style="color:#65559b">MARATHIDESK STUDIO</span><h1 style="font-size:38px;color:#151d32;margin:12px 0 8px;letter-spacing:-1px">टायपिंग स्टुडिओ</h1><p class="muted">मराठी, हिंदी आणि इंग्रजी मजकूर एका ठिकाणी लिहा.</p></div><div class="studio-card"><div class="studio-top"><h2 style="margin:0;font-size:18px">तुमचा मजकूर</h2><label for="writing-language" class="count">भाषा <select id="writing-language" class="tool-btn" aria-label="लेखन भाषा"><option value="mr">मराठी</option><option value="hi">हिंदी</option><option value="en">English</option></select></label></div><textarea id="editor" class="editor" lang="mr" placeholder="येथे मराठी, हिंदी किंवा इंग्रजी मजकूर लिहा..." spellcheck="true"></textarea><div class="tool-row"><span class="count" id="counter" aria-live="polite">0 शब्द · 0 अक्षरे</span><div class="tool-actions"><button class="tool-btn" id="clear" type="button">मजकूर साफ करा</button><button class="tool-btn dark" id="copy" type="button">मजकूर कॉपी करा</button></div></div><div class="privacy">गोपनीयता: या पहिल्या आवृत्तीत मजकूर तुमच्या ब्राउझरमध्येच प्रक्रिया होतो. तो आमच्या सर्व्हरवर पाठवला किंवा आपोआप सेव्ह केला जात नाही. महत्त्वाचा मजकूर स्वतः कॉपी करून सुरक्षित ठेवा.</div></div><div style="margin-top:22px"><a class="tile-link" href="/hi/typing">हिंदी स्टुडिओ</a> · <a class="tile-link" href="/en/typing">English Studio</a> · <a class="tile-link" href="/mr/">मुख्य पान</a></div></div></section>
-<script>
-const editor=document.querySelector("#editor"),counter=document.querySelector("#counter"),language=document.querySelector("#writing-language");
-const updateCount=()=>{const value=editor.value.trim(),words=value?value.split(/\s+/u).length:0,chars=[...editor.value].length;counter.textContent=words+" शब्द · "+chars+" अक्षरे";};
-editor.addEventListener("input",updateCount);language.addEventListener("change",()=>{editor.lang=language.value;editor.placeholder=language.value==="en"?"Type your text here...":language.value==="hi"?"यहाँ अपना पाठ लिखें...":"येथे मराठी मजकूर लिहा...";editor.focus();});
-document.querySelector("#clear").addEventListener("click",()=>{if(editor.value&&confirm("संपूर्ण मजकूर साफ करायचा आहे का?")){editor.value="";updateCount();editor.focus();}});
-document.querySelector("#copy").addEventListener("click",async()=>{if(!editor.value){alert("कॉपी करण्यासाठी मजकूर लिहा.");return;}try{await navigator.clipboard.writeText(editor.value);document.querySelector("#copy").textContent="कॉपी झाले ✓";}catch{editor.select();alert("मजकूर निवडला आहे. Copy वापरा.");}});
-</script></Base>
+<Base lang="mr" title="मराठी टायपिंग स्टुडिओ | MarathiDesk" description="Roman Marathi टाइप करून Unicode मराठी मजकूर तयार करा. मराठी, हिंदी आणि इंग्रजी टायपिंग साधन.">
+<TypingStudio locale="mr" />
+</Base>
