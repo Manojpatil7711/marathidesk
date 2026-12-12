@@ -1,13 +1,14 @@
 ---
 import Base from "../../layouts/Base.astro";
+import ToolCard from "../../components/ToolCard.astro";
 ---
 <Base lang="mr" title="शिक्षण व विद्यार्थी सेवा | MarathiDesk" description="विद्यार्थ्यांसाठी Bonafide अर्ज, शाळा सोडल्याचा दाखला TC अर्ज, शिष्यवृत्ती कागदपत्र तपासणी आणि अधिकृत MahaDBT मार्गदर्शन.">
 <section class="hero"><div class="shell"><span class="eyebrow">STUDENT & EDUCATION DESK</span><h1>शिक्षण व विद्यार्थी<br/>सेवा केंद्र.</h1><p>Bonafide, TC आणि शिष्यवृत्ती प्रक्रियेसाठी उपयोगी अर्ज मसुदे, तपासणी यादी आणि अधिकृत पोर्टल लिंक.</p><div class="actions"><a class="btn primary" href="/mr/bonafide-application">BONAFIDE अर्ज तयार करा →</a><a class="btn secondary" href="/mr/scholarship-checklist">Scholarship Checklist</a></div></div></section>
 <section class="section"><div class="shell"><div class="section-head"><div><h2>विद्यार्थ्यांसाठी महत्त्वाची साधने</h2><p class="muted">टूल उघडा, नमुना भरा आणि तयार मसुदा तपासा.</p></div></div><div class="grid">
-<a class="tile" href="/mr/bonafide-application"><div class="tile-icon">B</div><h3>Bonafide Certificate अर्ज</h3><p>शाळा / महाविद्यालयाकडे बोनाफाईड प्रमाणपत्र मागण्यासाठी अर्जाचा मसुदा.</p><span class="tile-link">अर्ज तयार करा →</span></a>
-<a class="tile" href="/mr/tc-application"><div class="tile-icon">TC</div><h3>Transfer Certificate अर्ज</h3><p>शाळा सोडल्याचा दाखला मिळवण्यासाठी विनंती अर्ज.</p><span class="tile-link">TC अर्ज तयार करा →</span></a>
-<a class="tile" href="/mr/scholarship-checklist"><div class="tile-icon">✓</div><h3>Scholarship कागदपत्र Checklist</h3><p>अर्जापूर्वी सामान्य कागदपत्रे तपासा; योजना-निहाय अटी वेगळ्या असतात.</p><span class="tile-link">Checklist उघडा →</span></a>
-<a class="tile" href="https://mahadbt2.maharashtra.gov.in/" target="_blank" rel="noopener noreferrer"><div class="tile-icon">DBT</div><h3>MahaDBT 2.0</h3><p>शैक्षणिक वर्ष 2026–27 साठी नवीन / नूतनीकरण अर्जाचे अधिकृत पोर्टल.</p><span class="tile-link">अधिकृत पोर्टल उघडा ↗</span></a>
+<ToolCard href="/mr/bonafide-application" title="BONAFIDE CERTIFICATE अर्ज" description="शाळा / महाविद्यालयाकडे बोनाफाईड प्रमाणपत्र मागण्यासाठी अर्जाचा मसुदा." icon="school" label="अर्ज तयार करा" />
+<ToolCard href="/mr/tc-application" title="TRANSFER CERTIFICATE अर्ज" description="शाळा सोडल्याचा दाखला मिळवण्यासाठी विनंती अर्ज." icon="file" label="TC अर्ज तयार करा" />
+<ToolCard href="/mr/scholarship-checklist" title="SCHOLARSHIP कागदपत्र तपासणी" description="अर्जापूर्वी सामान्य कागदपत्रे तपासा; योजना-निहाय अटी वेगळ्या असतात." icon="checklist" label="Checklist उघडा" />
+<ToolCard href="https://mahadbt2.maharashtra.gov.in/" title="MAHADBT 2.0 अधिकृत पोर्टल" description="शैक्षणिक वर्ष 2026–27 साठी नवीन / नूतनीकरण अर्जाचे अधिकृत पोर्टल." icon="building" label="अधिकृत पोर्टल उघडा" external={true} />
 </div></div></section>
 <section class="section" style="padding-top:0"><div class="shell"><div class="disclaimer-panel"><strong>महत्त्वाची सूचना:</strong> MarathiDesk हे शासकीय संकेतस्थळ नाही. Bonafide आणि TC प्रत्यक्ष शाळा/महाविद्यालयच त्यांच्या नोंदी व नियमांनुसार जारी करते. आमचे अर्ज हे फक्त विनंतीचे सामान्य मसुदे आहेत. शिष्यवृत्तीची पात्रता, आवश्यक कागदपत्रे, अंतिम तारीख आणि मंजुरी संबंधित योजनेच्या अधिकृत सूचनेवर अवलंबून असते.</div><div class="usage-panel"><strong>MahaDBT अर्जासाठी अधिकृत मार्ग</strong><ol><li>सध्याच्या शैक्षणिक वर्षासाठी योग्य पोर्टल निवडा.</li><li>योजना, पात्रता आणि संस्थेची माहिती अधिकृत सूचनेत तपासा.</li><li>प्रोफाइलमधील वैयक्तिक, उत्पन्न, अधिवास, जात व बँक तपशील अधिकृत पोर्टलवर भरा.</li><li>अर्ज सबमिट केल्यानंतर Application ID आणि स्थिती स्वतः सुरक्षित ठेवा.</li></ol><p style="margin:10px 0 0"><a class="tile-link" href="https://mahadbt2.maharashtra.gov.in/" target="_blank" rel="noopener noreferrer">MahaDBT 2.0 अधिकृत पोर्टल ↗</a></p></div></div></section>
 </Base>
