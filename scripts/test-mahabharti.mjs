@@ -114,6 +114,10 @@ assert.equal(bhandaraDriverMerits.length, 21, "Bhandara driver final merit must 
 assert.ok(bhandaraDriverMerits.every((row) => row.cycle === "2022-23" && row.vacancies === 56 && row.physicalMarksOutOf === 50 && row.finalMarksOutOf === 150 && row.physicalMerit != null && row.finalMerit === row.cutoff), "Bhandara driver physical and final merit scales must be kept separate.");
 assert.ok(bhandaraDriverMerits.every((row) => row.sourceUrl.endsWith("72682da3cbdf455bb78f830b38f99fc0.pdf") && row.interpretation.includes("2021") && row.interpretation.includes("विभागाने स्वतंत्र cutoff")), "Bhandara driver rows must retain official source and recruitment-year caveat.");
 assert.ok(bhandaraDriverMerits.every((row) => !Object.keys(row).some((key) => /candidate|name|dob|application.?number|chest|roll/i.test(key))), "Driver merit aggregates must not contain candidate PII.");
+const bhandaraDriverKeys = bhandaraDriverMerits.map((row) => [row.cycle, row.unit, row.post, row.category, row.parallelReservation].join("|"));
+assert.equal(new Set(bhandaraDriverKeys).size, bhandaraDriverKeys.length, "Bhandara driver category/parallel-reservation combinations must be unique.");
+assert.ok(bhandaraDriverMerits.every((row) => row.cutoff === row.finalMerit && row.marksOutOf === row.finalMarksOutOf && row.physicalMerit <= row.physicalMarksOutOf), "Bhandara displayed cutoff must equal final merit; physical and final scales must remain distinct.");
+assert.ok(bhandaraDriverMerits.every((row) => row.stage.includes("अंतिम निवड") && row.interpretation.includes("स्वतंत्र cutoff म्हणून जाहीर केलेले नाहीत")), "Bhandara derived final-list aggregates must be clearly distinguished from department-issued cutoffs.");
 
 const page = readFileSync(new URL("../src/pages/mr/mahabharti-data-center.astro", import.meta.url), "utf8");
 assert.match(page, /noIndex=\{true\}/, "Incomplete data explorer must remain noindex.");
