@@ -1623,7 +1623,7 @@ export const police2024SourceRegister = [
   { unit: "जालना जिल्हा पोलीस", district: "जालना", type: "district-rural", documents: "लेखी परीक्षेसाठी पात्र अंतिम यादी", published: "2026-03-02", status: "अधिकृत PDF उपलब्ध; गुण काढणे बाकी" },
   { unit: "लोहमार्ग, छत्रपती संभाजीनगर", district: "छत्रपती संभाजीनगर", type: "railway", documents: "लेखी परीक्षेसाठी पात्र अंतिम यादी + तात्पुरती यादी", published: "2026-03-02", status: "अंतिम/तात्पुरती आवृत्ती तुलना बाकी" },
   { unit: "छत्रपती संभाजीनगर ग्रामीण", district: "छत्रपती संभाजीनगर", type: "district-rural", documents: "1:10 लेखी पात्र तात्पुरती यादी", published: "2026-02-26", status: "तात्पुरती; अंतिम यादी शोधणे बाकी" },
-  { unit: "SRPF गट क्र. 4, नागपूर", district: "नागपूर", type: "srpf", documents: "अंतिम निवड यादी + अंतिम प्रतीक्षा यादी", published: "2026-05-08", status: "PDF उपलब्ध; आकडे काढणे बाकी" }
+  { unit: "SRPF गट क्र. 4, नागपूर", district: "नागपूर", type: "srpf", documents: "अंतिम निवड यादी + अंतिम प्रतीक्षा यादी; प्रवर्ग/समांतर आरक्षण cutoff", published: "2026-05-07", status: "अंतिम निवड PDF मधील 21 प्रवर्ग/समांतर गुणमर्यादा पडताळून जोडल्या; 52 जागा; प्रतीक्षा यादीचे स्वतंत्र cutoff extraction बाकी" }
 ] as const;
 
 
