@@ -118,6 +118,7 @@ assert.ok(asoSource.status.includes("19 ऑगस्ट 2024") && asoSource.stat
 assert.ok(asoSource.links.some((link) => link.url.includes("results_recomm_waiting_list/16")), "ASO waiting-list recommendation source is missing.");
 assert.ok(["8820", "8821", "8822", "9004", "9103", "9104", "9105"].every((id) => asoSource.links.some((link) => link.url.endsWith("/" + id))), "ASO 2023 official/revised provisional PDF sources are incomplete.");
 assert.ok(police2024SourceRegister.find((row) => row.unit.includes("नागपूर शहर") && row.type === "city").status.includes("30 मे 2026"), "Nagpur City final selection and waiting-list stage must be recorded.");
+assert.ok(police2024SourceRegister.find((row) => row.unit.includes("नागपूर शहर") && row.type === "city").status.includes("11 GEN"), "Nagpur City general-category final merit extraction must be recorded.");
 assert.ok(police2024SourceRegister.find((row) => row.unit.includes("कारागृह")).status.includes("तात्पुरती यादीला अंतिम निवड समजू नये"), "Nagpur prison provisional selection must not be labelled final.");
 assert.ok(["9034", "9035", "9036", "9037"].every((id) => stiSource.links.some((link) => link.url.endsWith("/" + id))), "STI revised-result official PDF package 9034–9037 is incomplete.");
 assert.ok(!stiSource.links.some((link) => link.url.endsWith("/9033")), "PDF 9033 must not be mislabelled as STI; official MPSC channel maps STI revised result to PDFs 9034–9037.");
