@@ -60,10 +60,28 @@ $("download-text").addEventListener("click", () => {
 });
 const fileInput = $("docx-file"), dropZone = $("drop-zone"), convertButton = $("convert-docx");
 function setFile(file) {
-  if (!file) return;
-  if (!file.name.toLowerCase().endsWith(".docx")) { setStatus("docx-report", "फक्त .docx फाइल निवडा."); return; }
-  if (file.size > 15 * 1024 * 1024) { setStatus("docx-report", "फाइल 15 MB पेक्षा मोठी आहे. छोटी फाइल निवडा."); return; }
-  selectedDocx = file; convertedBlob = null; convertButton.disabled = false; $("download-docx").hidden = true; $("docx-result").hidden = true;
+  selectedDocx = null;
+  convertedBlob = null;
+  convertButton.disabled = true;
+  $("download-docx").hidden = true;
+  $("docx-result").hidden = true;
+  $("file-name").textContent = "अजून फाइल निवडलेली नाही";
+  if (!file) {
+    setStatus("docx-report", "फाइल निवडलेली नाही.");
+    return;
+  }
+  if (!file.name.toLowerCase().endsWith(".docx")) {
+    fileInput.value = "";
+    setStatus("docx-report", "फक्त .docx फाइल निवडा. मागील फाइल convert होणार नाही.");
+    return;
+  }
+  if (!file.size || file.size > 15 * 1024 * 1024) {
+    fileInput.value = "";
+    setStatus("docx-report", file.size ? "फाइल 15 MB पेक्षा मोठी आहे. छोटी फाइल निवडा." : "फाइल रिकामी आहे. वैध DOCX निवडा.");
+    return;
+  }
+  selectedDocx = file;
+  convertButton.disabled = false;
   $("file-name").textContent = file.name + " · " + (file.size/1024/1024).toFixed(2) + " MB";
   setStatus("docx-report", "फाइल डिव्हाइसवर निवडली आहे. Convert करण्यासाठी बटण दाबा.");
 }
