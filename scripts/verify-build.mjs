@@ -129,4 +129,42 @@ for (const locale of ["hi", "en"]) {
   if (!directorySource.includes("romanMarathiAliases")) fail(`Roman Marathi search aliases are missing from /${locale}/tools.`);
 }
 
+
+const seenTitles = new Map();
+const seenDescriptions = new Map();
+const brokenInternalLinks = [];
+for (const { file, url, noindex } of localizedHtml) {
+  const html = readFileSync(file, "utf8");
+  const title = html.match(/<title>([\\s\\S]*?)<\\/title>/i)?.[1]?.trim();
+  const description = html.match(/<meta name="description" content="([^"]*)"/i)?.[1]?.trim();
+  const h1Count = (html.match(/<h1(?:\\s|>)/gi) || []).length;
+  const ogTitle = html.match(/<meta property="og:title" content="([^"]*)"/i)?.[1];
+  const ogDescription = html.match(/<meta property="og:description" content="([^"]*)"/i)?.[1];
+  const ogUrl = html.match(/<meta property="og:url" content="([^"]*)"/i)?.[1];
+  const twitterCard = html.match(/<meta name="twitter:card" content="([^"]*)"/i)?.[1];
+  if (!title || !description || h1Count < 1) fail("Missing title, meta description, or H1 in " + path.relative(dist, file) + ".");
+  if (!ogTitle || !ogDescription || ogUrl !== url || !twitterCard) fail("Open Graph/Twitter metadata is incomplete or mismatched in " + path.relative(dist, file) + ".");
+  if (seenTitles.has(title)) fail("Duplicate page title: " + title + " in " + seenTitles.get(title) + " and " + path.relative(dist, file) + ".");
+  if (seenDescriptions.has(description)) fail("Duplicate meta description in " + seenDescriptions.get(description) + " and " + path.relative(dist, file) + ".");
+  seenTitles.set(title, path.relative(dist, file));
+  seenDescriptions.set(description, path.relative(dist, file));
+
+  for (const match of html.matchAll(/\\bhref="([^"]+)"/gi)) {
+    const href = match[1];
+    if (!href.startsWith("/") || href.startsWith("//")) continue;
+    const pathname = decodeURIComponent(href.split(/[?#]/, 1)[0]);
+    if (!pathname || pathname === "/") continue;
+    const target = pathname.endsWith("/")
+      ? path.join(dist, pathname.replace(/^\\/+/, ""), "index.html")
+      : path.extname(pathname)
+        ? path.join(dist, pathname.replace(/^\\/+/, ""))
+        : path.join(dist, pathname.replace(/^\\/+/, ""), "index.html");
+    if (!existsSync(target)) brokenInternalLinks.push({ source: path.relative(dist, file), href, target: path.relative(dist, target) });
+  }
+}
+if (brokenInternalLinks.length) {
+  const examples = brokenInternalLinks.slice(0, 12).map((item) => item.source + " -> " + item.href).join("; ");
+  fail("Broken internal links: " + brokenInternalLinks.length + ". Examples: " + examples);
+}
+
 console.log(`Build verification passed: ${localizedHtml.length} localized pages, ${noindexUrls.length} noindex pages excluded, ${locs.length} sitemap URLs, canonical/hreflang/robots and Google verification checks passed.`);
