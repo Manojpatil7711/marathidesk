@@ -20,6 +20,7 @@ assert.ok(unique(districts), "District reference contains duplicates.");
 assert.ok(policePostTypes.length >= 5, "Core Police post coverage is incomplete.");
 
 assert.equal(talathi2023DistrictApplications.length, 36, "Talathi district data must contain all 36 districts.");
+assert.equal(Object.keys(talathi2023DistrictAliases).length, 36, "Bilingual district search aliases must cover all districts.");
 assert.ok(unique(talathi2023DistrictApplications.map((row) => row.district)), "Talathi district rows contain duplicates.");
 const talathiApplicationTotal = talathi2023DistrictApplications.reduce((sum, row) => sum + row.applications, 0);
 assert.equal(talathiApplicationTotal, talathi2023Summary.applications, "Talathi district application counts do not match the official statewide total.");
@@ -50,7 +51,7 @@ assert.ok(officialDirectLinks.every((link) => link.url.startsWith("https://www.m
 
 const page = readFileSync(new URL("../src/pages/mr/mahabharti-data-center.astro", import.meta.url), "utf8");
 assert.match(page, /noIndex=\{true\}/, "Incomplete data explorer must remain noindex.");
-for (const id of ["mb-cycle", "mb-category", "mb-unit-type", "mb-district", "mb-post", "mb-stage", "mb-parallel", "mb-search", "talathi-search"]) {
+for (const id of ["mb-cycle", "mb-category", "mb-unit-type", "mb-district", "mb-post", "mb-stage", "mb-parallel", "mb-search", "mb-reset", "mb-result-count", "talathi-search", "talathi-result-count"]) {
   assert.ok(page.includes('id="' + id + '"'), "Missing working explorer control: " + id);
 }
 assert.ok(page.includes("talathi-rows"), "Talathi district table is missing.");
