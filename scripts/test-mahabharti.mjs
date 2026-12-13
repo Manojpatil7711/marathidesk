@@ -66,11 +66,12 @@ for (const [label, rows] of [["Police 2022-23", police2022SourceRegister], ["Pol
 assert.ok(mpscGroupBSourceRegister.some((row) => row.post.includes("PSI")));
 assert.ok(mpscGroupBSourceRegister.some((row) => row.post.includes("STI")));
 assert.ok(mpscGroupBSourceRegister.some((row) => row.post.includes("ASO")));
-assert.ok(police2024SourceRegister.some((row) => row.unit === "SRPF गट क्र. 2, पुणे" && row.documents.includes("सुधारित अंतिम") && row.status.includes("27 जूनची सुधारित") && row.published === "2026-06-27"), "SRPF Group 2 must prioritize the latest revised final selection/waiting list.");
+assert.ok(police2024SourceRegister.some((row) => row.unit === "SRPF गट क्र. 2, पुणे" && row.documents.includes("सुधारित अंतिम") && row.status.includes("26 जूनची सुधारित PDF लिंक") && row.published === "2026-06-26"), "SRPF Group 2 must reference the official revised final selection/waiting list PDF.");
 assert.ok(police2024SourceRegister.some((row) => row.unit === "SRPF गट क्र. 4, नागपूर" && row.status.includes("21 प्रवर्ग/समांतर") && row.published === "2026-05-07"), "SRPF Group 4 source register status must match the extracted official final cutoff data.");
 const officialDirectLinks = [...police2022DirectLinks, ...police2024DirectLinks].flatMap((row) => row.links);
 assert.ok(officialDirectLinks.length >= 8, "Direct official PDF source links are incomplete.");
-assert.ok(officialDirectLinks.every((link) => link.url.startsWith("https://www.mahapolice.gov.in/uploads/police_recruitment/")), "Direct source links must use the official Police PDF host.");
+assert.ok(officialDirectLinks.every((link) => link.url.startsWith("https://www.mahapolice.gov.in/uploads/police_recruitment/") || link.url === "https://maharashtrasrpf.gov.in/recruitment/659e7131ce2473c5d5c65dac"), "Direct source links must use an official Police PDF or SRPF recruitment page.");
+assert.ok(police2024DirectLinks.some((row) => row.unit === "SRPF गट क्र. 2, पुणे" && row.links.some((link) => link.url.endsWith("484ebb1595200ae37c2f87105d43ab60.pdf"))), "SRPF Group 2 revised final PDF link is missing.");
 
 const group4FinalCutoffs = verifiedCutoffs.filter((row) => row.unit === "SRPF गट क्र. 4, नागपूर");
 assert.equal(group4FinalCutoffs.length, 21, "SRPF Group 4 final cutoff table must contain all 21 published category/parallel rows.");
