@@ -98,6 +98,9 @@ assert.ok(police2022DirectLinks.some((row) => row.unit === "SRPF गट क्�
 assert.ok(police2022SourceRegister.some((row) => row.unit === "SRPF गट क्र. 12, हिंगोली" && row.status.includes("अधिकृत Final Selection List") && row.status.includes("अंतिम एकत्रित गुण extraction बाकी")), "SRPF Group 12 final merit extraction must remain marked pending until its separate final list is processed.");
 assert.equal(policeCountCoverage.unitCounts.find((row) => row.unit === "SRPF गट क्र. 12, हिंगोली")?.applications, 21307, "SRPF Group 12 official application count must be recorded.");
 assert.equal(policeCountCoverage.unitCounts.find((row) => row.unit === "SRPF गट क्र. 12, हिंगोली")?.appeared, null, "SRPF Group 12 attendance must remain unavailable when the official letter does not state it.");
+assert.equal(policeCountCoverage.unitCounts.find((row) => row.unit === "SRPF गट क्र. 7, दौंड")?.writtenEligibleCount, 5465, "Daund 1:10 initial written-eligible count must be stored separately from applications and attendance.");
+assert.equal(policeCountCoverage.unitCounts.find((row) => row.unit === "SRPF गट क्र. 7, दौंड")?.applications, null, "Daund applications must remain unavailable when not stated in the official cutoff PDF.");
+assert.ok(page.includes("लेखी परीक्षेसाठी पात्र") && page.includes("writtenEligibleNote"), "The separate written-eligible count and its version note must be displayed.");
 
 assert.ok(police2022SourceRegister.some((row) => row.unit === "SRPF गट क्र. 12, हिंगोली" && row.status.includes("48 aggregate rows") && row.status.includes("तात्पुरती") && row.status.includes("अंतिम एकत्रित गुण extraction बाकी")), "SRPF Group 12 must distinguish the verified 1:10 matrix from provisional selection and pending final merit extraction.");
 const hingoliCutoffs = verifiedCutoffs.filter((row) => row.unit === "SRPF गट क्र. 12, हिंगोली");
