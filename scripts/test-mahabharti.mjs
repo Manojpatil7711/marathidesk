@@ -222,6 +222,13 @@ assert.equal(daundCutoffs.find((row) => row.category === "NT-C" && row.parallelR
 assert.ok(police2024SourceRegister.some((row) => row.unit === "SRPF गट क्र. 7, दौंड" && row.status.includes("48 numeric") && row.status.includes("2 जून 2026") && row.status.includes("ऐतिहासिक प्रारंभिक cutoff")), "Daund source register must disclose the revised provisional list and keep the April cutoff historical.");
 assert.ok(police2024DirectLinks.some((row) => row.unit === "SRPF गट क्र. 7, दौंड" && row.links.some((link) => link.url.endsWith("530f8fc48cda5fdfb5862bbdb0362800.pdf"))), "Daund official 1:10 cutoff PDF link is missing.");
 assert.ok(police2024DirectLinks.some((row) => row.unit === "SRPF गट क्र. 7, दौंड" && row.links.some((link) => link.url === "https://www.mahapolice.gov.in/police-recruitment/" && link.label.includes("2 जून 2026"))), "Daund revised 2 June provisional selection and waiting list must link to the official recruitment archive.");
+const group20Cutoffs = verifiedCutoffs.filter((row) => row.unit === "SRPF गट क्र. 20, वरणगाव");
+assert.equal(group20Cutoffs.length, 56, "Group 20 initial matrix must contain 56 numeric category/parallel cutoff cells including Orphan A/B.");
+assert.ok(group20Cutoffs.every((row) => row.stage.includes("प्रारंभिक") && row.stage.includes("1:10") && row.interpretation.includes("09/04/2026") && row.interpretation.includes("25 ऑगस्ट 2026") && row.vacancies == null), "Group 20 cutoff rows must remain historical initial 1:10 marks with date conflict and final-list distinction.");
+assert.equal(group20Cutoffs.find((row) => row.category === "OPEN" && row.parallelReservation === "सर्वसाधारण")?.cutoff, 97, "Group 20 OPEN General cutoff must match the official matrix.");
+assert.equal(group20Cutoffs.find((row) => row.category === "सर्व प्रवर्ग" && row.parallelReservation === "अनाथ B")?.cutoff, 95, "Group 20 orphan B cutoff must match the official matrix.");
+assert.ok(police2024SourceRegister.some((row) => row.unit === "SRPF गट क्र. 20, वरणगाव" && row.status.includes("56 numeric") && row.status.includes("तारीख/आवृत्ती विसंगती")), "Group 20 source register must preserve the PDF date conflict.");
+
 const group17Chandrapur = verifiedCutoffs.filter((row) => row.unit === "SRPF गट क्र. 17, चंद्रपूर (चंद्रपूर)");
 const group17Gadchiroli = verifiedCutoffs.filter((row) => row.unit === "SRPF गट क्र. 17, चंद्रपूर (गडचिरोली)");
 const group17Gondia = verifiedCutoffs.filter((row) => row.unit === "SRPF गट क्र. 17, चंद्रपूर (गोंदिया)");
