@@ -35,11 +35,12 @@ $("convert-text").addEventListener("click", async () => {
   if (!source.trim()) return setStatus("text-report", "प्रथम Kruti Dev 010 मजकूर पेस्ट करा.");
   const button = $("convert-text"); button.disabled = true; button.textContent = "रूपांतर सुरू...";
   try {
-    const { toUnicode, detectEncoding } = await getEngine();
-    const result = toUnicode(source);
-    textOutput.value = result;
+    const { convertWithReport, detectEncoding } = await getEngine();
+    const report = convertWithReport(source, "kruti-to-unicode");
+    textOutput.value = report.text;
     const detected = detectEncoding(source);
-    setStatus("text-report", "रूपांतर पूर्ण. ओळख: " + detected.kind + ". मजकूर स्वतः तपासा.");
+    const warnings = (report.unknown?.length || 0) + (report.keptEnglish?.length || 0);
+    setStatus("text-report", "रूपांतर पूर्ण · ओळख: " + detected.kind + " · न ओळखलेले/English घटक: " + warnings + ". मजकूर स्वतः तपासा.");
   } catch (error) { setStatus("text-report", "Converter लोड झाला नाही. इंटरनेट तपासा आणि पुन्हा प्रयत्न करा."); }
   finally { button.disabled = false; button.textContent = "Unicode मध्ये बदला"; }
 });
@@ -69,12 +70,12 @@ $("convert-docx").addEventListener("click", async () => {
   if (!selectedDocx) return;
   convertButton.disabled = true; convertButton.textContent = "DOCX तपासत आहे...";
   try {
-    const [{ default: JSZip }, { toUnicode, isKrutiFont, detectEncoding }] = await Promise.all([
+    const [{ default: JSZip }, { convertWithReport, isKrutiFont, detectEncoding }] = await Promise.all([
       import("https://esm.sh/jszip@3.10.1"), getEngine()
     ]);
     const zip = await JSZip.loadAsync(selectedDocx);
     const xmlFiles = Object.keys(zip.files).filter((name) => /^word\/(document|header\d*|footer\d*|footnotes|endnotes)\.xml$/.test(name));
-    let convertedRuns = 0, convertedCharacters = 0, scannedRuns = 0;
+    let convertedRuns = 0, convertedCharacters = 0, scannedRuns = 0, unknownCount = 0, englishCount = 0;
     for (const name of xmlFiles) {
       const entry = zip.file(name); if (!entry) continue;
       const xml = await entry.async("string");
@@ -92,7 +93,10 @@ $("convert-docx").addEventListener("click", async () => {
         const explicitKruti = isKrutiFont(fontNames);
         const detected = !fontNames && detectEncoding(source).kind === "kruti";
         if (!explicitKruti && !detected) continue;
-        const converted = toUnicode(source);
+        const conversion = convertWithReport(source, "kruti-to-unicode");
+        const converted = conversion.text;
+        unknownCount += conversion.unknown?.length || 0;
+        englishCount += conversion.keptEnglish?.length || 0;
         if (converted === source) continue;
         textNodes[0].textContent = converted;
         for (const extra of textNodes.slice(1)) extra.textContent = "";
