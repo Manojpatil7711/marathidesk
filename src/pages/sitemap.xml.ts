@@ -23,6 +23,11 @@ const slugs = [
   "text-tools", "tools", "transfer-application", "typing",
   "witness-notes"
 ];
+const slugsByLocale: Record<string, string[]> = {
+  mr: [...slugs, "font-converter"],
+  hi: slugs,
+  en: slugs
+};
 
 const xmlEscape = (value: string) =>
   value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
@@ -31,9 +36,10 @@ const localizedPath = (locale: string, slug: string) =>
   slug ? `/${locale}/${slug}` : `/${locale}/`;
 
 const entries = locales.flatMap((locale) =>
-  slugs.map((slug) => {
+  slugsByLocale[locale.code].map((slug) => {
     const path = localizedPath(locale.code, slug);
-    const alternates = locales.map((alternate) =>
+    const availableAlternates = locales.filter((alternate) => slugsByLocale[alternate.code].includes(slug));
+    const alternates = availableAlternates.map((alternate) =>
       `<xhtml:link rel="alternate" hreflang="${alternate.hreflang}" href="${xmlEscape(siteUrl + localizedPath(alternate.code, slug))}"/>`
     ).join("");
     const defaultAlternate = `<xhtml:link rel="alternate" hreflang="x-default" href="${xmlEscape(siteUrl + localizedPath("mr", slug))}"/>`;
