@@ -86,6 +86,52 @@ export const police2024SourceRegister = [
   { unit: "SRPF गट क्र. 4, नागपूर", district: "नागपूर", type: "srpf", documents: "अंतिम निवड यादी + अंतिम प्रतीक्षा यादी", published: "2026-05-08", status: "PDF उपलब्ध; आकडे काढणे बाकी" }
 ] as const;
 
+
+export const talathi2023DistrictApplications = [
+  { district: "अहमदनगर (आताचे अहिल्यानगर)", applications: 61633 },
+  { district: "अकोला", applications: 6404 },
+  { district: "अमरावती", applications: 9240 },
+  { district: "छत्रपती संभाजीनगर (तत्कालीन औरंगाबाद)", applications: 32084 },
+  { district: "बीड", applications: 48772 },
+  { district: "भंडारा", applications: 12230 },
+  { district: "बुलढाणा", applications: 9809 },
+  { district: "चंद्रपूर", applications: 56930 },
+  { district: "धुळे", applications: 31930 },
+  { district: "गडचिरोली", applications: 9020 },
+  { district: "गोंदिया", applications: 9330 },
+  { district: "हिंगोली", applications: 13400 },
+  { district: "जळगाव", applications: 48336 },
+  { district: "जालना", applications: 17886 },
+  { district: "कोल्हापूर", applications: 11843 },
+  { district: "लातूर", applications: 8031 },
+  { district: "मुंबई शहर", applications: 3793 },
+  { district: "मुंबई उपनगर", applications: 7689 },
+  { district: "नागपूर", applications: 57872 },
+  { district: "नांदेड", applications: 18170 },
+  { district: "नंदुरबार", applications: 11123 },
+  { district: "नाशिक", applications: 68038 },
+  { district: "धाराशिव (तत्कालीन उस्मानाबाद)", applications: 19666 },
+  { district: "पालघर", applications: 13238 },
+  { district: "परभणी", applications: 21433 },
+  { district: "पुणे", applications: 114684 },
+  { district: "रायगड", applications: 100537 },
+  { district: "रत्नागिरी", applications: 36817 },
+  { district: "सांगली", applications: 19306 },
+  { district: "सातारा", applications: 30436 },
+  { district: "सिंधुदुर्ग", applications: 27076 },
+  { district: "सोलापूर", applications: 58977 },
+  { district: "ठाणे", applications: 12129 },
+  { district: "वर्धा", applications: 9927 },
+  { district: "वाशिम", applications: 2636 },
+  { district: "यवतमाळ", applications: 21288 }
+] as const;
+
+export const mpscGroupB2024SourceRegister = [
+  { post: "पोलीस उपनिरीक्षक (PSI)", documents: "निकाल + सर्वसाधारण गुणवत्ता यादी", published: "2025-09", status: "अधिकृत यादी उपलब्ध; प्रवर्गनिहाय गुण काढणे बाकी" },
+  { post: "राज्य कर निरीक्षक (STI)", documents: "सर्वसाधारण गुणवत्ता यादी + तात्पुरती निवड यादी", published: "2025-09", status: "अधिकृत यादी उपलब्ध; प्रवर्गनिहाय गुण काढणे बाकी" },
+  { post: "सहायक कक्ष अधिकारी (ASO)", documents: "तात्पुरती निवड यादी", published: "2025-09", status: "अधिकृत यादी उपलब्ध; प्रवर्गनिहाय गुण काढणे बाकी" }
+] as const;
+
 export const talathi2023Summary = {
   applications: 1041713,
   appeared: 864960,
