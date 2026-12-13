@@ -89,6 +89,14 @@ for (const locale of ["mr", "hi", "en"]) {
     fail(`Tool directory search feedback is missing for /${locale}/tools.`);
   }
 }
+const fontConverterSource = readFileSync(path.resolve("src", "pages", "mr", "font-converter.astro"), "utf8");
+if (!fontConverterSource.includes("Kruti Dev 010") || !fontConverterSource.includes("word/document.xml") || !fontConverterSource.includes("Browser-only")) {
+  fail("Marathi font converter page is missing its Kruti Dev DOCX or browser-only safeguards.");
+}
+for (const page of ["police.astro", "revenue.astro", "government-employees.astro", "tools.astro"]) {
+  const source = readFileSync(path.resolve("src", "pages", "mr", page), "utf8");
+  if (!source.includes("/mr/font-converter")) fail("Font converter link is missing from " + page + ".");
+}
 const marathiDirectory = readFileSync(path.resolve("src", "pages", "mr", "tools.astro"), "utf8");
 for (const keyword of ["police takrar arj in marathi", "jamin mojni calculator marathi", "satbara hissa calculator", "marathi typing online", "rti application marathi format"]) {
   if (!marathiDirectory.includes(keyword)) fail(`Missing priority Marathi search keyword: ${keyword}`);
