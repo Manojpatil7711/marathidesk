@@ -19,7 +19,7 @@ const canonical = siteUrl ? new URL(localizedPath(lang), siteUrl).toString() : u
 {canonical && <link rel="canonical" href={canonical} />}
 {siteUrl && locales.filter((locale) => hasLocalizedRoute(locale.code)).map((locale) => <link rel="alternate" hreflang={locale.tag} href={new URL(routeForLocale(locale.code), siteUrl).toString()} />)}
 {siteUrl && <link rel="alternate" hreflang="x-default" href={new URL(localizedPath("mr"), siteUrl).toString()} />}
-<meta property="og:type" content="website" /><meta property="og:title" content={title} /><meta property="og:description" content={description} />{canonical && <meta property="og:url" content={canonical} />}
+<meta property="og:type" content="website" /><meta property="og:site_name" content="MarathiDesk" /><meta property="og:locale" content={lang === "mr" ? "mr_IN" : lang === "hi" ? "hi_IN" : "en_IN"} /><meta property="og:title" content={title} /><meta property="og:description" content={description} />{canonical && <meta property="og:url" content={canonical} />}<meta name="twitter:card" content="summary" /><meta name="twitter:title" content={title} /><meta name="twitter:description" content={description} />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" /><slot name="head" />
