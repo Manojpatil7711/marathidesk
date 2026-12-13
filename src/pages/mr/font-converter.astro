@@ -36,9 +36,14 @@ $("convert-text").addEventListener("click", async () => {
   const button = $("convert-text"); button.disabled = true; button.textContent = "रूपांतर सुरू...";
   try {
     const { convertWithReport, detectEncoding } = await getEngine();
+    const detected = detectEncoding(source);
+    if (!["kruti", "mixed"].includes(detected.kind)) {
+      textOutput.value = "";
+      setStatus("text-report", "हा मजकूर Kruti Dev 010 म्हणून ओळखला गेला नाही (" + detected.kind + "). चुकीचे रूपांतर टाळण्यासाठी मजकूर बदललेला नाही.");
+      return;
+    }
     const report = convertWithReport(source, "kruti-to-unicode");
     textOutput.value = report.text;
-    const detected = detectEncoding(source);
     const warnings = (report.unknown?.length || 0) + (report.keptEnglish?.length || 0);
     setStatus("text-report", "रूपांतर पूर्ण · ओळख: " + detected.kind + " · न ओळखलेले/English घटक: " + warnings + ". मजकूर स्वतः तपासा.");
   } catch (error) { setStatus("text-report", "Converter लोड झाला नाही. इंटरनेट तपासा आणि पुन्हा प्रयत्न करा."); }
@@ -117,8 +122,8 @@ $("convert-docx").addEventListener("click", async () => {
     convertedBlob = await zip.generateAsync({type:"blob", mimeType:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"});
     const outputUrl = URL.createObjectURL(convertedBlob);
     const download = $("download-docx"); download.href = outputUrl; download.download = selectedDocx.name.replace(/\.docx$/i, "") + "-unicode.docx"; download.hidden = false;
-    $("docx-result").hidden = false; $("docx-result").textContent = convertedRuns + " text runs convert झाले; अंदाजे " + convertedCharacters + " मूळ अक्षरे प्रक्रिया केली. तपासलेले runs: " + scannedRuns + ". डाउनलोडनंतर Word मध्ये संपूर्ण फाइल तपासा.";
-    setStatus("docx-report", "रूपांतर पूर्ण · फाइल फक्त ब्राउझरमध्ये प्रक्रिया झाली.");
+    $("docx-result").hidden = false; $("docx-result").textContent = convertedRuns + " text runs convert झाले; अंदाजे " + convertedCharacters + " मूळ अक्षरे प्रक्रिया केली. तपासलेले runs: " + scannedRuns + ". न ओळखलेले घटक: " + unknownCount + "; जसेच्या तसे ठेवलेले English घटक: " + englishCount + ". डाउनलोडनंतर Word मध्ये संपूर्ण फाइल तपासा.";
+    setStatus("docx-report", "रूपांतर पूर्ण · न ओळखलेले/English घटक: " + (unknownCount + englishCount) + " · फाइल फक्त ब्राउझरमध्ये प्रक्रिया झाली.");
   } catch (error) {
     $("docx-result").hidden = false; $("docx-result").textContent = "फाइल प्रक्रिया करता आली नाही. ती वैध, password-protected नसलेली DOCX आहे याची खात्री करा.";
     setStatus("docx-report", "DOCX रूपांतरण अयशस्वी. मूळ फाइल बदललेली नाही.");
