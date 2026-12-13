@@ -1,58 +1,49 @@
 import type { APIRoute } from "astro";
 
-// Production uses the stable Pages hostname until a custom domain is selected.
-// Preview deployments intentionally keep this unset and remain noindex.
+// Build the sitemap from routes that actually exist in the localized page tree.
+// Do not invent lastmod timestamps: Astro's static build does not expose each
+// source file's last Git modification time. Omit lastmod until it can be supplied truthfully.
 const siteUrl = import.meta.env.PUBLIC_SITE_URL?.replace(/\/$/, "");
-const locales = [
-  { code: "mr", hreflang: "mr-IN" },
-  { code: "hi", hreflang: "hi-IN" },
-  { code: "en", hreflang: "en-IN" }
-];
-const slugs = [
-  "", "about", "bonafide-application", "case-brief", "case-study",
-  "charge-handover", "contact", "correction-policy", "crime-guide",
-  "criminal-laws", "disclaimer", "editorial-policy", "education", "family-tree", "self-declaration", "stamp-duty-calculator", "property-purchase-checklist",
-  "agriculture", "government-employees", "gram-panchayat", "gramin-seva",
-  "land", "land-record-area-reader", "land-share-calculator", "labour", "lawyer-desk",
-  "leave-application", "legal", "legal-dictionary", "lost-docs",
-  "maharashtra-services", "mutation-help", "noc-application",
-  "number-to-words", "office", "police", "police-complaint",
-  "police-duty-register", "police-services", "privacy",
-  "retirement-checklist", "revenue", "rti", "scholarship-checklist",
-  "service-book-correction", "sources", "tc-application", "terms",
-  "text-tools", "tools", "transfer-application", "typing",
-  "witness-notes"
-];
-const slugsByLocale: Record<string, string[]> = {
-  mr: [...slugs, "font-converter"],
-  hi: slugs,
-  en: slugs
-};
+const localeMeta = {
+  mr: { hreflang: "mr-IN" },
+  hi: { hreflang: "hi-IN" },
+  en: { hreflang: "en-IN" }
+} as const;
+type Locale = keyof typeof localeMeta;
 
+const pageModules = import.meta.glob("./{mr,hi,en}/**/*.astro");
+const routeEntries = Object.keys(pageModules)
+  .map((key) => {
+    const match = key.match(/^\.\/(mr|hi|en)\/(.*)\.astro$/);
+    if (!match) return null;
+    const locale = match[1] as Locale;
+    const filePath = match[2];
+    const slug = filePath === "index" ? "" : filePath.replace(/\/index$/, "");
+    const path = slug ? `/${locale}/${slug}` : `/${locale}/`;
+    return { locale, slug, path };
+  })
+  .filter((entry): entry is { locale: Locale; slug: string; path: string } => Boolean(entry))
+  .sort((a, b) => a.path.localeCompare(b.path));
+
+const routeKeys = new Set(routeEntries.map((entry) => `${entry.locale}:${entry.slug}`));
 const xmlEscape = (value: string) =>
   value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 
-const localizedPath = (locale: string, slug: string) =>
-  slug ? `/${locale}/${slug}` : `/${locale}/`;
-
-const entries = locales.flatMap((locale) =>
-  slugsByLocale[locale.code].map((slug) => {
-    const path = localizedPath(locale.code, slug);
-    const availableAlternates = locales.filter((alternate) => slugsByLocale[alternate.code].includes(slug));
-    const alternates = availableAlternates.map((alternate) =>
-      `<xhtml:link rel="alternate" hreflang="${alternate.hreflang}" href="${xmlEscape(siteUrl + localizedPath(alternate.code, slug))}"/>`
+const buildEntry = (entry: (typeof routeEntries)[number]) => {
+  const alternates = routeEntries
+    .filter((candidate) => candidate.slug === entry.slug)
+    .map((candidate) =>
+      `<xhtml:link rel="alternate" hreflang="${localeMeta[candidate.locale].hreflang}" href="${xmlEscape(siteUrl + candidate.path)}"/>`
     ).join("");
-    const defaultAlternate = `<xhtml:link rel="alternate" hreflang="x-default" href="${xmlEscape(siteUrl + localizedPath("mr", slug))}"/>`;
-    return `<url><loc>${xmlEscape(siteUrl + path)}</loc>${alternates}${defaultAlternate}</url>`;
-  })
-);
+  const defaultLocale = routeKeys.has(`mr:${entry.slug}`) ? "mr" : entry.locale;
+  const defaultPath = entry.slug ? `/${defaultLocale}/${entry.slug}` : `/${defaultLocale}/`;
+  const defaultAlternate = `<xhtml:link rel="alternate" hreflang="x-default" href="${xmlEscape(siteUrl + defaultPath)}"/>`;
+  return `<url><loc>${xmlEscape(siteUrl + entry.path)}</loc>${alternates}${defaultAlternate}</url>`;
+};
 
 export const GET: APIRoute = () => {
   const body = siteUrl
-    ? `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${entries.join("")}</urlset>`
+    ? `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${routeEntries.map(buildEntry).join("")}</urlset>`
     : `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>`;
-
-  return new Response(body, {
-    headers: { "Content-Type": "application/xml; charset=utf-8" }
-  });
+  return new Response(body, { headers: { "Content-Type": "application/xml; charset=utf-8" } });
 };
