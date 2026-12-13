@@ -104,6 +104,13 @@ assert.ok(hingoliCutoffs.every((row) => row.stage.includes("1:10") && row.marksO
 assert.equal(hingoliCutoffs.find((row) => row.category === "SC" && row.parallelReservation === "सर्वसाधारण")?.cutoff, 11, "SRPF Group 12 SC General cutoff must match the official matrix.");
 assert.equal(hingoliCutoffs.find((row) => row.category === "SBC" && row.parallelReservation === "सर्वसाधारण")?.cutoff, 88, "SRPF Group 12 SBC General cutoff must match the official matrix.");
 assert.equal(hingoliCutoffs.find((row) => row.category === "OPEN" && row.parallelReservation === "अनाथ")?.cutoff, 62, "SRPF Group 12 Orphan OPEN cutoff must match the official matrix.");
+const nagpurRuralCutoffs = verifiedCutoffs.filter((row) => row.unit === "नागपूर जिल्हा (ग्रामीण) पोलीस");
+assert.equal(nagpurRuralCutoffs.length, 50, "Nagpur Rural final selection matrix must contain 50 non-empty category/parallel cutoff cells.");
+assert.ok(nagpurRuralCutoffs.every((row) => row.stage.includes("अंतिम निवड") && row.finalMerit === row.cutoff && row.marksOutOf === 155 && row.sourceUrl.endsWith("efdfdc4b45624ae928a7f906755ed91d.pdf")), "Nagpur Rural cutoffs must remain labelled as final combined marks from the official selection list.");
+assert.equal(nagpurRuralCutoffs.find((row) => row.category === "OPEN" && row.parallelReservation === "सर्वसाधारण")?.cutoff, 132, "Nagpur Rural OPEN general final marks must match the official matrix.");
+assert.equal(nagpurRuralCutoffs.find((row) => row.category === "FWS" && row.parallelReservation === "महिला आरक्षण")?.cutoff, 79, "Nagpur Rural FWS/EWS label must retain the official PDF header value.");
+assert.ok(police2022SourceRegister.some((row) => row.unit === "नागपूर जिल्हा (ग्रामीण) पोलीस" && row.status.includes("50") && row.status.includes("FWS") && row.status.includes("EWS")), "Nagpur Rural source register must disclose the PDF category label discrepancy.");
+assert.ok(police2022DirectLinks.some((row) => row.unit === "नागपूर जिल्हा (ग्रामीण) पोलीस" && row.links.some((link) => link.url.endsWith("efdfdc4b45624ae928a7f906755ed91d.pdf"))), "Nagpur Rural official final selection PDF link is missing.");
 for (const [label, rows] of [["Police 2022-23", police2022SourceRegister], ["Police 2024-25", police2024SourceRegister]]) {
   assert.ok(rows.length > 0, label + " source register is empty.");
   assert.ok(unique(rows.map((row) => row.unit)), label + " source register contains duplicate units.");
