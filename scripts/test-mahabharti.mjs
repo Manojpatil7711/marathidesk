@@ -58,6 +58,7 @@ for (const row of srpfGroup8Cutoffs) {
 }
 assert.ok(police2022SourceRegister.some((row) => row.unit === "SRPF गट क्र. 8, मुंबई"), "SRPF Group 8 must appear in the 2022-23 source register.");
 assert.ok(police2022DirectLinks.some((row) => row.unit === "SRPF गट क्र. 8, मुंबई" && row.links.length >= 3), "SRPF Group 8 official stage/result PDF links are incomplete.");
+assert.ok(police2022DirectLinks.some((row) => row.unit === "SRPF गट क्र. 12, हिंगोली" && row.links.some((link) => link.url.includes("d67dc2ed0b5a0f6af8b34cde049787b6.pdf"))), "SRPF Group 12 official 1:10 PDF link is missing.");
 for (const [label, rows] of [["Police 2022-23", police2022SourceRegister], ["Police 2024-25", police2024SourceRegister]]) {
   assert.ok(rows.length > 0, label + " source register is empty.");
   assert.ok(unique(rows.map((row) => row.unit)), label + " source register contains duplicate units.");
