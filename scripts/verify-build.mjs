@@ -149,16 +149,16 @@ for (const { file, url, noindex } of localizedHtml) {
   seenTitles.set(title, path.relative(dist, file));
   seenDescriptions.set(description, path.relative(dist, file));
 
-  for (const match of html.matchAll(/\\bhref="([^"]+)"/gi)) {
+  for (const match of html.matchAll(/\bhref="([^"]+)"/gi)) {
     const href = match[1];
     if (!href.startsWith("/") || href.startsWith("//")) continue;
     const pathname = decodeURIComponent(href.split(/[?#]/, 1)[0]);
     if (!pathname || pathname === "/") continue;
     const target = pathname.endsWith("/")
-      ? path.join(dist, pathname.replace(/^\\/+/, ""), "index.html")
+      ? path.join(dist, pathname.replace(/^\/+/, ""), "index.html")
       : path.extname(pathname)
-        ? path.join(dist, pathname.replace(/^\\/+/, ""))
-        : path.join(dist, pathname.replace(/^\\/+/, ""), "index.html");
+        ? path.join(dist, pathname.replace(/^\/+/, ""))
+        : path.join(dist, pathname.replace(/^\/+/, ""), "index.html");
     if (!existsSync(target)) brokenInternalLinks.push({ source: path.relative(dist, file), href, target: path.relative(dist, target) });
   }
 }
