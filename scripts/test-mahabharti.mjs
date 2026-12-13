@@ -4,6 +4,7 @@ import {
   districts,
   policePostTypes,
   verifiedCutoffs,
+  srpfGroup8Cutoffs,
   police2022SourceRegister,
   police2024SourceRegister,
   police2022DirectLinks,
@@ -46,6 +47,15 @@ for (const record of verifiedCutoffs) {
   assert.ok(!Object.keys(record).some((key) => /candidate|name|dob|application.?number|chest|roll/i.test(key)), "Candidate personal data must never enter the public dataset.");
 }
 
+assert.equal(srpfGroup8Cutoffs.length, 60, "SRPF Group 8 parallel-reservation cutoff coverage is incomplete.");
+for (const row of srpfGroup8Cutoffs) {
+  assert.equal(row.unit, "SRPF गट क्र. 8, मुंबई");
+  assert.equal(row.cycle, "2022-23");
+  assert.equal(row.marksOutOf, 100);
+  assert.ok(row.cutoff > 0 && row.cutoff <= 100);
+  assert.equal(row.sourceUrl, "https://www.mahapolice.gov.in/uploads/police_recruitment/b5a2503e7e80797b9aac65f08a2b1e89.pdf");
+  assert.ok(!Object.keys(row).some((key) => /candidate|name|dob|application.?number|chest|roll/i.test(key)), "SRPF Group 8 aggregate data must not contain candidate PII.");
+}
 for (const [label, rows] of [["Police 2022-23", police2022SourceRegister], ["Police 2024-25", police2024SourceRegister]]) {
   assert.ok(rows.length > 0, label + " source register is empty.");
   assert.ok(unique(rows.map((row) => row.unit)), label + " source register contains duplicate units.");
@@ -64,6 +74,7 @@ for (const id of ["mb-cycle", "mb-category", "mb-unit-type", "mb-district", "mb-
 }
 assert.ok(page.includes("talathi-rows"), "Talathi district table is missing.");
 assert.ok(page.includes("MPSC Group B"), "MPSC source register section is missing.");
+assert.ok(page.includes("srpfGroup8Cutoffs"), "SRPF Group 8 data must be rendered in the explorer.");
 assert.ok(page.includes("talathi2023FinalCutoffs"), "Talathi final category cutoff table is missing.");
 assert.ok(page.includes("police2024DirectLinks"), "Direct official PDF links are not rendered in the source register.");
 assert.ok(page.includes("image-100kb"), "GetToolora 100KB referral link is missing.");
