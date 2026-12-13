@@ -6,6 +6,8 @@ import {
   verifiedCutoffs,
   police2022SourceRegister,
   police2024SourceRegister,
+  police2022DirectLinks,
+  police2024DirectLinks,
   talathi2023Summary,
   talathi2023DistrictApplications,
   mpscGroupBSourceRegister
@@ -42,6 +44,9 @@ for (const [label, rows] of [["Police 2022-23", police2022SourceRegister], ["Pol
 assert.ok(mpscGroupBSourceRegister.some((row) => row.post.includes("PSI")));
 assert.ok(mpscGroupBSourceRegister.some((row) => row.post.includes("STI")));
 assert.ok(mpscGroupBSourceRegister.some((row) => row.post.includes("ASO")));
+const officialDirectLinks = [...police2022DirectLinks, ...police2024DirectLinks].flatMap((row) => row.links);
+assert.ok(officialDirectLinks.length >= 8, "Direct official PDF source links are incomplete.");
+assert.ok(officialDirectLinks.every((link) => link.url.startsWith("https://www.mahapolice.gov.in/uploads/police_recruitment/")), "Direct source links must use the official Police PDF host.");
 
 const page = readFileSync(new URL("../src/pages/mr/mahabharti-data-center.astro", import.meta.url), "utf8");
 assert.match(page, /noIndex=\{true\}/, "Incomplete data explorer must remain noindex.");
@@ -50,6 +55,7 @@ for (const id of ["mb-cycle", "mb-category", "mb-unit-type", "mb-district", "mb-
 }
 assert.ok(page.includes("talathi-rows"), "Talathi district table is missing.");
 assert.ok(page.includes("MPSC Group B"), "MPSC source register section is missing.");
+assert.ok(page.includes("police2024DirectLinks"), "Direct official PDF links are not rendered in the source register.");
 assert.ok(page.includes("image-100kb"), "GetToolora 100KB referral link is missing.");
 
 console.log("MahaBharti data checks passed: 36 Talathi districts, official total reconciliation, verified stage records, source registers, no-PII rule and explorer controls.");
