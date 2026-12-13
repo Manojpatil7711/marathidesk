@@ -112,7 +112,7 @@ assert.ok(asoSource.status.includes("19 ऑगस्ट 2024") && asoSource.stat
 assert.ok(asoSource.links.some((link) => link.url.includes("results_recomm_waiting_list/16")), "ASO waiting-list recommendation source is missing.");
 const packageJson = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
 const workflow = readFileSync(new URL("../.github/workflows/build.yml", import.meta.url), "utf8");
-assert.ok(packageJson.dependencies.astro.startsWith("^7.5.1"), "Astro must remain on the patched 7.5.1 line.");
+assert.ok(packageJson.dependencies.astro === "7.5.1", "Astro must remain on the patched 7.5.1 line.");
 assert.equal(packageJson.overrides?.["css-what"], "8.1.0", "Transitive css-what override must stay on patched 8.1.0.");
 assert.ok(workflow.includes("node-version: \"22.23.4\"") && workflow.includes("npm audit --audit-level=moderate"), "CI must use Astro-compatible Node and fail on moderate/high/critical dependency advisories.");
 const asoSource = mpscGroupBSourceRegister.find((row) => row.post.includes("ASO"));
