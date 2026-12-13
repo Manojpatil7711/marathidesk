@@ -4,7 +4,11 @@ const siteUrl = import.meta.env.PUBLIC_SITE_URL?.replace(/\/$/, "");
 const normalizedPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
 const routeSuffix = normalizedPath.replace(/^\/(mr|hi|en)(?=\/|$)/, "") || "/";
 const locales = [{ code: "mr", tag: "mr-IN" }, { code: "hi", tag: "hi-IN" }, { code: "en", tag: "en-IN" }];
-const localizedPath = (code) => "/" + code + (routeSuffix === "/" ? "/" : routeSuffix);
+const pageFiles = Object.keys(import.meta.glob("../pages/**/*.astro"));
+const routeSet = new Set(pageFiles.map((file) => file.replace("../pages", "").replace(/\\.astro$/, "").replace(/\\/index$/, "/")));
+const routeForLocale = (code) => "/" + code + (routeSuffix === "/" ? "/" : routeSuffix);
+const hasLocalizedRoute = (code) => routeSet.has(routeForLocale(code));
+const localizedPath = (code) => hasLocalizedRoute(code) ? routeForLocale(code) : "/" + code + "/";
 const canonical = siteUrl ? new URL(localizedPath(lang), siteUrl).toString() : undefined;
 ---
 <!doctype html>
@@ -13,8 +17,8 @@ const canonical = siteUrl ? new URL(localizedPath(lang), siteUrl).toString() : u
 <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="google-site-verification" content="sofA9qe5XfoR8fmG4Cdw6yjIFCzj_PzeQPLxYTmyHCs" /><meta name="monetag" content="2d7f4d9711ef5dae6b766a9991fdae87" /><meta name="theme-color" content="#101426" />
 <title>{title}</title><meta name="description" content={description} /><meta name="robots" content={noIndex ? "noindex,nofollow" : "index,follow,max-image-preview:large"} />
 {canonical && <link rel="canonical" href={canonical} />}
-{siteUrl && locales.map((locale) => <link rel="alternate" hreflang={locale.tag} href={new URL("/" + locale.code + routeSuffix, siteUrl).toString()} />)}
-{siteUrl && <link rel="alternate" hreflang="x-default" href={new URL("/mr" + routeSuffix, siteUrl).toString()} />}
+{siteUrl && locales.filter((locale) => hasLocalizedRoute(locale.code)).map((locale) => <link rel="alternate" hreflang={locale.tag} href={new URL(routeForLocale(locale.code), siteUrl).toString()} />)}
+{siteUrl && <link rel="alternate" hreflang="x-default" href={new URL(localizedPath("mr"), siteUrl).toString()} />}
 <meta property="og:type" content="website" /><meta property="og:title" content={title} /><meta property="og:description" content={description} />{canonical && <meta property="og:url" content={canonical} />}
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
