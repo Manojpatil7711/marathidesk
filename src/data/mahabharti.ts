@@ -176,16 +176,16 @@ export const talathi2023FinalResultSources = [
 ] as const;
 
 export const talathi2023FinalCutoffs = [
-  { district: "अहिल्यानगर", category: "OPEN", vacancies: 93, cutoff: 201.77166, marksOutOf: 200, stage: "अंतिम निवड — सामान्य गुणवत्ता (समांतर आरक्षण नाही)", scoreType: "Normalized marks" },
-  { district: "अहिल्यानगर", category: "SC", vacancies: 35, cutoff: 186.53202, marksOutOf: 200, stage: "अंतिम निवड — मूलभूत SC प्रवर्ग (समांतर आरक्षण नाही)", scoreType: "Normalized marks" },
-  { district: "अहिल्यानगर", category: "ST", vacancies: 12, cutoff: 183.12049, marksOutOf: 200, stage: "अंतिम निवड — मूलभूत ST प्रवर्ग (समांतर आरक्षण नाही)", scoreType: "Normalized marks" },
-  { district: "अहिल्यानगर", category: "VJ-A", vacancies: 8, cutoff: 179.82633, marksOutOf: 200, stage: "अंतिम निवड — मूलभूत VJ-A प्रवर्ग (समांतर आरक्षण नाही)", scoreType: "Normalized marks" },
-  { district: "अहिल्यानगर", category: "NT-B", vacancies: 3, cutoff: 181.77841, marksOutOf: 200, stage: "अंतिम निवड — मूलभूत NT-B प्रवर्ग (समांतर आरक्षण नाही)", scoreType: "Normalized marks" },
-  { district: "अहिल्यानगर", category: "NT-C", vacancies: 8, cutoff: 193.18660, marksOutOf: 200, stage: "अंतिम निवड — मूलभूत NT-C प्रवर्ग (समांतर आरक्षण नाही)", scoreType: "Normalized marks" },
-  { district: "अहिल्यानगर", category: "NT-D", vacancies: 5, cutoff: 193.02600, marksOutOf: 200, stage: "अंतिम निवड — मूलभूत NT-D प्रवर्ग (समांतर आरक्षण नाही)", scoreType: "Normalized marks" },
-  { district: "अहिल्यानगर", category: "SBC", vacancies: 4, cutoff: 194.35456, marksOutOf: 200, stage: "अंतिम निवड — मूलभूत SBC प्रवर्ग (समांतर आरक्षण नाही)", scoreType: "Normalized marks" },
-  { district: "अहिल्यानगर", category: "OBC", vacancies: 47, cutoff: 193.19626, marksOutOf: 200, stage: "अंतिम निवड — मूलभूत OBC प्रवर्ग (समांतर आरक्षण नाही)", scoreType: "Normalized marks" },
-  { district: "अहिल्यानगर", category: "EWS", vacancies: 25, cutoff: 191.62221, marksOutOf: 200, stage: "अंतिम निवड — मूलभूत EWS प्रवर्ग (समांतर आरक्षण नाही)", scoreType: "Normalized marks" }
+  { district: "अहिल्यानगर", category: "OPEN", vacancies: 93, cutoff: 201.77166, stage: "अंतिम निवड — सामान्य गुणवत्ता (समांतर आरक्षण नाही)", scoreType: "Normalized marks" },
+  { district: "अहिल्यानगर", category: "SC", vacancies: 35, cutoff: 186.53202, stage: "अंतिम निवड — मूलभूत SC प्रवर्ग (समांतर आरक्षण नाही)", scoreType: "Normalized marks" },
+  { district: "अहिल्यानगर", category: "ST", vacancies: 12, cutoff: 183.12049, stage: "अंतिम निवड — मूलभूत ST प्रवर्ग (समांतर आरक्षण नाही)", scoreType: "Normalized marks" },
+  { district: "अहिल्यानगर", category: "VJ-A", vacancies: 8, cutoff: 179.82633, stage: "अंतिम निवड — मूलभूत VJ-A प्रवर्ग (समांतर आरक्षण नाही)", scoreType: "Normalized marks" },
+  { district: "अहिल्यानगर", category: "NT-B", vacancies: 3, cutoff: 181.77841, stage: "अंतिम निवड — मूलभूत NT-B प्रवर्ग (समांतर आरक्षण नाही)", scoreType: "Normalized marks" },
+  { district: "अहिल्यानगर", category: "NT-C", vacancies: 8, cutoff: 193.18660, stage: "अंतिम निवड — मूलभूत NT-C प्रवर्ग (समांतर आरक्षण नाही)", scoreType: "Normalized marks" },
+  { district: "अहिल्यानगर", category: "NT-D", vacancies: 5, cutoff: 193.02600, stage: "अंतिम निवड — मूलभूत NT-D प्रवर्ग (समांतर आरक्षण नाही)", scoreType: "Normalized marks" },
+  { district: "अहिल्यानगर", category: "SBC", vacancies: 4, cutoff: 194.35456, stage: "अंतिम निवड — मूलभूत SBC प्रवर्ग (समांतर आरक्षण नाही)", scoreType: "Normalized marks" },
+  { district: "अहिल्यानगर", category: "OBC", vacancies: 47, cutoff: 193.19626, stage: "अंतिम निवड — मूलभूत OBC प्रवर्ग (समांतर आरक्षण नाही)", scoreType: "Normalized marks" },
+  { district: "अहिल्यानगर", category: "EWS", vacancies: 25, cutoff: 191.62221, stage: "अंतिम निवड — मूलभूत EWS प्रवर्ग (समांतर आरक्षण नाही)", scoreType: "Normalized marks" }
 ] as const;
 
 export const talathi2023DistrictAliases: Record<string, string> = {
