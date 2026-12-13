@@ -76,6 +76,17 @@ export const verifiedCutoffs: VerifiedCutoffRecord[] = [
   }
 ];
 
+export const police2022SourceRegister = [
+  { unit: "SRPF गट क्र. 12, हिंगोली", district: "हिंगोली", type: "srpf", post: "सशस्त्र पोलीस शिपाई", documents: "लेखी परीक्षेसाठी 1:10 अंतिम पात्र यादी", published: "2024-07-30", status: "अधिकृत PDF सूचीमध्ये नोंद; गुण काढणे बाकी" },
+  { unit: "SRPF गट क्र. 4, नागपूर", district: "नागपूर", type: "srpf", post: "सशस्त्र पोलीस शिपाई", documents: "मैदानी + लेखी तात्पुरती एकत्रित गुणवत्ता यादी", published: "2024-07-30", status: "Provisional; अंतिम आवृत्ती शोधणे बाकी" },
+  { unit: "छत्रपती संभाजीनगर ग्रामीण", district: "छत्रपती संभाजीनगर", type: "district-rural", post: "पोलीस शिपाई चालक", documents: "लेखी परीक्षेसाठी 1:10 अंतिम पात्र यादी", published: "2024-07-27", status: "अधिकृत PDF सूचीमध्ये नोंद; गुण काढणे बाकी" },
+  { unit: "कोल्हापूर जिल्हा पोलीस", district: "कोल्हापूर", type: "district-rural", post: "पोलीस शिपाई चालक", documents: "लेखी परीक्षेसाठी पात्र यादी + मैदानी गुणपत्रके", published: "2024-06 to 2024-07", status: "एकापेक्षा अधिक टप्पे; एकत्रित पडताळणी बाकी" },
+  { unit: "SRPF गट क्र. 16, कोल्हापूर", district: "कोल्हापूर", type: "srpf", post: "सशस्त्र पोलीस शिपाई", documents: "शारीरिक चाचणी गुणपत्रके (वेगवेगळ्या तारखा)", published: "2024-07-08", status: "मैदानी टप्पा; लेखी/अंतिम यादी शोधणे बाकी" },
+  { unit: "SRPF गट क्र. 15, बिरसी कॅम्प", district: "गोंदिया", type: "srpf", post: "सशस्त्र पोलीस शिपाई", documents: "प्रवर्गनिहाय 1:10 लेखी पात्र यादी; 133 जागा", published: "2024-06-26", status: "SEBC आणि EWS stage data अंशतः पडताळले" },
+  { unit: "पोलीस आयुक्तालय, अमरावती शहर", district: "अमरावती", type: "city", post: "पोलीस शिपाई", documents: "लेखी परीक्षेसाठी तात्पुरती पात्र यादी", published: "2024-06-27", status: "Provisional; अंतिम यादी शोधणे बाकी" },
+  { unit: "लोहमार्ग पोलीस अधीक्षक कार्यालय", district: "राज्यस्तरीय / युनिटनिहाय", type: "railway", post: "पोलीस शिपाई", documents: "मैदानी + लेखी परीक्षेचे एकत्रित गुण", published: "2024-08-06", status: "एकत्रित गुणपत्रक; अंतिम निवड/युनिट मॅपिंग बाकी" }
+] as const;
+
 export const police2024SourceRegister = [
   { unit: "SRPF गट क्र. 2, पुणे", district: "पुणे", type: "srpf", documents: "अंतिम निवड यादी + अंतिम प्रतीक्षा यादी", published: "2026-06-27", status: "PDF उपलब्ध; आकडे काढणे बाकी" },
   { unit: "SRPF गट क्र. 15, बिरसी कॅम्प", district: "गोंदिया", type: "srpf", documents: "अंतिम निवड यादी", published: "2026-06-15", status: "PDF उपलब्ध; आकडे काढणे बाकी" },
@@ -83,6 +94,14 @@ export const police2024SourceRegister = [
   { unit: "SRPF गट क्र. 20, वरणगाव", district: "जळगाव", type: "srpf", documents: "मैदानी + लेखी एकत्रित गुण, 1:10 यादी, निवड/प्रतीक्षा याद्या", published: "2026-05", status: "एकापेक्षा अधिक आवृत्त्या; पडताळणी बाकी" },
   { unit: "पोलीस आयुक्तालय, नागपूर शहर — कारागृह", district: "नागपूर", type: "prison", documents: "लेखी गुण, शारीरिक + लेखी + NCC गुण, निवड/प्रतीक्षा याद्या", published: "2026-05-19", status: "PDF उपलब्ध; आकडे काढणे बाकी" },
   { unit: "ठाणे ग्रामीण", district: "ठाणे", type: "district-rural", documents: "1:10 लेखी पात्र यादी, लेखी गुण, निवड/प्रतीक्षा याद्या", published: "2026-04 to 2026-05", status: "PDF उपलब्ध; आकडे काढणे बाकी" },
+  { unit: "SRPF गट क्र. 1, पुणे", district: "पुणे", type: "srpf", documents: "मैदानी गुण, लेखी उत्तरतालिका, 1:10 पात्र यादी", published: "2026-03 to 2026-04", status: "टप्पा दस्तऐवज उपलब्ध; अंतिम गुण पडताळणे बाकी" },
+  { unit: "SRPF गट क्र. 5, दौंड", district: "पुणे", type: "srpf", documents: "मैदानी गुणपत्रके + 1:10 तात्पुरती यादी", published: "2026-04-20", status: "तात्पुरती यादी; अंतिम आवृत्ती तपासणे बाकी" },
+  { unit: "SRPF गट क्र. 7, दौंड", district: "पुणे", type: "srpf", documents: "दैनिक मैदानी गुणपत्रके", published: "2026-03 to 2026-04", status: "मैदानी टप्पा; लेखी/अंतिम यादी तपासणे बाकी" },
+  { unit: "SRPF गट क्र. 13, विसोरा", district: "गडचिरोली", type: "srpf", documents: "मैदानी/एकत्रित गुण व उत्तरतालिका", published: "2026-04-01", status: "टप्पा दस्तऐवज उपलब्ध; अंतिम यादी पडताळणे बाकी" },
+  { unit: "SRPF गट क्र. 17, चंद्रपूर", district: "चंद्रपूर", type: "srpf", documents: "मैदानी चाचणी गुणपत्रके", published: "2026-04-10", status: "मैदानी टप्पा; पुढील टप्पे तपासणे बाकी" },
+  { unit: "जालना जिल्हा पोलीस", district: "जालना", type: "district-rural", documents: "लेखी परीक्षेसाठी पात्र अंतिम यादी", published: "2026-03-02", status: "अधिकृत PDF उपलब्ध; गुण काढणे बाकी" },
+  { unit: "लोहमार्ग, छत्रपती संभाजीनगर", district: "छत्रपती संभाजीनगर", type: "railway", documents: "लेखी परीक्षेसाठी पात्र अंतिम यादी + तात्पुरती यादी", published: "2026-03-02", status: "अंतिम/तात्पुरती आवृत्ती तुलना बाकी" },
+  { unit: "छत्रपती संभाजीनगर ग्रामीण", district: "छत्रपती संभाजीनगर", type: "district-rural", documents: "1:10 लेखी पात्र तात्पुरती यादी", published: "2026-02-26", status: "तात्पुरती; अंतिम यादी शोधणे बाकी" },
   { unit: "SRPF गट क्र. 4, नागपूर", district: "नागपूर", type: "srpf", documents: "अंतिम निवड यादी + अंतिम प्रतीक्षा यादी", published: "2026-05-08", status: "PDF उपलब्ध; आकडे काढणे बाकी" }
 ] as const;
 
