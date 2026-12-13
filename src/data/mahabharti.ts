@@ -8,6 +8,7 @@ export interface VerifiedCutoffRecord {
   district: string;
   stage: string;
   category: string;
+  parallelReservation: string;
   cutoff: number;
   marksOutOf: number;
   vacancies: number | null;
@@ -45,14 +46,15 @@ export const verifiedCutoffs: VerifiedCutoffRecord[] = [
     district: "गोंदिया",
     stage: "मैदानी चाचणी → लेखी परीक्षेसाठी 1:10 पात्रता",
     category: "SEBC",
-    cutoff: 71,
+    parallelReservation: "नाही (सामान्य SEBC नोंद)",
+    cutoff: 86,
     marksOutOf: 100,
     vacancies: 133,
     sourceTitle: "पोलीस भरती 2022-23 — लेखी परीक्षेसाठी पात्र उमेदवारांची प्रवर्गनिहाय निवड यादी",
     sourceUrl: "https://www.mahapolice.gov.in/uploads/police_recruitment/fdda561ba8ef0c2e5113bae194a577e7.pdf",
     publishedOn: "2024-06-26",
     status: "verified",
-    interpretation: "अधिकृत 1:10 यादीतील SEBC विभागाचा शेवटचा प्रकाशित मैदानी गुण. हा अंतिम निवड कटऑफ नाही."
+    interpretation: "अधिकृत 1:10 यादीतील SEBC विभागात समांतर आरक्षण नसलेल्या नोंदींचा शेवटचा प्रकाशित मैदानी गुण. Home Guard / Project Affected / Sportsman नोंदी वेगळ्या समांतर आरक्षणात मोजल्या आहेत. हा अंतिम निवड कटऑफ नाही."
   },
   {
     cycle: "2022-23",
@@ -62,6 +64,7 @@ export const verifiedCutoffs: VerifiedCutoffRecord[] = [
     district: "गोंदिया",
     stage: "मैदानी चाचणी → लेखी परीक्षेसाठी 1:10 पात्रता",
     category: "EWS",
+    parallelReservation: "नाही",
     cutoff: 54,
     marksOutOf: 100,
     vacancies: 133,
@@ -69,7 +72,7 @@ export const verifiedCutoffs: VerifiedCutoffRecord[] = [
     sourceUrl: "https://www.mahapolice.gov.in/uploads/police_recruitment/fdda561ba8ef0c2e5113bae194a577e7.pdf",
     publishedOn: "2024-06-26",
     status: "verified",
-    interpretation: "अधिकृत 1:10 यादीतील EWS विभागाचा शेवटचा प्रकाशित मैदानी गुण. हा अंतिम निवड कटऑफ नाही."
+    interpretation: "अधिकृत 1:10 यादीतील EWS विभागातील शेवटचा प्रकाशित मैदानी गुण (समांतर आरक्षण नोंद नाही). हा अंतिम निवड कटऑफ नाही."
   }
 ];
 
