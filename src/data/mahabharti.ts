@@ -1596,8 +1596,8 @@ export const police2022SourceRegister = [
   { unit: "SRPF गट क्र. 12, हिंगोली", district: "हिंगोली", type: "srpf", post: "सशस्त्र पोलीस शिपाई", documents: "लेखी परीक्षेसाठी 1:10 अंतिम पात्र यादी; PDF मध्ये 222 युनिट जागा नमूद", published: "2024-07-30", status: "अधिकृत PDF जोडला; cutoff matrix OCR/visual पडताळणी बाकी, त्यामुळे गुण दाखवलेले नाहीत" },
   { unit: "SRPF गट क्र. 4, नागपूर", district: "नागपूर", type: "srpf", post: "सशस्त्र पोलीस शिपाई", documents: "मैदानी + लेखी तात्पुरती एकत्रित गुणवत्ता यादी", published: "2024-07-30", status: "Provisional; अंतिम आवृत्ती शोधणे बाकी" },
   { unit: "छत्रपती संभाजीनगर ग्रामीण", district: "छत्रपती संभाजीनगर", type: "district-rural", post: "पोलीस शिपाई चालक", documents: "लेखी परीक्षेसाठी 1:10 अंतिम पात्र यादी", published: "2024-07-27", status: "अधिकृत PDF सूचीमध्ये नोंद; गुण काढणे बाकी" },
-  { unit: "कोल्हापूर जिल्हा पोलीस", district: "कोल्हापूर", type: "district-rural", post: "पोलीस शिपाई चालक", documents: "लेखी परीक्षेसाठी पात्र यादी + मैदानी गुणपत्रके", published: "2024-06 to 2024-07", status: "एकापेक्षा अधिक टप्पे; एकत्रित पडताळणी बाकी" },
-  { unit: "भंडारा जिल्हा पोलीस", district: "भंडारा", type: "district-rural", post: "पोलीस शिपाई चालक", documents: "अंतिम निवड + अंतिम प्रतीक्षा यादी; अधिकृत PDF मध्ये 56 जागा नमूद", published: "2023-04-24", status: "अंतिम निवड PDF मधून 21 प्रवर्ग/समांतर आरक्षण aggregate rows (मैदानी + अंतिम गुण) काढले; PDF English header मध्ये 2021 व मराठी पत्रात 2022 असा वर्ष-विसंगती उल्लेख; दुसरी QA पडताळणी बाकी" },
+  { unit: "कोल्हापूर जिल्हा पोलीस", district: "कोल्हापूर", type: "district-rural", post: "पोलीस शिपाई चालक", documents: "59 पदे; मैदानी चाचणी गुण (24–28 जून 2024); कौशल्य चाचणीसाठी पात्र यादी; कौशल्य चाचणी पात्र/अपात्र निकाल; कौशल्य चाचणीनंतर 1:10 लेखी-पात्र यादी (11 जुलै 2024)", published: "2024-06-24 to 2024-07-11", status: "अधिकृत 1:10 लेखी-पात्र PDF आणि skill-test/physical-score PDF पडताळले. Physical Total Marks हा मैदानी गुण; कौशल्य चाचणी केवळ qualifying असून तिचे गुण merit मध्ये धरले जात नाहीत. 1:10 cutoff extraction बाकी; अंतिम लेखी/अंतिम निवड merit PDF अद्याप पडताळलेली नाही." },
+  { unit: "भंडारा जिल्हा पोलीस", district: "भंडारा", type: "district-rural", post: "पोलीस शिपाई चालक", documents: "अंतिम निवड + अंतिम प्रतीक्षा यादी; अधिकृत PDF मध्ये 56 जागा नमूद", published: "2023-04-24", status: "अंतिम निवड PDF मधील सर्व 21 प्रवर्ग/समांतर आरक्षण aggregate rows मैदानी + अंतिम गुणांसह पडताळले; प्रत्येक row साठी source-value regression test CI मध्ये यशस्वी. PDF English header मध्ये 2021 व मराठी पत्रात 2022 असा वर्ष-विसंगती उल्लेख नोंदवला; अंतिम प्रतीक्षा यादीचे स्वतंत्र cutoff extraction बाकी." },
   { unit: "पोलीस आयुक्तालय, नागपूर शहर", district: "नागपूर", type: "city", post: "पोलीस शिपाई चालक", documents: "Driving Skill Test साठी सुधारित पात्र उमेदवार यादी; 121 पदांचा संदर्भ", published: "2023-02-10", status: "कौशल्य चाचणी पात्रता टप्पा; अंतिम निवड/मेरिट म्हणून वापरलेले नाही" },
   { unit: "SRPF गट क्र. 16, कोल्हापूर", district: "कोल्हापूर", type: "srpf", post: "सशस्त्र पोलीस शिपाई", documents: "शारीरिक चाचणी गुणपत्रके (वेगवेगळ्या तारखा)", published: "2024-07-08", status: "मैदानी टप्पा; लेखी/अंतिम यादी शोधणे बाकी" },
   { unit: "SRPF गट क्र. 15, बिरसी कॅम्प", district: "गोंदिया", type: "srpf", post: "सशस्त्र पोलीस शिपाई", documents: "प्रवर्गनिहाय 1:10 लेखी पात्र यादी; 133 जागा", published: "2024-06-26", status: "SEBC आणि EWS stage data अंशतः पडताळले" },
@@ -1615,6 +1615,11 @@ export const police2022DirectLinks = [
   ] },
 
   { unit: "SRPF गट क्र. 15, बिरसी कॅम्प", links: [{ label: "1:10 प्रवर्गनिहाय लेखी पात्र यादी (26 जून 2024)", url: "https://www.mahapolice.gov.in/uploads/police_recruitment/fdda561ba8ef0c2e5113bae194a577e7.pdf" }] },
+  { unit: "कोल्हापूर जिल्हा पोलीस", links: [
+    { label: "चालक पोलीस शिपाई — मैदानी गुणांसह कौशल्य चाचणी पात्र यादी (59 पदे; जून-जुलै 2024)", url: "https://www.mahapolice.gov.in/uploads/police_recruitment/a2eab7306f69b9c38619c293a76a627c.pdf" },
+    { label: "चालक पोलीस शिपाई — कौशल्य चाचणी पात्र/अपात्र यादी (8 जुलै 2024)", url: "https://www.mahapolice.gov.in/uploads/police_recruitment/51dde41d4ff6567d9783caf6a41d3746.pdf" },
+    { label: "चालक पोलीस शिपाई — 1:10 लेखी परीक्षेसाठी पात्र यादी (11 जुलै 2024)", url: "https://www.mahapolice.gov.in/uploads/police_recruitment/e1a3d4a8820456bafcf2301d0e6057a9.pdf" }
+  ] },
   { unit: "भंडारा जिल्हा पोलीस", links: [{ label: "पोलीस शिपाई चालक — अंतिम निवड व अंतिम प्रतीक्षा यादी (24 एप्रिल 2023; 56 पदे; वर्ष पडताळणी नोंद)", url: "https://www.mahapolice.gov.in/uploads/police_recruitment/72682da3cbdf455bb78f830b38f99fc0.pdf" }] },
   { unit: "पोलीस आयुक्तालय, नागपूर शहर", links: [{ label: "पोलीस शिपाई चालक — Driving Skill Test सुधारित पात्र यादी (10 फेब्रुवारी 2023)", url: "https://www.mahapolice.gov.in/uploads/police_recruitment/4101547a6bfa3f02ce6a3057f40f7dc1.pdf" }] }
 ] as const;
@@ -1775,12 +1780,15 @@ export const mpscGroupBSourceRegister = [
     post: "राज्य कर निरीक्षक (STI)",
     documents: "मुख्य परीक्षा 2023 (जा.क्र. 070/2023) — अंतिम गुणवत्ता व शिफारस; मुख्य परीक्षा 2024 (जा.क्र. 106/2025) — सर्वसाधारण गुणवत्ता व तात्पुरती निवड; सुधारित शिफारस सूची",
     published: "2024-04 ते 2024-08; 2025-09 ते 2026",
-    status: "2023 अंतिम merit व 2024 general merit/provisional selection अधिकृत सूचना सापडल्या. सुधारित/अंतिम यादीतील category-wise aggregate extraction आणि पुढील waiting-list update तपासणे बाकी.",
+    status: "MPSC च्या अधिकृत 15 एप्रिल 2024 सूचनेत PDF 8854–8856 द्वारे STI 2023 अंतिम गुणवत्ता/शिफारस यादी निश्चित; 5 जुलै 2024 च्या अधिकृत सूचनेत सुधारित STI निकाल व 9034–9037 PDF पॅकेज निश्चित. PDF 9033 STI शी संबंधित नाही. सुधारित आवृत्तीची file-wise ओळख, category-wise aggregate गुण extraction आणि waiting-list update अजून पडताळणे बाकी.",
     links: [
       { label: "STI 2023 — अंतिम गुणवत्ता यादी (अधिकृत PDF 8854)", url: "https://mpsc.gov.in/downloadFile/english/8854" },
       { label: "STI 2023 — शिफारसप्राप्त उमेदवार (अधिकृत PDF 8855)", url: "https://mpsc.gov.in/downloadFile/english/8855" },
       { label: "STI 2023 — अंतिम/पूरक अधिकृत PDF 8856", url: "https://mpsc.gov.in/downloadFile/english/8856" },
-      { label: "STI 2023 — सुधारित अंतिम गुणवत्ता (अधिकृत PDF 9033)", url: "https://mpsc.gov.in/downloadFile/english/9033" },
+      { label: "STI 2023 — सुधारित निकाल/यादी पॅकेज (MPSC अधिकृत सूचना: PDF 9034–9037; file-wise mapping तपासणे बाकी)", url: "https://mpsc.gov.in/downloadFile/english/9034" },
+      { label: "STI 2023 — सुधारित निकाल PDF 9035", url: "https://mpsc.gov.in/downloadFile/english/9035" },
+      { label: "STI 2023 — सुधारित निकाल PDF 9036", url: "https://mpsc.gov.in/downloadFile/english/9036" },
+      { label: "STI 2023 — सुधारित निकाल PDF 9037", url: "https://mpsc.gov.in/downloadFile/english/9037" },
       { label: "STI 2024 — सर्वसाधारण गुणवत्ता सूची विभाग", url: "https://mpsc.gov.in/results_merit_list/14" },
       { label: "STI 2024 — तात्पुरती निवड सूची विभाग", url: "https://mpsc.gov.in/provisional_selection_list/105" },
       { label: "STI 2024 — सुधारित शिफारस सूची विभाग", url: "https://mpsc.gov.in/results_final_recomm_list/15" },
