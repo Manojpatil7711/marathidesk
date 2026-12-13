@@ -87,27 +87,49 @@ const officialVacancyUrl = "https://www.mahapolice.gov.in/police-recru-vacancy.p
   </main>
 </Base>
 
-<script>
-  const cycle = document.querySelector("#mb-cycle");
-  const category = document.querySelector("#mb-category");
-  const search = document.querySelector("#mb-search");
-  const rows = Array.from(document.querySelectorAll("#mb-cutoff-rows tr"));
-  const empty = document.querySelector("#mb-empty");\n  const talathiSearch = document.querySelector("#talathi-search");\n  const talathiRows = Array.from(document.querySelectorAll("#talathi-rows tr"));\n  const talathiEmpty = document.querySelector("#talathi-empty");
-  const applyFilters = () => {
-    const c = cycle?.value || "";
-    const cat = category?.value || "";
-    const q = (search?.value || "").trim().toLowerCase();
-    let visible = 0;
-    for (const row of rows) {
-      const match = (!c || row.dataset.cycle === c) && (!cat || row.dataset.category === cat) && (!q || (row.dataset.search || "").includes(q));
-      row.hidden = !match;
-      if (match) visible++;
-    }
-    if (empty) empty.hidden = visible !== 0;
-  };
-  const applyTalathiSearch = () => {\n    const q = (talathiSearch?.value || "").trim().toLowerCase();\n    let visible = 0;\n    for (const row of talathiRows) {\n      const match = !q || (row.dataset.search || "").includes(q);\n      row.hidden = !match;\n      if (match) visible++;\n    }\n    if (talathiEmpty) talathiEmpty.hidden = visible !== 0;\n  };\n  talathiSearch?.addEventListener("input", applyTalathiSearch);\n  cycle?.addEventListener("change", applyFilters);
-  category?.addEventListener("change", applyFilters);
-  search?.addEventListener("input", applyFilters);
+<script is:inline>
+  (() => {
+    const cycle = document.querySelector("#mb-cycle");
+    const category = document.querySelector("#mb-category");
+    const search = document.querySelector("#mb-search");
+    const rows = Array.from(document.querySelectorAll("#mb-cutoff-rows tr"));
+    const empty = document.querySelector("#mb-empty");
+    const talathiSearch = document.querySelector("#talathi-search");
+    const talathiRows = Array.from(document.querySelectorAll("#talathi-rows tr"));
+    const talathiEmpty = document.querySelector("#talathi-empty");
+
+    const applyFilters = () => {
+      const selectedCycle = cycle?.value || "";
+      const selectedCategory = category?.value || "";
+      const query = (search?.value || "").trim().toLowerCase();
+      let visible = 0;
+      for (const row of rows) {
+        const match =
+          (!selectedCycle || row.dataset.cycle === selectedCycle) &&
+          (!selectedCategory || row.dataset.category === selectedCategory) &&
+          (!query || (row.dataset.search || "").includes(query));
+        row.hidden = !match;
+        if (match) visible++;
+      }
+      if (empty) empty.hidden = visible !== 0;
+    };
+
+    const applyTalathiSearch = () => {
+      const query = (talathiSearch?.value || "").trim().toLowerCase();
+      let visible = 0;
+      for (const row of talathiRows) {
+        const match = !query || (row.dataset.search || "").includes(query);
+        row.hidden = !match;
+        if (match) visible++;
+      }
+      if (talathiEmpty) talathiEmpty.hidden = visible !== 0;
+    };
+
+    cycle?.addEventListener("change", applyFilters);
+    category?.addEventListener("change", applyFilters);
+    search?.addEventListener("input", applyFilters);
+    talathiSearch?.addEventListener("input", applyTalathiSearch);
+  })();
 </script>
 
 <style>
