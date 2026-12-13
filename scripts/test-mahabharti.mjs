@@ -27,6 +27,7 @@ assert.equal(Object.keys(talathi2023DistrictAliases).length, 36, "Bilingual dist
 assert.equal(talathi2023FinalCutoffs.length, 10, "Ahilyanagar final category cutoff rows are incomplete.");
 assert.equal(talathi2023FinalCutoffs.reduce((sum, row) => sum + row.vacancies, 0), 240, "Ahilyanagar category vacancy total does not reconcile.");
 assert.ok(talathi2023FinalCutoffs.every((row) => row.cutoff > 0 && row.scoreType === "Normalized marks"), "Talathi final cutoffs must be positive normalized scores.");
+for (const row of talathi2023FinalCutoffs) assert.ok(!Object.keys(row).some((key) => /candidate|name|dob|application.?number|participant|roll/i.test(key)), "Talathi aggregate dataset must not contain candidate personal data.");
 assert.ok(talathi2023FinalResultSources.every((row) => row.url.startsWith("https://mahabhumi.gov.in/")), "Talathi result source links must be official Mahabhumi PDFs.");
 assert.ok(unique(talathi2023DistrictApplications.map((row) => row.district)), "Talathi district rows contain duplicates.");
 const talathiApplicationTotal = talathi2023DistrictApplications.reduce((sum, row) => sum + row.applications, 0);
