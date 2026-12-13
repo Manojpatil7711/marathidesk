@@ -11,6 +11,8 @@ import {
   talathi2023Summary,
   talathi2023DistrictApplications,
   talathi2023DistrictAliases,
+  talathi2023FinalCutoffs,
+  talathi2023FinalResultSources,
   mpscGroupBSourceRegister
 } from "../src/data/mahabharti.ts";
 
@@ -22,6 +24,10 @@ assert.ok(policePostTypes.length >= 5, "Core Police post coverage is incomplete.
 
 assert.equal(talathi2023DistrictApplications.length, 36, "Talathi district data must contain all 36 districts.");
 assert.equal(Object.keys(talathi2023DistrictAliases).length, 36, "Bilingual district search aliases must cover all districts.");
+assert.equal(talathi2023FinalCutoffs.length, 10, "Ahilyanagar final category cutoff rows are incomplete.");
+assert.equal(talathi2023FinalCutoffs.reduce((sum, row) => sum + row.vacancies, 0), 240, "Ahilyanagar category vacancy total does not reconcile.");
+assert.ok(talathi2023FinalCutoffs.every((row) => row.cutoff > 0 && row.scoreType === "Normalized marks"), "Talathi final cutoffs must be positive normalized scores.");
+assert.ok(talathi2023FinalResultSources.every((row) => row.url.startsWith("https://mahabhumi.gov.in/")), "Talathi result source links must be official Mahabhumi PDFs.");
 assert.ok(unique(talathi2023DistrictApplications.map((row) => row.district)), "Talathi district rows contain duplicates.");
 const talathiApplicationTotal = talathi2023DistrictApplications.reduce((sum, row) => sum + row.applications, 0);
 assert.equal(talathiApplicationTotal, talathi2023Summary.applications, "Talathi district application counts do not match the official statewide total.");
@@ -57,6 +63,7 @@ for (const id of ["mb-cycle", "mb-category", "mb-unit-type", "mb-district", "mb-
 }
 assert.ok(page.includes("talathi-rows"), "Talathi district table is missing.");
 assert.ok(page.includes("MPSC Group B"), "MPSC source register section is missing.");
+assert.ok(page.includes("talathi2023FinalCutoffs"), "Talathi final category cutoff table is missing.");
 assert.ok(page.includes("police2024DirectLinks"), "Direct official PDF links are not rendered in the source register.");
 assert.ok(page.includes("image-100kb"), "GetToolora 100KB referral link is missing.");
 
