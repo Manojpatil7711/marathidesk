@@ -56,6 +56,8 @@ for (const row of srpfGroup8Cutoffs) {
   assert.equal(row.sourceUrl, "https://www.mahapolice.gov.in/uploads/police_recruitment/b5a2503e7e80797b9aac65f08a2b1e89.pdf");
   assert.ok(!Object.keys(row).some((key) => /candidate|name|dob|application.?number|chest|roll/i.test(key)), "SRPF Group 8 aggregate data must not contain candidate PII.");
 }
+assert.ok(police2022SourceRegister.some((row) => row.unit === "SRPF गट क्र. 8, मुंबई"), "SRPF Group 8 must appear in the 2022-23 source register.");
+assert.ok(police2022DirectLinks.some((row) => row.unit === "SRPF गट क्र. 8, मुंबई" && row.links.length >= 3), "SRPF Group 8 official stage/result PDF links are incomplete.");
 for (const [label, rows] of [["Police 2022-23", police2022SourceRegister], ["Police 2024-25", police2024SourceRegister]]) {
   assert.ok(rows.length > 0, label + " source register is empty.");
   assert.ok(unique(rows.map((row) => row.unit)), label + " source register contains duplicate units.");
