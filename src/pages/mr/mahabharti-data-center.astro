@@ -1,14 +1,15 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { districts, policePostTypes, verifiedCutoffs, police2022SourceRegister, police2024SourceRegister, police2022DirectLinks, police2024DirectLinks, talathi2023Summary, talathi2023DistrictApplications, talathi2023DistrictAliases, talathi2023FinalCutoffs, talathi2023FinalResultSources, mpscGroupBSourceRegister } from "../../data/mahabharti";
+import { districts, policePostTypes, verifiedCutoffs, srpfGroup8Cutoffs, police2022SourceRegister, police2024SourceRegister, police2022DirectLinks, police2024DirectLinks, talathi2023Summary, talathi2023DistrictApplications, talathi2023DistrictAliases, talathi2023FinalCutoffs, talathi2023FinalResultSources, mpscGroupBSourceRegister } from "../../data/mahabharti";
+const allVerifiedCutoffs = [...allVerifiedCutoffs, ...srpfGroup8Cutoffs];
 const fmt = (n: number) => new Intl.NumberFormat("en-IN").format(n);
 const officialPoliceUrl = "https://www.mahapolice.gov.in/police-recruitment/";
 const officialVacancyUrl = "https://www.mahapolice.gov.in/police-recru-vacancy.php";
 const talathiTotal = talathi2023DistrictApplications.reduce((sum, row) => sum + row.applications, 0);
-const cutoffDistricts = [...new Set(verifiedCutoffs.map((r) => r.district))].sort();
-const cutoffPosts = [...new Set(verifiedCutoffs.map((r) => r.post))].sort();
-const cutoffStages = [...new Set(verifiedCutoffs.map((r) => r.stage))].sort();
-const cutoffParallelTypes = [...new Set(verifiedCutoffs.map((r) => r.parallelReservation))].sort();
+const cutoffDistricts = [...new Set(allVerifiedCutoffs.map((r) => r.district))].sort();
+const cutoffPosts = [...new Set(allVerifiedCutoffs.map((r) => r.post))].sort();
+const cutoffStages = [...new Set(allVerifiedCutoffs.map((r) => r.stage))].sort();
+const cutoffParallelTypes = [...new Set(allVerifiedCutoffs.map((r) => r.parallelReservation))].sort();
 ---
 <Base lang="mr" noIndex={true} title="Maharashtra Bharti Cut Off & Merit Data | MarathiDesk" description="महाराष्ट्र पोलीस भरती 2022-23 व 2024-25 चे युनिटनिहाय गुण, तलाठी 2023 चे 36 जिल्ह्यांचे अर्ज व अंतिम निवड गुण. अधिकृत PDF स्रोतांसह पडताळलेला डेटा.">
   <main class="mb-page">
@@ -31,10 +32,10 @@ const cutoffParallelTypes = [...new Set(verifiedCutoffs.map((r) => r.parallelRes
     </section>
 
     <section class="mb-shell mb-section" id="verified-data">
-      <div class="mb-section-head"><div><span class="mb-eyebrow">VERIFIED POLICE STAGE DATA</span><h2>पडताळलेले टप्पानिहाय कटऑफ (यादीतील शेवटचे गुण)</h2><p>हा अंतिम निवड कटऑफ नाही. हा मैदानी चाचणीनंतर लेखी परीक्षेसाठी प्रसिद्ध झालेल्या 1:10 पात्र यादीचा टप्पा आहे.</p></div><span class="mb-count">{verifiedCutoffs.length} पडताळलेले रेकॉर्ड</span></div>
+      <div class="mb-section-head"><div><span class="mb-eyebrow">VERIFIED POLICE STAGE DATA</span><h2>पडताळलेले टप्पानिहाय कटऑफ (यादीतील शेवटचे गुण)</h2><p>हा अंतिम निवड कटऑफ नाही. हा मैदानी चाचणीनंतर लेखी परीक्षेसाठी प्रसिद्ध झालेल्या 1:10 पात्र यादीचा टप्पा आहे.</p></div><span class="mb-count">{allVerifiedCutoffs.length} पडताळलेले रेकॉर्ड</span></div>
       <div class="mb-filter">
         <label>भरती चक्र<select id="mb-cycle"><option value="">सर्व चक्रे</option><option value="2022-23">2022-23</option><option value="2024-25">2024-25</option></select></label>
-        <label>प्रवर्ग<select id="mb-category"><option value="">सर्व प्रवर्ग</option>{[...new Set(verifiedCutoffs.map((r) => r.category))].sort().map((v) => <option value={v}>{v}</option>)}</select></label>
+        <label>प्रवर्ग<select id="mb-category"><option value="">सर्व प्रवर्ग</option>{[...new Set(allVerifiedCutoffs.map((r) => r.category))].sort().map((v) => <option value={v}>{v}</option>)}</select></label>
         <label>युनिट प्रकार<select id="mb-unit-type"><option value="">सर्व प्रकार</option><option value="district-rural">ग्रामीण / जिल्हा</option><option value="city">शहर पोलीस</option><option value="srpf">SRPF / IRB</option><option value="railway">रेल्वे</option><option value="prison">कारागृह</option></select></label>
         <label>जिल्हा<select id="mb-district"><option value="">सर्व जिल्हे</option>{cutoffDistricts.map((v) => <option value={v}>{v}</option>)}</select></label>
         <label>पद<select id="mb-post"><option value="">सर्व पदे</option>{cutoffPosts.map((v) => <option value={v}>{v}</option>)}</select></label>
@@ -42,9 +43,9 @@ const cutoffParallelTypes = [...new Set(verifiedCutoffs.map((r) => r.parallelRes
         <label>समांतर आरक्षण<select id="mb-parallel"><option value="">सर्व प्रकार</option>{cutoffParallelTypes.map((v) => <option value={v}>{v}</option>)}</select></label>
         <label class="mb-search-label">युनिट / पद शोधा<input id="mb-search" type="search" placeholder="गोंदिया, SRPF, चालक..." autocomplete="off"/></label>
       </div>
-      <div class="mb-filter-actions"><span id="mb-result-count" aria-live="polite">{verifiedCutoffs.length} नोंदी</span><button id="mb-reset" type="button">फिल्टर रीसेट करा</button></div>
+      <div class="mb-filter-actions"><span id="mb-result-count" aria-live="polite">{allVerifiedCutoffs.length} नोंदी</span><button id="mb-reset" type="button">फिल्टर रीसेट करा</button></div>
       <div class="mb-table-wrap"><table class="mb-table"><thead><tr><th>चक्र / युनिट</th><th>पद व टप्पा</th><th>प्रवर्ग</th><th>समांतर आरक्षण</th><th>गुण</th><th>युनिटमधील एकूण जागा</th><th>अधिकृत पुरावा</th></tr></thead><tbody id="mb-cutoff-rows">
-        {verifiedCutoffs.map((r) => <tr data-cycle={r.cycle} data-category={r.category} data-unit-type={r.unitType} data-district={r.district} data-post={r.post} data-stage={r.stage} data-parallel={r.parallelReservation} data-search={`${r.unit} ${r.district} ${talathi2023DistrictAliases[r.district] ?? ""} ${r.post} ${r.category} ${r.stage}`}>
+        {allVerifiedCutoffs.map((r) => <tr data-cycle={r.cycle} data-category={r.category} data-unit-type={r.unitType} data-district={r.district} data-post={r.post} data-stage={r.stage} data-parallel={r.parallelReservation} data-search={`${r.unit} ${r.district} ${talathi2023DistrictAliases[r.district] ?? ""} ${r.post} ${r.category} ${r.stage}`}>
           <td><strong>{r.cycle}</strong><small>{r.district} · {r.unit}</small></td><td><strong>{r.post}</strong><small>{r.stage}</small></td><td><span class="mb-cat">{r.category}</span></td><td>{r.parallelReservation}</td><td><strong class="mb-score">{r.cutoff}/{r.marksOutOf}</strong><small>मैदानी गुण</small></td><td>{r.vacancies ?? "अधिकृत आकडा उपलब्ध नाही"}</td><td><a href={r.sourceUrl} target="_blank" rel="noopener noreferrer">मूळ PDF ↗</a><small>{r.publishedOn}</small></td>
         </tr>)}
       </tbody></table></div>
