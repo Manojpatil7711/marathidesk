@@ -47,6 +47,8 @@ assert.ok([...verifiedCutoffs, ...srpfGroup8Cutoffs].every((row) => row.applicat
 assert.ok(talathi2023Summary.appeared <= talathi2023Summary.applications, "Talathi appeared count cannot exceed applications.");
 
 assert.ok(verifiedCutoffs.length > 0, "At least one fully verified stage record is required.");
+assert.ok(verifiedCutoffs.every(Boolean) && srpfGroup8Cutoffs.every(Boolean), "Verified cutoff arrays must not contain empty entries.");
+assert.ok([...verifiedCutoffs, ...srpfGroup8Cutoffs].every((row) => typeof row.district === "string" && row.district.length > 0), "Every cutoff record must include a district to keep filters render-safe.");
 for (const record of verifiedCutoffs) {
   assert.ok(record.cycle && record.post && record.unit && record.stage && record.category, "Verified cutoff record is missing its identity or stage labels.");
   assert.ok(Number.isFinite(record.cutoff) && record.cutoff >= 0 && record.cutoff <= record.marksOutOf, "Cutoff must be within its declared marks scale.");
