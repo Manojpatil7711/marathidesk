@@ -11,8 +11,11 @@ const localeMeta = {
 } as const;
 type Locale = keyof typeof localeMeta;
 
-const pageModules = import.meta.glob("./{mr,hi,en}/**/*.astro");
-const routeEntries = Object.keys(pageModules)
+const pageSources = import.meta.glob("./{mr,hi,en}/**/*.astro", { eager: true, query: "?raw", import: "default" });
+const indexablePageKeys = Object.entries(pageSources)
+  .filter(([, source]) => !/\\bnoIndex\\s*=\\s*\\{\\s*true\\s*\\}/.test(String(source)))
+  .map(([key]) => key);
+const routeEntries = indexablePageKeys
   .map((key) => {
     const match = key.match(/^\.\/(mr|hi|en)\/(.*)\.astro$/);
     if (!match) return null;
