@@ -222,6 +222,16 @@ assert.equal(daundCutoffs.find((row) => row.category === "NT-C" && row.parallelR
 assert.ok(police2024SourceRegister.some((row) => row.unit === "SRPF गट क्र. 7, दौंड" && row.status.includes("48 numeric") && row.status.includes("2 जून 2026") && row.status.includes("ऐतिहासिक प्रारंभिक cutoff")), "Daund source register must disclose the revised provisional list and keep the April cutoff historical.");
 assert.ok(police2024DirectLinks.some((row) => row.unit === "SRPF गट क्र. 7, दौंड" && row.links.some((link) => link.url.endsWith("530f8fc48cda5fdfb5862bbdb0362800.pdf"))), "Daund official 1:10 cutoff PDF link is missing.");
 assert.ok(police2024DirectLinks.some((row) => row.unit === "SRPF गट क्र. 7, दौंड" && row.links.some((link) => link.url === "https://www.mahapolice.gov.in/police-recruitment/" && link.label.includes("2 जून 2026"))), "Daund revised 2 June provisional selection and waiting list must link to the official recruitment archive.");
+const group17Chandrapur = verifiedCutoffs.filter((row) => row.unit === "SRPF गट क्र. 17, चंद्रपूर (चंद्रपूर)");
+const group17Gadchiroli = verifiedCutoffs.filter((row) => row.unit === "SRPF गट क्र. 17, चंद्रपूर (गडचिरोली)");
+const group17Gondia = verifiedCutoffs.filter((row) => row.unit === "SRPF गट क्र. 17, चंद्रपूर (गोंदिया)");
+assert.equal(group17Chandrapur.length, 12, "Group 17 Chandrapur page 23 must contain 12 numeric cutoffs.");
+assert.equal(group17Gadchiroli.length, 22, "Group 17 Gadchiroli page 55 must contain 22 numeric cutoffs.");
+assert.equal(group17Gondia.length, 11, "Group 17 Gondia page 2 must contain 11 numeric cutoffs.");
+assert.ok([...group17Chandrapur, ...group17Gadchiroli, ...group17Gondia].every((row) => row.stage.includes("1:10") && row.marksOutOf === 100 && row.vacancies == null && row.sourceUrl.includes("62266fd5a26affea8c4ac576ed2f496b.pdf")), "Group 17 cutoffs must be 1:10 physical eligibility marks, not final merit.");
+assert.equal(group17Chandrapur.find((row) => row.category === "OPEN" && row.parallelReservation === "सर्वसाधारण")?.cutoff, 95, "Group 17 Chandrapur OPEN General cutoff must match the official matrix.");
+assert.equal(group17Gadchiroli.find((row) => row.category === "SC" && row.parallelReservation === "अनाथ A/B")?.cutoff, 77, "Group 17 Gadchiroli SC orphan cutoff must match the official matrix.");
+assert.equal(group17Gondia.find((row) => row.category === "OPEN" && row.parallelReservation === "माजी सैनिक")?.cutoff, 91, "Group 17 Gondia OPEN ex-serviceman cutoff must match the official matrix.");
 const group13Cutoffs = verifiedCutoffs.filter((row) => row.unit === "SRPF गट क्र. 13, विसोरा");
 assert.equal(group13Cutoffs.length, 24, "SRPF Group 13 must contain all 24 numeric category/parallel cutoff cells.");
 assert.ok(group13Cutoffs.every((row) => row.stage.includes("1:10") && row.marksOutOf === 100 && row.vacancies == null && row.sourceUrl.endsWith("e1b315bf0e3cd3a5cc877060fe64ef26.pdf")), "Group 13 cutoffs must remain labelled physical marks for 1:10 written eligibility, not final merit.");
