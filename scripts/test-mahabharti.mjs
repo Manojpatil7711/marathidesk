@@ -109,7 +109,8 @@ assert.ok(page.includes("r.physicalMerit") && page.includes("r.finalMerit"), "Th
 assert.ok(page.includes("अधिकृत घोषित cutoff नसून") && page.includes("वर्ष-विसंगती"), "Derived Bhandara driver merit and the source year discrepancy must be disclosed.");
 assert.ok(page.includes("r.post ? r.post") && policePostTypes.includes("पोलीस शिपाई चालक"), "Source cards must render the recruitment post supplied by the post taxonomy.");
 assert.ok(page.includes("अर्ज संख्या") && page.includes("उपस्थित"), "Application and appeared-count columns are required.");
-assert.ok(page.includes("applicationCount?: number | null") && page.includes("appearedCount?: number | null"), "Merit data model must support sourced application and attendance counts.");
+const dataModel = readFileSync(new URL("../src/data/mahabharti.ts", import.meta.url), "utf8");
+assert.ok(dataModel.includes("applicationCount?: number | null") && dataModel.includes("appearedCount?: number | null"), "Merit data model must support sourced application and attendance counts.");
 assert.ok(page.includes("MPSC Group B"), "MPSC source register section is missing.");
 assert.ok(page.includes("srpfGroup8Cutoffs"), "SRPF Group 8 data must be rendered in the explorer.");
 assert.ok(page.includes("talathi2023FinalCutoffs"), "Talathi final category cutoff table is missing.");
