@@ -22,6 +22,7 @@ const unique = (values) => new Set(values).size === values.length;
 assert.equal(districts.length, 36, "Maharashtra district reference must contain 36 entries.");
 assert.ok(unique(districts), "District reference contains duplicates.");
 assert.ok(policePostTypes.length >= 5, "Core Police post coverage is incomplete.");
+assert.ok(policePostTypes.includes("पोलीस शिपाई चालक"), "Police driver recruitment must be included in the post taxonomy.");
 
 assert.equal(talathi2023DistrictApplications.length, 36, "Talathi district data must contain all 36 districts.");
 assert.equal(Object.keys(talathi2023DistrictAliases).length, 36, "Bilingual district search aliases must cover all districts.");
@@ -91,6 +92,9 @@ for (const id of ["mb-cycle", "mb-category", "mb-unit-type", "mb-district", "mb-
   assert.ok(page.includes('id="' + id + '"'), "Missing working explorer control: " + id);
 }
 assert.ok(page.includes("talathi-rows"), "Talathi district table is missing.");
+assert.ok(page.includes("Physical Merit (मैदानी)") && page.includes("Final Merit (अंतिम)"), "The main merit table must separate physical and final merit columns.");
+assert.ok(page.includes("अर्ज संख्या") && page.includes("उपस्थित"), "Application and appeared-count columns are required.");
+assert.ok(page.includes("applicationCount?: number | null") && page.includes("appearedCount?: number | null"), "Merit data model must support sourced application and attendance counts.");
 assert.ok(page.includes("MPSC Group B"), "MPSC source register section is missing.");
 assert.ok(page.includes("srpfGroup8Cutoffs"), "SRPF Group 8 data must be rendered in the explorer.");
 assert.ok(page.includes("talathi2023FinalCutoffs"), "Talathi final category cutoff table is missing.");
