@@ -116,6 +116,35 @@ assert.ok(bhandaraDriverMerits.every((row) => row.sourceUrl.endsWith("72682da3cb
 assert.ok(bhandaraDriverMerits.every((row) => !Object.keys(row).some((key) => /candidate|name|dob|application.?number|chest|roll/i.test(key))), "Driver merit aggregates must not contain candidate PII.");
 const bhandaraDriverKeys = bhandaraDriverMerits.map((row) => [row.cycle, row.unit, row.post, row.category, row.parallelReservation].join("|"));
 assert.equal(new Set(bhandaraDriverKeys).size, bhandaraDriverKeys.length, "Bhandara driver category/parallel-reservation combinations must be unique.");
+
+const expectedBhandaraDriverRows = [
+  ["OPEN", "सर्वसाधारण", 45, 139],
+  ["OPEN", "Home Guard", 45, 139],
+  ["OPEN", "प्रकल्पग्रस्त", 47, 136],
+  ["OPEN", "माजी सैनिक", 46, 128],
+  ["OPEN", "महिला", 50, 126],
+  ["OPEN", "खेळाडू", 42, 131],
+  ["SC", "सर्वसाधारण", 46, 131],
+  ["SC", "माजी सैनिक", 48, 114],
+  ["SC", "महिला", 30, 109],
+  ["ST", "सर्वसाधारण", 44, 124],
+  ["ST", "महिला", 34, 112],
+  ["VJ-A", "सर्वसाधारण", 47, 135],
+  ["NT-B", "अनाथ", 31, 105],
+  ["NT-C", "सर्वसाधारण", 47, 138],
+  ["NT-D", "सर्वसाधारण", 45, 136],
+  ["SBC", "सर्वसाधारण", 43, 134],
+  ["OBC", "सर्वसाधारण", 45, 137],
+  ["OBC", "महिला", 47, 125],
+  ["OBC", "माजी सैनिक", 50, 124],
+  ["EWS", "सर्वसाधारण", 47, 134],
+  ["EWS", "महिला", 27, 77]
+].map((row) => row.join("|")).sort();
+const actualBhandaraDriverRows = bhandaraDriverMerits
+  .map((row) => [row.category, row.parallelReservation, row.physicalMerit, row.finalMerit].join("|"))
+  .sort();
+assert.deepEqual(actualBhandaraDriverRows, expectedBhandaraDriverRows, "Bhandara category-wise physical/final marks must match the official final selection PDF.");
+
 assert.ok(bhandaraDriverMerits.every((row) => row.cutoff === row.finalMerit && row.marksOutOf === row.finalMarksOutOf && row.physicalMerit <= row.physicalMarksOutOf), "Bhandara displayed cutoff must equal final merit; physical and final scales must remain distinct.");
 assert.ok(bhandaraDriverMerits.every((row) => row.stage.includes("अंतिम निवड") && row.interpretation.includes("स्वतंत्र cutoff म्हणून जाहीर केलेले नाहीत")), "Bhandara derived final-list aggregates must be clearly distinguished from department-issued cutoffs.");
 
