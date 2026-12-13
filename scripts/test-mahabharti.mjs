@@ -96,7 +96,7 @@ assert.ok(police2022DirectLinks.some((row) => row.unit === "SRPF गट क्�
 assert.ok(police2022DirectLinks.some((row) => row.unit === "SRPF गट क्र. 12, हिंगोली" && row.links.some((link) => link.url.endsWith("f3b6f5acf4c4cbcaa41ee6fcdc8c35b0.pdf") && link.label.includes("तात्पुरती") && link.label.includes("अंतिम निवड नाही"))), "SRPF Group 12 provisional selection/waiting list must be linked and clearly labelled provisional.");
 assert.equal(policeCountCoverage.unitCounts.find((row) => row.unit === "SRPF गट क्र. 12, हिंगोली")?.applications, 21307, "SRPF Group 12 official application count must be recorded.");
 assert.equal(policeCountCoverage.unitCounts.find((row) => row.unit === "SRPF गट क्र. 12, हिंगोली")?.appeared, null, "SRPF Group 12 attendance must remain unavailable when the official letter does not state it.");
-assert.ok(page.includes("पोलीस भरती — अधिकृत युनिटनिहाय अर्जसंख्या / उपस्थिती") && page.includes("अधिकृत आकडा उपलब्ध नाही"), "Unit-level application and attendance coverage must be displayed separately from category cutoffs.");
+
 assert.ok(police2022SourceRegister.some((row) => row.unit === "SRPF गट क्र. 12, हिंगोली" && row.status.includes("48 aggregate rows") && row.status.includes("तात्पुरती") && row.status.includes("अंतिम निवड/मेरिट म्हणून दाखवू नये")), "SRPF Group 12 must distinguish the verified 1:10 matrix from provisional selection and waiting lists.");
 const hingoliCutoffs = verifiedCutoffs.filter((row) => row.unit === "SRPF गट क्र. 12, हिंगोली");
 assert.equal(hingoliCutoffs.length, 48, "SRPF Group 12 must contain all 48 non-empty category/parallel-reservation cutoff cells.");
@@ -209,6 +209,7 @@ assert.ok(bhandaraDriverMerits.every((row) => row.cutoff === row.finalMerit && r
 assert.ok(bhandaraDriverMerits.every((row) => row.stage.includes("अंतिम निवड") && row.interpretation.includes("स्वतंत्र cutoff म्हणून जाहीर केलेले नाहीत")), "Bhandara derived final-list aggregates must be clearly distinguished from department-issued cutoffs.");
 
 const page = readFileSync(new URL("../src/pages/mr/mahabharti-data-center.astro", import.meta.url), "utf8");
+assert.ok(page.includes("पोलीस भरती — अधिकृत युनिटनिहाय अर्जसंख्या / उपस्थिती") && page.includes("अधिकृत आकडा उपलब्ध नाही"), "Unit-level application and attendance coverage must be displayed separately from category cutoffs.");
 assert.match(page, /noIndex=\{true\}/, "Incomplete data explorer must remain noindex.");
 const baseLayout = readFileSync(new URL("../src/layouts/Base.astro", import.meta.url), "utf8");
 const sitemap = readFileSync(new URL("../src/pages/sitemap.xml.ts", import.meta.url), "utf8");
