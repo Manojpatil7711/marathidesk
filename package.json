@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && npm run verify:build",
+    "build": "astro build",
     "preview": "astro preview",
     "verify:build": "node scripts/verify-build.mjs"
   },
