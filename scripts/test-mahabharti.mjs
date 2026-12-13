@@ -42,7 +42,7 @@ assert.ok(talathi2023Summary.countSourceUrl.startsWith("https://mahabhumi.gov.in
 assert.ok(talathi2023Summary.countScope.includes("जिल्हानिहाय"), "Talathi attendance scope must explain that district-wise attendance is unavailable.");
 assert.equal(policeCountCoverage.checkedOn, "2026-12-13");
 assert.ok(policeCountCoverage.sourceUrl === "https://www.mahapolice.gov.in/police-recruitment.php", "Police count audit must link to the official recruitment archive.");
-assert.ok(policeCountCoverage.status.includes("उपस्थितीचा एकत्रित आकडा दिलेला नाही") && policeCountCoverage.status.includes("अंदाज"), "Unavailable police counts must be transparently disclosed while retaining the verified Hingoli application count.");
+assert.ok(policeCountCoverage.status.includes("उपस्थितीचा एकत्रित आकडा नाही") && policeCountCoverage.status.includes("5,465 आकडा अर्जसंख्या किंवा उपस्थिती नाही"), "Unavailable police counts and the separate historical written-eligible count must be transparently disclosed.");
 assert.ok([...verifiedCutoffs, ...srpfGroup8Cutoffs].every((row) => row.applicationCount == null && row.appearedCount == null), "Do not inject unsourced police application or attendance figures.");
 assert.ok(talathi2023Summary.appeared <= talathi2023Summary.applications, "Talathi appeared count cannot exceed applications.");
 
