@@ -55,7 +55,7 @@ document.querySelectorAll("[data-encoding]").forEach((button) => button.addEvent
 }));
 $("convert-text").addEventListener("click", async () => {
   const source = textInput.value;
-  if (!source.trim()) return setStatus("text-report", "प्रथम Kruti Dev 010 मजकूर पेस्ट करा.");
+  if (!source.trim()) return setStatus("text-report", selectedEncoding === "shree" ? "प्रथम Shree-Dev-0714 मजकूर पेस्ट करा." : "प्रथम Kruti Dev 010 मजकूर पेस्ट करा.");
   const button = $("convert-text"); button.disabled = true; button.textContent = "रूपांतर सुरू...";
   try {
     if (selectedEncoding === "shree") {
