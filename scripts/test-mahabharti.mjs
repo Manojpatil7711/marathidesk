@@ -108,14 +108,14 @@ assert.ok(psiSource.links.some((link) => link.url.endsWith("/9005")) && psiSourc
 assert.ok(psiSource.links.some((link) => link.url.includes("results_recomm_waiting_list/16")), "PSI 2022 waiting-list recommendation source is missing.");
 assert.ok(psiSource.status.includes("24 मार्च") && psiSource.status.includes("11 एप्रिल 2025"), "PSI 2022 waiting-list recommendation stages must be dated.");
 assert.ok(stiSource.status.includes("प्रतीक्षा यादीतून शिफारस टप्पा जुलै 2025"), "STI waiting-list recommendation stage must be recorded.");
-assert.ok(asoSource.status.includes("19 ऑगस्ट 2024") && asoSource.status.includes("टप्पा 1") && asoSource.status.includes("टप्पा 3"), "ASO final-result notice and waiting-list stages 1/3 must be recorded.");
-assert.ok(asoSource.links.some((link) => link.url.includes("results_recomm_waiting_list/16")), "ASO waiting-list recommendation source is missing.");
 const packageJson = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
 const workflow = readFileSync(new URL("../.github/workflows/build.yml", import.meta.url), "utf8");
 assert.ok(packageJson.dependencies.astro === "7.5.1", "Astro must remain on the patched 7.5.1 line.");
 assert.equal(packageJson.overrides?.["css-what"], "8.1.0", "Transitive css-what override must stay on patched 8.1.0.");
 assert.ok(workflow.includes("node-version: \"22.23.4\"") && workflow.includes("npm audit --audit-level=moderate"), "CI must use Astro-compatible Node and fail on moderate/high/critical dependency advisories.");
 const asoSource = mpscGroupBSourceRegister.find((row) => row.post.includes("ASO"));
+assert.ok(asoSource.status.includes("19 ऑगस्ट 2024") && asoSource.status.includes("टप्पा 1") && asoSource.status.includes("टप्पा 3"), "ASO final-result notice and waiting-list stages 1/3 must be recorded.");
+assert.ok(asoSource.links.some((link) => link.url.includes("results_recomm_waiting_list/16")), "ASO waiting-list recommendation source is missing.");
 assert.ok(["8820", "8821", "8822", "9004", "9103", "9104", "9105"].every((id) => asoSource.links.some((link) => link.url.endsWith("/" + id))), "ASO 2023 official/revised provisional PDF sources are incomplete.");
 assert.ok(police2024SourceRegister.find((row) => row.unit.includes("नागपूर शहर") && row.type === "city").status.includes("30 मे 2026"), "Nagpur City final selection and waiting-list stage must be recorded.");
 assert.ok(police2024SourceRegister.find((row) => row.unit.includes("कारागृह")).status.includes("तात्पुरती यादीला अंतिम निवड समजू नये"), "Nagpur prison provisional selection must not be labelled final.");
