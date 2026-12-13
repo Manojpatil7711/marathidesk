@@ -170,6 +170,45 @@ export const talathi2023DistrictApplications = [
   { district: "यवतमाळ", applications: 21288 }
 ] as const;
 
+export const talathi2023DistrictAliases: Record<string, string> = {
+  "अहमदनगर (आताचे अहिल्यानगर)": "Ahmednagar Ahilyanagar",
+  "अकोला": "Akola",
+  "अमरावती": "Amravati",
+  "छत्रपती संभाजीनगर (तत्कालीन औरंगाबाद)": "Chhatrapati Sambhajinagar Aurangabad",
+  "बीड": "Beed",
+  "भंडारा": "Bhandara",
+  "बुलढाणा": "Buldhana",
+  "चंद्रपूर": "Chandrapur",
+  "धुळे": "Dhule",
+  "गडचिरोली": "Gadchiroli",
+  "गोंदिया": "Gondia",
+  "हिंगोली": "Hingoli",
+  "जळगाव": "Jalgaon",
+  "जालना": "Jalna",
+  "कोल्हापूर": "Kolhapur",
+  "लातूर": "Latur",
+  "मुंबई शहर": "Mumbai City",
+  "मुंबई उपनगर": "Mumbai Suburban",
+  "नागपूर": "Nagpur",
+  "नांदेड": "Nanded",
+  "नंदुरबार": "Nandurbar",
+  "नाशिक": "Nashik",
+  "धाराशिव (तत्कालीन उस्मानाबाद)": "Dharashiv Osmanabad",
+  "पालघर": "Palghar",
+  "परभणी": "Parbhani",
+  "पुणे": "Pune",
+  "रायगड": "Raigad",
+  "रत्नागिरी": "Ratnagiri",
+  "सांगली": "Sangli",
+  "सातारा": "Satara",
+  "सिंधुदुर्ग": "Sindhudurg",
+  "सोलापूर": "Solapur",
+  "ठाणे": "Thane",
+  "वर्धा": "Wardha",
+  "वाशिम": "Washim",
+  "यवतमाळ": "Yavatmal"
+};
+
 export const mpscGroupBSourceRegister = [
   { post: "पोलीस उपनिरीक्षक (PSI)", documents: "मुख्य परीक्षा, शारीरिक चाचणी, अंतिम गुणवत्ता व निवड यादी — दोन चक्रांसाठी अधिकृत PDF शोधणे", published: "चक्र / तारीख पडताळणी बाकी", status: "MPSC अधिकृत निकाल विभाग ओळखला; विशिष्ट PDF व गुण अद्याप पडताळलेले नाहीत" },
   { post: "राज्य कर निरीक्षक (STI)", documents: "मुख्य परीक्षा, गुणवत्ता व अंतिम निवड यादी — दोन चक्रांसाठी अधिकृत PDF शोधणे", published: "चक्र / तारीख पडताळणी बाकी", status: "MPSC अधिकृत निकाल विभाग ओळखला; विशिष्ट PDF व गुण अद्याप पडताळलेले नाहीत" },
