@@ -47,7 +47,7 @@
         readyPromise = (async () => {
           for (const file of files) await loadScript(file);
           Devanagari.initialize();
-          if (!window.Padma || !window.Shree_Dev_0714 || !window.DynamicFontParser || !window.DeVanagari && !window.Devanagari) {
+          if (!window.Padma || !window.Shree_Dev_0714 || !window.DynamicFontParser || !window.Devanagari) {
             throw new Error("Padma Shree-Dev-0714 engine did not initialize.");
           }
           return { convert, fontFace: Shree_Dev_0714.fontFace, displayName: Shree_Dev_0714.displayName };
