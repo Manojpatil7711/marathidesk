@@ -1,6 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { districts, policePostTypes, verifiedCutoffs, srpfGroup8Cutoffs, police2022SourceRegister, police2024SourceRegister, police2022DirectLinks, police2024DirectLinks, talathi2023Summary, talathi2023DistrictApplications, talathi2023DistrictAliases, talathi2023FinalCutoffs, talathi2023FinalResultSources, mpscGroupBSourceRegister } from "../../data/mahabharti";
+import { districts, policePostTypes, verifiedCutoffs, srpfGroup8Cutoffs, police2022SourceRegister, police2024SourceRegister, police2022DirectLinks, police2024DirectLinks, talathi2023Summary, talathi2023DistrictApplications, talathi2023DistrictAliases, talathi2023FinalCutoffs, talathi2023FinalResultSources, mpscGroupBSourceRegister, policeCountCoverage } from "../../data/mahabharti";
 const allVerifiedCutoffs = [...verifiedCutoffs, ...srpfGroup8Cutoffs];
 const fmt = (n: number) => new Intl.NumberFormat("en-IN").format(n);
 const officialPoliceUrl = "https://www.mahapolice.gov.in/police-recruitment/";
@@ -11,13 +11,13 @@ const cutoffPosts = [...new Set(allVerifiedCutoffs.map((r) => r.post))].sort();
 const cutoffStages = [...new Set(allVerifiedCutoffs.map((r) => r.stage))].sort();
 const cutoffParallelTypes = [...new Set(allVerifiedCutoffs.map((r) => r.parallelReservation))].sort();
 ---
-<Base lang="mr" noIndex={true} title="Maharashtra Bharti Cut Off & Merit Data | MarathiDesk" description="महाराष्ट्र पोलीस भरती 2022-23 व 2024-25 चे युनिटनिहाय गुण, तलाठी 2023 चे 36 जिल्ह्यांचे अर्ज व अंतिम निवड गुण. अधिकृत PDF स्रोतांसह पडताळलेला डेटा.">
+<Base lang="mr" noIndex={true} title="महाराष्ट्र भरती कटऑफ, मेरिट, अर्जसंख्या व उपस्थिती | MarathiDesk" description="महाराष्ट्र पोलीस भरती 2022-23 व 2024-25, PSI-STI, तलाठी 2023 अर्जसंख्या, उपस्थिती, मैदानी व अंतिम मेरिट. अधिकृत स्रोतांसह पडताळलेला डेटा.">
   <main class="mb-page">
     <section class="mb-hero">
       <div class="mb-shell">
         <div class="mb-kicker">MAHABHARTI INTELLIGENCE · DATA EXPLORER</div>
         <h1>महाराष्ट्र भरती<br/><em>कटऑफ व मेरिट डेटा सेंटर</em></h1>
-        <p class="mb-lead">पोलीस भरती 2022-23 आणि 2024-25 मधील जिल्हा, शहर, ग्रामीण, SRPF, रेल्वे, कारागृह, चालक व बँड्समन युनिटचा स्वतंत्र डेटा. तलाठी 2023 चे 36 जिल्ह्यांचे अर्ज आकडे. प्रत्येक प्रकाशित आकड्याला अधिकृत स्रोत व टप्प्याचे स्पष्ट लेबल.</p>
+        <p class="mb-lead">पोलीस भरती 2022-23 व 2024-25, PSI, STI, तलाठी आणि इतर भरतींचे युनिटनिहाय अर्ज, उपस्थिती, Physical Merit, Written व Final Merit. अधिकृत पुरावा उपलब्ध असेल तेव्हाच संख्या; प्रत्येक टप्पा स्वतंत्र.</p>
         <div class="mb-actions">
           <a class="mb-btn primary" href="#verified-data">पडताळलेला डेटा पाहा ↓</a>
           <a class="mb-btn secondary" href={officialPoliceUrl} target="_blank" rel="noopener noreferrer">महाराष्ट्र पोलीस अधिकृत निकाल ↗</a>
@@ -51,6 +51,7 @@ const cutoffParallelTypes = [...new Set(allVerifiedCutoffs.map((r) => r.parallel
       </tbody></table></div>
       <p id="mb-empty" class="mb-empty" hidden>या फिल्टरसाठी पडताळलेला डेटा उपलब्ध नाही.</p>
       <p class="mb-footnote">अर्जसंख्या व उपस्थितीची अधिकृत आकडेवारी त्या युनिटच्या PDF मध्ये उपलब्ध नसेल तर रिकामी ठेवली आहे; अंदाजाने भरलेली नाही. भंडारा चालक भरतीतील Final Merit हा अधिकृत घोषित cutoff नसून संबंधित प्रवर्ग/समांतर आरक्षणातील अंतिम निवड यादीतील शेवटच्या निवडीचे गुण आहेत; PDF च्या इंग्रजी शीर्षकात 2021 व मराठी पत्रात 2022 अशी वर्ष-विसंगती नोंदवली आहे. 1:10 नोंदी मैदानी टप्प्याच्या आहेत; त्या अंतिम निवड गुण नाहीत. “अंतिम एकत्रित गुण” असे लेबल असलेल्या नोंदी अंतिम निवड यादीतील मैदानी + लेखी एकत्रित गुण आहेत; या दोन प्रकारांची थेट तुलना करू नये. SRPF गट 15 गोंदिया येथे 133 या युनिटच्या एकूण जागांसाठीच्या 1:10 यादीतून SEBC 86 व EWS 54 हे समांतर आरक्षण नसलेल्या शेवटच्या पात्र नोंदींचे गुण घेतले आहेत. SRPF गट 8 मुंबईसाठी 01-08-2024 च्या अधिकृत 1:10 यादीतील 60 प्रकाशित प्रवर्ग × समांतर आरक्षण गुणमर्यादा जोडल्या आहेत; 0/-- असलेले सेल प्रत्यक्ष cutoff म्हणून दाखवलेले नाहीत. गट 8 साठी vacancy संख्या cutoff नोंदींना विभागून जोडलेली नाही. प्रत्येक रेकॉर्डचा मूळ PDF आणि दिनांक स्वतंत्रपणे दिला आहे.</p>
+      <div class="mb-footnote"><strong>अर्जसंख्या / उपस्थिती — अधिकृत पडताळणी:</strong> {policeCountCoverage.status} तपासणी दिनांक: {policeCountCoverage.checkedOn}. <a href={policeCountCoverage.sourceUrl} target="_blank" rel="noopener noreferrer">{policeCountCoverage.sourceTitle} ↗</a></div>
     </section>
 
     <section class="mb-shell mb-section">
@@ -73,6 +74,7 @@ const cutoffParallelTypes = [...new Set(allVerifiedCutoffs.map((r) => r.parallel
       <div class="mb-stats">
         <div><strong>{fmt(talathi2023Summary.applications)}</strong><span>एकूण अर्ज</span></div><div><strong>{fmt(talathi2023Summary.appeared)}</strong><span>परीक्षेला उपस्थित</span></div><div><strong>{talathi2023Summary.sessions}</strong><span>परीक्षा सत्रे</span></div><div><strong>{talathi2023Summary.districts}</strong><span>जिल्हे</span></div>
       </div>
+      <p class="mb-footnote">आकड्यांचा अधिकृत आधार: {talathi2023Summary.countSourceTitle}. <a href={talathi2023Summary.countSourceUrl} target="_blank" rel="noopener noreferrer">मूळ प्रेस नोट PDF ↗</a> {talathi2023Summary.countScope}</p>
       <div class="mb-filter mb-talathi-filter"><label class="mb-search-label">जिल्हा शोधा<input id="talathi-search" type="search" placeholder="पुणे, नागपूर, रायगड..." autocomplete="off"/></label><div class="mb-total-check"><span>जिल्हा बेरीज पडताळणी</span><strong>{fmt(talathiTotal)} / {fmt(talathi2023Summary.applications)}</strong><small>{talathiTotal === talathi2023Summary.applications ? "अधिकृत राज्यस्तरीय एकूणाशी जुळते" : "एकूणाशी तफावत — पुन्हा तपासणी आवश्यक"}</small></div></div>
       <p id="talathi-result-count" class="mb-result-count" aria-live="polite">{talathi2023DistrictApplications.length} पैकी {talathi2023DistrictApplications.length} जिल्हे</p>
       <div class="mb-table-wrap"><table class="mb-table"><thead><tr><th>जिल्हा</th><th>अर्जसंख्या</th><th>राज्य एकूणातील वाटा</th></tr></thead><tbody id="talathi-rows">
