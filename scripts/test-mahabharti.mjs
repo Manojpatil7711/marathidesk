@@ -210,6 +210,8 @@ assert.ok(dataModel.includes("applicationCount?: number | null") && dataModel.in
 assert.ok(page.includes("policeCountCoverage.status") && page.includes("talathi2023Summary.countSourceUrl"), "Application and attendance provenance must be visible in the explorer.");
 assert.ok(page.includes("उपस्थिती") && page.includes("अर्जसंख्या"), "Page SEO copy must explicitly cover applications and attendance.");
 assert.ok(page.includes("MPSC Group B"), "MPSC source register section is missing.");
+assert.ok(page.includes("RECRUITMENT DATA FAQ") && page.includes("mb-faq-item") && page.includes("application/ld+json") && page.includes("FAQPage"), "Visible recruitment FAQs and matching FAQ structured data are required.");
+assert.ok(page.includes("10,41,713") && page.includes("8,64,960") && page.includes("1:10"), "SEO FAQ answers must match verified recruitment counts and stage rules.");
 assert.ok(page.includes("srpfGroup8Cutoffs"), "SRPF Group 8 data must be rendered in the explorer.");
 assert.ok(page.includes("talathi2023FinalCutoffs"), "Talathi final category cutoff table is missing.");
 assert.ok(page.includes("police2024DirectLinks"), "Direct official PDF links are not rendered in the source register.");
