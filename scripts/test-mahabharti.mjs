@@ -88,6 +88,11 @@ assert.equal(group4FinalCutoffs.length, 21, "SRPF Group 4 final cutoff table mus
 assert.ok(group4FinalCutoffs.every((row) => row.cycle === "2024-25" && row.stage.includes("Final") && row.marksOutOf === 200 && row.vacancies === 52 && row.scoreLabel === "अंतिम एकत्रित गुण"), "SRPF Group 4 final cutoffs must use the correct cycle, stage, marks scale, vacancy count and label.");
 assert.ok(group4FinalCutoffs.every((row) => row.sourceUrl === "https://www.mahapolice.gov.in/uploads/police_recruitment/19bfe28b1bc956b3567b7c6d65343ac7.pdf"), "Every SRPF Group 4 final cutoff must link to the same official PDF.");
 assert.ok(group4FinalCutoffs.every((row) => !Object.keys(row).some((key) => /candidate|name|dob|application.?number|chest|roll/i.test(key))), "Final cutoff aggregates must not contain candidate PII.");
+const bhandaraDriverMerits = verifiedCutoffs.filter((row) => row.unit === "भंडारा जिल्हा पोलीस" && row.post === "पोलीस शिपाई चालक");
+assert.equal(bhandaraDriverMerits.length, 21, "Bhandara driver final merit must contain 21 category/parallel-reservation aggregate rows.");
+assert.ok(bhandaraDriverMerits.every((row) => row.cycle === "2022-23" && row.vacancies === 56 && row.physicalMarksOutOf === 50 && row.finalMarksOutOf === 150 && row.physicalMerit != null && row.finalMerit === row.cutoff), "Bhandara driver physical and final merit scales must be kept separate.");
+assert.ok(bhandaraDriverMerits.every((row) => row.sourceUrl.endsWith("72682da3cbdf455bb78f830b38f99fc0.pdf") && row.interpretation.includes("2021") && row.interpretation.includes("विभागाने स्वतंत्र cutoff")), "Bhandara driver rows must retain official source and recruitment-year caveat.");
+assert.ok(bhandaraDriverMerits.every((row) => !Object.keys(row).some((key) => /candidate|name|dob|application.?number|chest|roll/i.test(key))), "Driver merit aggregates must not contain candidate PII.");
 
 const page = readFileSync(new URL("../src/pages/mr/mahabharti-data-center.astro", import.meta.url), "utf8");
 assert.match(page, /noIndex=\{true\}/, "Incomplete data explorer must remain noindex.");
@@ -96,6 +101,7 @@ for (const id of ["mb-cycle", "mb-category", "mb-unit-type", "mb-district", "mb-
 }
 assert.ok(page.includes("talathi-rows"), "Talathi district table is missing.");
 assert.ok(page.includes("Physical Merit (मैदानी)") && page.includes("Final Merit (अंतिम)"), "The main merit table must separate physical and final merit columns.");
+assert.ok(page.includes("r.physicalMerit") && page.includes("r.finalMerit"), "The explorer must display separate physical and final merit values when both are published.");
 assert.ok(page.includes("r.post ? r.post") && page.includes("पोलीस शिपाई चालक"), "Source cards must display the recruitment post.");
 assert.ok(page.includes("अर्ज संख्या") && page.includes("उपस्थित"), "Application and appeared-count columns are required.");
 assert.ok(page.includes("applicationCount?: number | null") && page.includes("appearedCount?: number | null"), "Merit data model must support sourced application and attendance counts.");
