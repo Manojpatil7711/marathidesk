@@ -1665,7 +1665,7 @@ export const police2022SourceRegister = [
 ] as const;
 
 export const police2022DirectLinks = [
-  { unit: "SRPF गट क्र. 12, हिंगोली", links: [{ label: "1:10 लेखी परीक्षेसाठी अंतिम पात्र यादी व cutoff matrix — 222 जागा (30 जुलै 2024)", url: "https://www.mahapolice.gov.in/uploads/police_recruitment/d67dc2ed0b5a0f6af8b34cde049787b6.pdf" }, { label: "तात्पुरती निवड + तात्पुरती प्रतीक्षा यादी — अंतिम निवड नाही (20 ऑगस्ट 2024)", url: "https://www.mahapolice.gov.in/uploads/police_recruitment/f3b6f5acf4c4cbcaa41ee6fcdc8c35b0.pdf" }] },
+  { unit: "SRPF गट क्र. 12, हिंगोली", links: [{ label: "1:10 लेखी परीक्षेसाठी अंतिम पात्र यादी व cutoff matrix — 222 जागा (30 जुलै 2024)", url: "https://www.mahapolice.gov.in/uploads/police_recruitment/d67dc2ed0b5a0f6af8b34cde049787b6.pdf" }, { label: "अधिकृत पत्र — 21,307 अर्ज; उपस्थिती आकडा नमूद नाही", url: "https://www.mahapolice.gov.in/uploads/police_recruitment/704550a0f022aad31a34101ff4223113.pdf" }, { label: "तात्पुरती निवड + तात्पुरती प्रतीक्षा यादी — अंतिम निवड नाही (20 ऑगस्ट 2024)", url: "https://www.mahapolice.gov.in/uploads/police_recruitment/f3b6f5acf4c4cbcaa41ee6fcdc8c35b0.pdf" }] },
 
   { unit: "SRPF गट क्र. 8, मुंबई", links: [
     { label: "1:10 लेखी पात्रता — प्रवर्ग व समांतर आरक्षण गुणमर्यादा (01 ऑगस्ट 2024)", url: "https://www.mahapolice.gov.in/uploads/police_recruitment/b5a2503e7e80797b9aac65f08a2b1e89.pdf" },
@@ -1900,8 +1900,20 @@ export const talathi2023Summary = {
 
 export const policeCountCoverage = {
   cycles: ["2022-23", "2024-25"],
-  status: "अधिकृत महाराष्ट्र पोलीस भरती संग्रहातील उपलब्ध जाहिराती, मैदानी गुणपत्रके, 1:10 याद्या आणि निकाल नोंदी तपासल्या. पाहिलेल्या अधिकृत कागदपत्रांत युनिटनिहाय एकूण अर्जसंख्या व प्रत्यक्ष उपस्थितीचा एकत्रित आकडा सापडला नाही. त्यामुळे आकडे रिक्त ठेवले आहेत; अंदाजाने, माध्यमांतील वृत्त किंवा उमेदवारांच्या वैयक्तिक यादीवरून संख्या गृहीत धरलेली नाही.",
+  status: "SRPF गट 12 हिंगोलीसाठी अधिकृत पत्रात 21,307 एकूण अर्ज नमूद आहेत; त्याच पत्रात प्रत्यक्ष उपस्थितीचा एकत्रित आकडा दिलेला नाही. इतर तपासलेल्या पोलीस युनिट्ससाठी अधिकृत aggregate अर्जसंख्या/उपस्थिती उपलब्ध न झाल्याने ते रिक्त ठेवले आहेत. अंदाज किंवा उमेदवारांच्या वैयक्तिक याद्यांवरून संख्या तयार केलेली नाही.",
   checkedOn: "2026-12-13",
   sourceTitle: "महाराष्ट्र राज्य पोलीस — अधिकृत भरती निकाल संग्रह",
-  sourceUrl: "https://www.mahapolice.gov.in/police-recruitment.php"
+  sourceUrl: "https://www.mahapolice.gov.in/police-recruitment.php",
+  unitCounts: [
+    {
+      cycle: "2022-23",
+      unit: "SRPF गट क्र. 12, हिंगोली",
+      applications: 21307,
+      appeared: null,
+      vacancies: 222,
+      scope: "युनिटचा एकूण अर्ज आकडा; category-wise नाही. उपस्थितीचा आकडा अधिकृत पत्रात नमूद नाही.",
+      sourceTitle: "SRPF Group 12 Hingoli — Official recruitment letter, 30 July 2024",
+      sourceUrl: "https://www.mahapolice.gov.in/uploads/police_recruitment/704550a0f022aad31a34101ff4223113.pdf"
+    }
+  ]
 } as const;
