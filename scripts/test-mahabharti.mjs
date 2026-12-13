@@ -203,7 +203,7 @@ assert.ok(page.includes("talathi-rows"), "Talathi district table is missing.");
 assert.ok(page.includes("Physical Merit (मैदानी)") && page.includes("Final Merit (अंतिम)"), "The main merit table must separate physical and final merit columns.");
 assert.ok(page.includes("r.physicalMerit") && page.includes("r.finalMerit"), "The explorer must display separate physical and final merit values when both are published.");
 assert.ok(page.includes("अधिकृत घोषित cutoff नसून") && page.includes("वर्ष-विसंगती"), "Derived Bhandara driver merit and the source year discrepancy must be disclosed.");
-assert.ok(page.includes("r.post ? r.post") && policePostTypes.includes("पोलीस शिपाई चालक"), "Source cards must render the recruitment post supplied by the post taxonomy.");
+assert.ok(page.includes('r.post ? r.post + " · " : ""') && page.includes("{r.documents}"), "Source cards must render the recruitment post and document description.");
 assert.ok(page.includes("अर्ज संख्या") && page.includes("उपस्थित"), "Application and appeared-count columns are required.");
 const dataModel = readFileSync(new URL("../src/data/mahabharti.ts", import.meta.url), "utf8");
 assert.ok(dataModel.includes("applicationCount?: number | null") && dataModel.includes("appearedCount?: number | null"), "Merit data model must support sourced application and attendance counts.");
