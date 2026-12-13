@@ -97,8 +97,24 @@ for (const locale of ["mr", "hi", "en"]) {
   }
 }
 const fontConverterSource = readFileSync(path.resolve("src", "pages", "mr", "font-converter.astro"), "utf8");
-if (!fontConverterSource.includes("Kruti Dev 010") || !fontConverterSource.includes("word/document.xml") || !fontConverterSource.includes("Browser-only")) {
-  fail("Marathi font converter page is missing its Kruti Dev DOCX or browser-only safeguards.");
+if (!fontConverterSource.includes("Kruti Dev 010") || !fontConverterSource.includes("SHREE-DEV-0714") || !fontConverterSource.includes("word/document.xml") || !fontConverterSource.includes("Browser-only")) {
+  fail("Marathi font converter page is missing Kruti Dev, Shree-Dev-0714, DOCX, or browser-only safeguards.");
+}
+for (const file of [
+  "public/vendor/padma/Padma.js",
+  "public/vendor/padma/Syllable.js",
+  "public/vendor/padma/parser.js",
+  "public/vendor/padma/DynamicFontParser.js",
+  "public/vendor/padma/Unicode_Shared.js",
+  "public/vendor/padma/Devanagari.js",
+  "public/vendor/padma/Shree_Dev_0714.js",
+  "public/vendor/padma/shree-converter.js",
+  "public/vendor/padma/THIRD-PARTY-NOTICES.md",
+  "public/vendor/padma/GPL-2.0-or-later.txt",
+  "LICENSES/GPL-2.0-or-later.txt",
+  "scripts/test-shree-dev-0714.mjs"
+]) {
+  if (!existsSync(path.resolve(file))) fail("Missing Shree-Dev-0714 source, license, or regression test: " + file);
 }
 for (const page of ["police.astro", "revenue.astro", "government-employees.astro", "tools.astro"]) {
   const source = readFileSync(path.resolve("src", "pages", "mr", page), "utf8");
