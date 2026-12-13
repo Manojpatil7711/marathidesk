@@ -135,9 +135,9 @@ const seenDescriptions = new Map();
 const brokenInternalLinks = [];
 for (const { file, url, noindex } of localizedHtml) {
   const html = readFileSync(file, "utf8");
-  const title = html.match(/<title>([\\s\\S]*?)<\\/title>/i)?.[1]?.trim();
+  const title = html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]?.trim();
   const description = html.match(/<meta name="description" content="([^"]*)"/i)?.[1]?.trim();
-  const h1Count = (html.match(/<h1(?:\\s|>)/gi) || []).length;
+  const h1Count = (html.match(/<h1(?:\s|>)/gi) || []).length;
   const ogTitle = html.match(/<meta property="og:title" content="([^"]*)"/i)?.[1];
   const ogDescription = html.match(/<meta property="og:description" content="([^"]*)"/i)?.[1];
   const ogUrl = html.match(/<meta property="og:url" content="([^"]*)"/i)?.[1];
