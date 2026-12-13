@@ -100,7 +100,7 @@ assert.equal(policeCountCoverage.unitCounts.find((row) => row.unit === "SRPF ग
 assert.equal(policeCountCoverage.unitCounts.find((row) => row.unit === "SRPF गट क्र. 12, हिंगोली")?.appeared, null, "SRPF Group 12 attendance must remain unavailable when the official letter does not state it.");
 assert.equal(policeCountCoverage.unitCounts.find((row) => row.unit === "SRPF गट क्र. 7, दौंड")?.writtenEligibleCount, 5465, "Daund 1:10 initial written-eligible count must be stored separately from applications and attendance.");
 assert.equal(policeCountCoverage.unitCounts.find((row) => row.unit === "SRPF गट क्र. 7, दौंड")?.applications, null, "Daund applications must remain unavailable when not stated in the official cutoff PDF.");
-assert.ok(page.includes("लेखी परीक्षेसाठी पात्र") && page.includes("writtenEligibleNote"), "The separate written-eligible count and its version note must be displayed.");
+
 
 assert.ok(police2022SourceRegister.some((row) => row.unit === "SRPF गट क्र. 12, हिंगोली" && row.status.includes("48 aggregate rows") && row.status.includes("तात्पुरती") && row.status.includes("अंतिम एकत्रित गुण extraction बाकी")), "SRPF Group 12 must distinguish the verified 1:10 matrix from provisional selection and pending final merit extraction.");
 const hingoliCutoffs = verifiedCutoffs.filter((row) => row.unit === "SRPF गट क्र. 12, हिंगोली");
@@ -248,6 +248,7 @@ assert.ok(police2024SourceRegister.some((row) => row.unit === "SRPF गट क�
 assert.ok(police2024DirectLinks.some((row) => row.unit === "SRPF गट क्र. 13, विसोरा" && row.links.some((link) => link.url.endsWith("e1b315bf0e3cd3a5cc877060fe64ef26.pdf"))), "Group 13 official cutoff matrix PDF link is missing.");
 
 const page = readFileSync(new URL("../src/pages/mr/mahabharti-data-center.astro", import.meta.url), "utf8");
+assert.ok(page.includes("लेखी परीक्षेसाठी पात्र") && page.includes("writtenEligibleNote"), "The separate written-eligible count and its version note must be displayed.");
 assert.ok(page.includes('title="महाराष्ट्र पोलीस भरती कटऑफ 2024-25 | अंतिम मेरिट व अर्जसंख्या"') && page.includes("<h1>महाराष्ट्र पोलीस भरती<br/><em>कटऑफ व मेरिट डेटा सेंटर</em></h1>") && page.includes("तलाठी 2023"), "Primary Marathi SEO title, H1 and recruitment keyword coverage must remain present.");
 assert.ok(page.includes("पोलीस भरती — अधिकृत युनिटनिहाय अर्जसंख्या / उपस्थिती") && page.includes("अधिकृत आकडा उपलब्ध नाही"), "Unit-level application and attendance coverage must be displayed separately from category cutoffs.");
 assert.match(page, /noIndex=\{true\}/, "Incomplete data explorer must remain noindex.");
