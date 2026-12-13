@@ -1588,7 +1588,7 @@ export const police2022DirectLinks = [
 ] as const;
 
 export const police2024DirectLinks = [
-  { unit: "SRPF गट क्र. 2, पुणे", links: [{ label: "अंतिम निवड + अंतिम प्रतीक्षा यादी", url: "https://www.mahapolice.gov.in/uploads/police_recruitment/bbfcc49fdd334ebd8b38999c5a74bd46.pdf" }] },
+  { unit: "SRPF गट क्र. 2, पुणे", links: [{ label: "अधिकृत SRPF पृष्ठ — 27 जून 2026 सुधारित अंतिम निवड व प्रतीक्षा यादी (PDF आवृत्ती पडताळणी बाकी)", url: "https://maharashtrasrpf.gov.in/group/659e7131ce2473c5d5c65dac" }] },
   { unit: "SRPF गट क्र. 15, बिरसी कॅम्प", links: [{ label: "अंतिम निवड यादी", url: "https://www.mahapolice.gov.in/uploads/police_recruitment/84e877c2dd5659a77e4089f8ba4d4ca0.pdf" }] },
   { unit: "पोलीस आयुक्तालय, नागपूर शहर", links: [
     { label: "अंतिम निवड यादी", url: "https://www.mahapolice.gov.in/uploads/police_recruitment/12041022ccea95b12c337ff9bf9af5e4.pdf" },
@@ -1609,7 +1609,7 @@ export const police2024DirectLinks = [
 ] as const;
 
 export const police2024SourceRegister = [
-  { unit: "SRPF गट क्र. 2, पुणे", district: "पुणे", type: "srpf", documents: "अंतिम निवड यादी + अंतिम प्रतीक्षा यादी", published: "2026-06-27", status: "PDF उपलब्ध; आकडे काढणे बाकी" },
+  { unit: "SRPF गट क्र. 2, पुणे", district: "पुणे", type: "srpf", documents: "सुधारित अंतिम निवड यादी + सुधारित अंतिम प्रतीक्षा यादी", published: "2026-06-27", status: "23, 25 व 27 जूनच्या आवृत्त्या; 27 जूनची सुधारित अंतिम आवृत्ती प्राधान्याने पडताळणे व aggregate cutoff extraction बाकी" },
   { unit: "SRPF गट क्र. 15, बिरसी कॅम्प", district: "गोंदिया", type: "srpf", documents: "अंतिम निवड यादी", published: "2026-06-15", status: "PDF उपलब्ध; आकडे काढणे बाकी" },
   { unit: "पोलीस आयुक्तालय, नागपूर शहर", district: "नागपूर", type: "city", documents: "अंतिम निवड यादी + प्रतीक्षा यादी", published: "2026-05-30", status: "PDF उपलब्ध; आकडे काढणे बाकी" },
   { unit: "SRPF गट क्र. 20, वरणगाव", district: "जळगाव", type: "srpf", documents: "मैदानी + लेखी एकत्रित गुण, 1:10 यादी, निवड/प्रतीक्षा याद्या", published: "2026-05", status: "एकापेक्षा अधिक आवृत्त्या; पडताळणी बाकी" },
