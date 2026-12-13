@@ -27,7 +27,7 @@ textInput.addEventListener("input", () => setStatus("text-count", textInput.valu
 $("clear-text").addEventListener("click", () => { textInput.value = ""; textOutput.value = ""; setStatus("text-count", "0 अक्षरे"); setStatus("text-report", "मजकूर पुसला."); });
 let enginePromise;
 async function getEngine() {
-  if (!enginePromise) enginePromise = import("https://esm.sh/@kovapdf/krutidev-unicode@1.0.0");
+  if (!enginePromise) enginePromise = import("https://esm.sh/@kovapdf/krutidev-unicode@1.0.1");
   return enginePromise;
 }
 $("convert-text").addEventListener("click", async () => {
