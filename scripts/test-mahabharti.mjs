@@ -211,6 +211,7 @@ assert.ok(bhandaraDriverMerits.every((row) => row.cutoff === row.finalMerit && r
 assert.ok(bhandaraDriverMerits.every((row) => row.stage.includes("अंतिम निवड") && row.interpretation.includes("स्वतंत्र cutoff म्हणून जाहीर केलेले नाहीत")), "Bhandara derived final-list aggregates must be clearly distinguished from department-issued cutoffs.");
 
 const page = readFileSync(new URL("../src/pages/mr/mahabharti-data-center.astro", import.meta.url), "utf8");
+assert.ok(page.includes('title="महाराष्ट्र पोलीस भरती कटऑफ 2024-25 | अंतिम मेरिट व अर्जसंख्या"') && page.includes("<h1>महाराष्ट्र पोलीस भरती<br/><em>कटऑफ व मेरिट डेटा सेंटर</em></h1>") && page.includes("तलाठी 2023"), "Primary Marathi SEO title, H1 and recruitment keyword coverage must remain present.");
 assert.ok(page.includes("पोलीस भरती — अधिकृत युनिटनिहाय अर्जसंख्या / उपस्थिती") && page.includes("अधिकृत आकडा उपलब्ध नाही"), "Unit-level application and attendance coverage must be displayed separately from category cutoffs.");
 assert.match(page, /noIndex=\{true\}/, "Incomplete data explorer must remain noindex.");
 const baseLayout = readFileSync(new URL("../src/layouts/Base.astro", import.meta.url), "utf8");
