@@ -1915,7 +1915,7 @@ export const police2022DirectLinks = [
 ] as const;
 
 export const police2024DirectLinks = [
-  { unit: "SRPF गट क्र. 2, पुणे", links: [{ label: "सुधारित अंतिम निवडसूची व प्रतीक्षासूची — अधिकृत PDF (26 जून 2026)", url: "https://www.mahapolice.gov.in/uploads/police_recruitment/484ebb1595200ae37c2f87105d43ab60.pdf" }, { label: "SRPF Group 2 अधिकृत भरती पृष्ठ", url: "https://maharashtrasrpf.gov.in/recruitment/659e7131ce2473c5d5c65dac" }] },
+  { unit: "SRPF गट क्र. 2, पुणे", links: [{ label: "26 जून 2026 PDF — 27 जूनच्या नवीनतम सुधारित यादीशी आवृत्ती-जुळवणी बाकी", url: "https://www.mahapolice.gov.in/uploads/police_recruitment/484ebb1595200ae37c2f87105d43ab60.pdf" }, { label: "अधिकृत SRPF भरती पृष्ठ — 27 जूनची सुधारित अंतिम निवड व प्रतीक्षा यादी (नवीनतम)", url: "https://maharashtrasrpf.gov.in/recruitment/659e7131ce2473c5d5c65dac" }] },
   { unit: "SRPF गट क्र. 15, बिरसी कॅम्प", links: [{ label: "अधिकृत SRPF भरती पृष्ठ — 15 जून अंतिम यादी व 16 जून, 14 जुलै, 14 ऑगस्टचे पुढील अपडेट्स", url: "https://maharashtrasrpf.gov.in/recruitment/659e75d3ce2473c5d5c65e3c" }] },
   { unit: "पोलीस आयुक्तालय, नागपूर शहर", links: [
     { label: "अंतिम निवड यादी", url: "https://www.mahapolice.gov.in/uploads/police_recruitment/12041022ccea95b12c337ff9bf9af5e4.pdf" },
