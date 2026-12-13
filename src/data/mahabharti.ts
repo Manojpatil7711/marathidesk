@@ -1162,7 +1162,6 @@ export const srpfGroup8Cutoffs: VerifiedCutoffRecord[] = [
   }
 ];
 
-  { unit: "SRPF गट क्र. 8, मुंबई", district: "मुंबई उपनगर", type: "srpf", post: "सशस्त्र पोलीस शिपाई", documents: "1:10 लेखी पात्रता — प्रवर्गनिहाय व समांतर आरक्षण गुणमर्यादा", published: "2024-08-01", status: "गुणमर्यादा अधिकृत PDF मधून पडताळली; वैयक्तिक नोंदी प्रदर्शित नाहीत" },
 export const police2022SourceRegister = [
   { unit: "SRPF गट क्र. 8, मुंबई", district: "मुंबई उपनगर", type: "srpf", post: "सशस्त्र पोलीस शिपाई", documents: "1:10 प्रवर्ग/समांतर आरक्षण गुणमर्यादा; अंतिम मैदानी+लेखी गुणपत्रक; तात्पुरती निवड/प्रतीक्षा यादी", published: "2024-08 to 2024-09", status: "1:10 cutoff matrix व एकत्रित गुणपत्रक पडताळले; 460 युनिट जागा; provisional selection/waiting PDF स्वतंत्रपणे लेबल" },
 
