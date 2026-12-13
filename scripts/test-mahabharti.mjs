@@ -102,6 +102,7 @@ for (const id of ["mb-cycle", "mb-category", "mb-unit-type", "mb-district", "mb-
 assert.ok(page.includes("talathi-rows"), "Talathi district table is missing.");
 assert.ok(page.includes("Physical Merit (मैदानी)") && page.includes("Final Merit (अंतिम)"), "The main merit table must separate physical and final merit columns.");
 assert.ok(page.includes("r.physicalMerit") && page.includes("r.finalMerit"), "The explorer must display separate physical and final merit values when both are published.");
+assert.ok(page.includes("अधिकृत घोषित cutoff नसून") && page.includes("वर्ष-विसंगती"), "Derived Bhandara driver merit and the source year discrepancy must be disclosed.");
 assert.ok(page.includes("r.post ? r.post") && page.includes("पोलीस शिपाई चालक"), "Source cards must display the recruitment post.");
 assert.ok(page.includes("अर्ज संख्या") && page.includes("उपस्थित"), "Application and appeared-count columns are required.");
 assert.ok(page.includes("applicationCount?: number | null") && page.includes("appearedCount?: number | null"), "Merit data model must support sourced application and attendance counts.");
