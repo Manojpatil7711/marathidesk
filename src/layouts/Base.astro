@@ -5,7 +5,7 @@ const normalizedPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
 const routeSuffix = normalizedPath.replace(/^\/(mr|hi|en)(?=\/|$)/, "") || "/";
 const locales = [{ code: "mr", tag: "mr-IN" }, { code: "hi", tag: "hi-IN" }, { code: "en", tag: "en-IN" }];
 const pageFiles = Object.keys(import.meta.glob("../pages/**/*.astro"));
-const routeSet = new Set(pageFiles.map((file) => file.replace("../pages", "").replace(/\\.astro$/, "").replace(/\\/index$/, "/")));
+const routeSet = new Set(pageFiles.map((file) => file.replace("../pages", "").replace(/\.astro$/, "").replace(/\/index$/, "/")));
 const routeForLocale = (code) => "/" + code + (routeSuffix === "/" ? "/" : routeSuffix);
 const hasLocalizedRoute = (code) => routeSet.has(routeForLocale(code));
 const localizedPath = (code) => hasLocalizedRoute(code) ? routeForLocale(code) : "/" + code + "/";
