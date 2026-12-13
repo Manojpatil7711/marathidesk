@@ -1817,5 +1817,16 @@ export const talathi2023Summary = {
   examStart: "2023-08-17",
   examEnd: "2023-09-14",
   districts: 36,
-  scoreNote: "गुण सामान्यीकरण (normalization) पद्धतीने प्रसिद्ध झाले; raw marks आणि normalized marks एकत्र करू नयेत."
+  scoreNote: "गुण सामान्यीकरण (normalization) पद्धतीने प्रसिद्ध झाले; raw marks आणि normalized marks एकत्र करू नयेत.",
+  countSourceTitle: "तलाठी भरती परीक्षा 2023 — अधिकृत प्रेस नोट (TCS शंका समाधान पूर्णता अहवाल)",
+  countSourceUrl: "https://mahabhumi.gov.in/Mahabhumilink/Downloads/TalathiExam/talathi%20press%20note%20V2.pdf",
+  countScope: "राज्यस्तरीय एकूण अर्ज व प्रत्यक्ष परीक्षा दिलेल्या उमेदवारांची संख्या; उपस्थितीचे जिल्हानिहाय विभाजन या प्रेस नोटमध्ये दिलेले नाही."
 };
+
+export const policeCountCoverage = {
+  cycles: ["2022-23", "2024-25"],
+  status: "अधिकृत महाराष्ट्र पोलीस भरती संग्रहातील उपलब्ध जाहिराती, मैदानी गुणपत्रके, 1:10 याद्या आणि निकाल नोंदी तपासल्या. पाहिलेल्या अधिकृत कागदपत्रांत युनिटनिहाय एकूण अर्जसंख्या व प्रत्यक्ष उपस्थितीचा एकत्रित आकडा सापडला नाही. त्यामुळे आकडे रिक्त ठेवले आहेत; माध्यमांतील वृत्त किंवा उमेदवारांच्या वैयक्तिक यादीवरून संख्या गृहीत धरलेली नाही.",
+  checkedOn: "2026-12-13",
+  sourceTitle: "महाराष्ट्र राज्य पोलीस — अधिकृत भरती निकाल संग्रह",
+  sourceUrl: "https://www.mahapolice.gov.in/police-recruitment.php"
+} as const;
