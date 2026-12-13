@@ -32,11 +32,12 @@ const officialVacancyUrl = "https://www.mahapolice.gov.in/police-recru-vacancy.p
         <label>प्रवर्ग<select id="mb-category"><option value="">सर्व प्रवर्ग</option><option value="SEBC">SEBC</option><option value="EWS">EWS</option></select></label>
         <label class="mb-search-label">शोधा<input id="mb-search" type="search" placeholder="जिल्हा, SRPF गट, पद..." /></label>
       </div>
-      <div class="mb-table-wrap"><table class="mb-table"><thead><tr><th>चक्र / युनिट</th><th>पद व टप्पा</th><th>प्रवर्ग</th><th>गुण</th><th>जागा</th><th>अधिकृत पुरावा</th></tr></thead><tbody id="mb-cutoff-rows">
+      <div class="mb-table-wrap"><table class="mb-table"><thead><tr><th>चक्र / युनिट</th><th>पद व टप्पा</th><th>प्रवर्ग</th><th>समांतर आरक्षण</th><th>गुण</th><th>जागा</th><th>अधिकृत पुरावा</th></tr></thead><tbody id="mb-cutoff-rows">
         {verifiedCutoffs.map((r) => <tr data-cycle={r.cycle} data-category={r.category} data-search={`${r.unit} ${r.district} ${r.post} ${r.category}`.toLowerCase()}>
           <td><strong>{r.cycle}</strong><small>{r.district} · {r.unit}</small></td>
           <td><strong>{r.post}</strong><small>{r.stage}</small></td>
           <td><span class="mb-cat">{r.category}</span></td>
+          <td>{r.parallelReservation}</td>
           <td><strong class="mb-score">{r.cutoff}/{r.marksOutOf}</strong><small>मैदानी गुण</small></td>
           <td>{r.vacancies ?? "अधिकृत आकडा उपलब्ध नाही"}</td>
           <td><a href={r.sourceUrl} target="_blank" rel="noopener noreferrer">मूळ PDF ↗</a><small>{r.publishedOn}</small></td>
