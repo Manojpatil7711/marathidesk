@@ -16,7 +16,7 @@ jobs:
           node-version: "22.23.4"
       - run: npm install
       - name: Dependency security audit
-        run: npm audit --audit-level=high
+        run: npm audit --audit-level=moderate
       - run: npm run build
       - run: npm run verify:build
       - name: Upload Cloudflare Pages build
