@@ -122,10 +122,12 @@ $("convert-docx").addEventListener("click", async () => {
   if (!selectedDocx) return;
   convertButton.disabled = true; convertButton.textContent = "DOCX तपासत आहे...";
   try {
-    const [{ default: JSZip }, krutiEngine] = await Promise.all([
-      import("https://esm.sh/jszip@3.10.1"), getEngine()
-    ]);
-    const { convertWithReport, isKrutiFont, detectEncoding } = krutiEngine;
+    const { default: JSZip } = await import("https://esm.sh/jszip@3.10.1");
+    let krutiEngine;
+    const getKrutiEngine = async () => {
+      if (!krutiEngine) krutiEngine = await getEngine();
+      return krutiEngine;
+    };
     const zip = await JSZip.loadAsync(selectedDocx);
     const xmlFiles = Object.keys(zip.files).filter((name) => /^word\/(document|header\d*|footer\d*|footnotes|endnotes)\.xml$/.test(name));
     let convertedRuns = 0, convertedCharacters = 0, scannedRuns = 0, unknownCount = 0, englishCount = 0;
@@ -145,15 +147,20 @@ $("convert-docx").addEventListener("click", async () => {
         const fontNames = font ? ["ascii","hAnsi","eastAsia","cs"].map((key) => font.getAttribute("w:" + key) || font.getAttributeNS("http://schemas.openxmlformats.org/wordprocessingml/2006/main", key) || "").join(" ") : "";
         const normalizedFont = fontNames.toLowerCase().replace(/[^a-z0-9]/g, "");
         const explicitShree = normalizedFont.includes("shreedev0714");
-        const explicitKruti = isKrutiFont(fontNames);
-        const detected = !fontNames && detectEncoding(source).kind === "kruti";
+        let explicitKruti = false, detected = false;
+        if (!explicitShree) {
+          const engine = await getKrutiEngine();
+          explicitKruti = engine.isKrutiFont(fontNames);
+          detected = !fontNames && engine.detectEncoding(source).kind === "kruti";
+        }
         if (!explicitShree && !explicitKruti && !detected) continue;
         let converted, conversion = { unknown: [], keptEnglish: [] };
         if (explicitShree) {
           const shreeEngine = await getShreeEngine();
           converted = shreeEngine.convert(source);
         } else {
-          conversion = convertWithReport(source, "kruti-to-unicode");
+          const engine = await getKrutiEngine();
+          conversion = engine.convertWithReport(source, "kruti-to-unicode");
           converted = conversion.text;
           unknownCount += conversion.unknown?.length || 0;
           englishCount += conversion.keptEnglish?.length || 0;
