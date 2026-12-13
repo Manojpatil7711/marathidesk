@@ -10,6 +10,7 @@ import {
   police2024DirectLinks,
   talathi2023Summary,
   talathi2023DistrictApplications,
+  talathi2023DistrictAliases,
   mpscGroupBSourceRegister
 } from "../src/data/mahabharti.ts";
 
