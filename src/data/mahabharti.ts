@@ -1595,6 +1595,7 @@ export const police2024DirectLinks = [
     { label: "प्रतीक्षा यादी", url: "https://www.mahapolice.gov.in/uploads/police_recruitment/5015fc34992f58d9ea2dd4e4acfab0b5.pdf" }
   ] },
   { unit: "SRPF गट क्र. 20, वरणगाव", links: [
+    { label: "अधिकृत SRPF भरती पृष्ठ — 25 ऑगस्ट अंतिम निवड यादी व सप्टेंबर नियुक्ती आदेश", url: "https://maharashtrasrpf.gov.in/recruitment/69b40226e5d15a2b8061b2be" },
     { label: "मैदानी + लेखी एकत्रित गुण", url: "https://www.mahapolice.gov.in/uploads/police_recruitment/fbb5cb640da5d1bd374da2b63fdc97cc.pdf" },
     { label: "1:10 अंतिम पात्र यादी", url: "https://www.mahapolice.gov.in/uploads/police_recruitment/974d579c75019bdd3347c04a9dd5bb61.pdf" },
     { label: "तात्पुरती निवड + प्रतीक्षा यादी", url: "https://www.mahapolice.gov.in/uploads/police_recruitment/fe19eed7eb6e2fb89831d1bc290ea4d8.pdf" }
@@ -1612,7 +1613,7 @@ export const police2024SourceRegister = [
   { unit: "SRPF गट क्र. 2, पुणे", district: "पुणे", type: "srpf", documents: "सुधारित अंतिम निवडसूची + प्रतीक्षासूची", published: "2026-06-26", status: "महाराष्ट्र पोलीस अधिकृत भरती पृष्ठावर 26 जूनची सुधारित PDF लिंक निश्चित; PDF मजकूर/आकडे डाउनलोड पडताळणीअभावी अद्याप नोंदवलेले नाहीत; 27 जूनची स्वतंत्र नोंदही उपलब्ध" },
   { unit: "SRPF गट क्र. 15, बिरसी कॅम्प", district: "गोंदिया", type: "srpf", documents: "अंतिम निवड यादी + निवड रद्द/प्रतीक्षा यादीतून नवीन निवड अपडेट्स", published: "2026-08-14", status: "15 जून अंतिम यादी; 16 जून, 14 जुलै व 14 ऑगस्टला पुढील निवड रद्द/प्रतीक्षा यादीतून निवड/वैद्यकीय तपासणी अपडेट्स. अद्ययावत अंतिम cutoff PDF व category aggregate पडताळणी बाकी; cutoff नोंदवू नये." },
   { unit: "पोलीस आयुक्तालय, नागपूर शहर", district: "नागपूर", type: "city", documents: "अंतिम निवड यादी + प्रतीक्षा यादी", published: "2026-05-30", status: "PDF उपलब्ध; आकडे काढणे बाकी" },
-  { unit: "SRPF गट क्र. 20, वरणगाव", district: "जळगाव", type: "srpf", documents: "मैदानी + लेखी एकत्रित गुण, 1:10 यादी, निवड/प्रतीक्षा याद्या", published: "2026-05", status: "एकापेक्षा अधिक आवृत्त्या; पडताळणी बाकी" },
+  { unit: "SRPF गट क्र. 20, वरणगाव", district: "जळगाव", type: "srpf", documents: "अंतिम निवड यादी + नियुक्ती आदेश; आधीचे एकत्रित गुण, 1:10 व तात्पुरती निवड/प्रतीक्षा याद्या", published: "2026-09-30", status: "अधिकृत SRPF पृष्ठावर 25 ऑगस्ट 2026 अंतिम निवड यादी; 4, 16, 29 व 30 सप्टेंबर नियुक्ती आदेश आणि 22 सप्टेंबर दस्तऐवज पडताळणी अपडेट्स नोंदले. अंतिम PDF मधील category/parallel aggregate cutoff extraction बाकी; cutoff नोंदवू नये." },
   { unit: "पोलीस आयुक्तालय, नागपूर शहर — कारागृह", district: "नागपूर", type: "prison", documents: "लेखी गुण, शारीरिक + लेखी + NCC गुण, निवड/प्रतीक्षा याद्या", published: "2026-05-19", status: "PDF उपलब्ध; आकडे काढणे बाकी" },
   { unit: "ठाणे ग्रामीण", district: "ठाणे", type: "district-rural", documents: "1:10 लेखी पात्र यादी, लेखी गुण, निवड/प्रतीक्षा याद्या", published: "2026-04 to 2026-05", status: "PDF उपलब्ध; आकडे काढणे बाकी" },
   { unit: "SRPF गट क्र. 1, पुणे", district: "पुणे", type: "srpf", documents: "मैदानी गुण, लेखी उत्तरतालिका, 1:10 पात्र यादी", published: "2026-03 to 2026-04", status: "टप्पा दस्तऐवज उपलब्ध; अंतिम गुण पडताळणे बाकी" },
