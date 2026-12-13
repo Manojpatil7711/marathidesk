@@ -1767,12 +1767,13 @@ export const mpscGroupBSourceRegister = [
     post: "पोलीस उपनिरीक्षक (PSI)",
     documents: "मुख्य परीक्षा 2022 (जा.क्र. 036/2023) — अंतिम निकाल (10 जानेवारी 2025); मुख्य परीक्षा 2023 (जा.क्र. 070/2023) — अंतिम निकाल (18 फेब्रुवारी 2025, न्यायाधिकरण आदेशानुसार) व अंतिम निकाल सूची; अतिरिक्त पात्र उमेदवारांची शारीरिक चाचणी सूचना (मे 2025); मुख्य परीक्षा 2024 (जा.क्र. 106/2025) — पुढील टप्पा",
     published: "2025-01-10; 2025-02-18; 2025-05-26; 2025-09 to 2025-10",
-    status: "MPSC च्या अधिकृत चॅनेलने 2022 (जा.क्र. 036/2023) अंतिम निकाल 10 जानेवारी 2025 आणि 2023 (जा.क्र. 070/2023) अंतिम निकाल 18 फेब्रुवारी 2025 तसेच 26 मे 2025 रोजी पुन्हा प्रसिद्ध झाल्याची पुष्टी केली. अधिकृत निकाल विभाग जोडला; दोन्ही चक्रांचे PDF/निकाल पानांतील category-wise final aggregate extraction व revised-list reconciliation बाकी. 2024 PSI पुढील Physical Test टप्पा अंतिम निवड नाही.",
+    status: "MPSC अधिकृत चॅनेलनुसार PSI 2023 निकाल 18 फेब्रुवारी 2025 रोजी न्यायाधिकरण आदेशानुसार प्रसिद्ध; 26 मे 2025 रोजी अंतिम निकालाची नोंद. PSI 2022 (जा.क्र.036/2023) साठी प्रतीक्षा यादी शिफारस टप्पे 1 व 2 अनुक्रमे 24 मार्च व 11 एप्रिल 2025 रोजी प्रसिद्ध. PDF मधील category-wise aggregate marks, revised/final reconciliation आणि waiting-list cutoff extraction बाकी. 2024 PSI पुढील Physical Test टप्पा; अंतिम निवड नाही.",
     links: [
       { label: "PSI 2022 — अंतिम गुणवत्ता / शिफारस सूची विभाग", url: "https://mpsc.gov.in/results_final_recomm_list/15" },
       { label: "PSI 2023 — अंतिम निकाल (जा.क्र. 070/2023)", url: "https://mpsc.gov.in/results_final_recomm_list/15" },
       { label: "PSI 2023 — अधिकृत निकाल PDF 9005", url: "https://mpsc.gov.in/downloadFile/english/9005" },
       { label: "PSI 2023 — अधिकृत निकाल PDF 9006", url: "https://mpsc.gov.in/downloadFile/english/9006" },
+      { label: "PSI 2022 — प्रतीक्षा यादीतून शिफारस (टप्पा 1 व 2) अधिकृत सूची", url: "https://mpsc.gov.in/results_recomm_waiting_list/16" },
       { label: "PSI 2024 — मुख्य परीक्षा निकाल (जा.क्र. 106/2025)", url: "https://mpsc.gov.in/result_of_exam/11" },
       { label: "PSI — सर्वसाधारण गुणवत्ता सूची विभाग", url: "https://mpsc.gov.in/results_merit_list/14" },
       { label: "PSI — अधिकृत सूचना", url: "https://mpsc.gov.in/announcement_and_circular/4" }
@@ -1782,7 +1783,7 @@ export const mpscGroupBSourceRegister = [
     post: "राज्य कर निरीक्षक (STI)",
     documents: "मुख्य परीक्षा 2023 (जा.क्र. 070/2023) — अंतिम गुणवत्ता व शिफारस; मुख्य परीक्षा 2024 (जा.क्र. 106/2025) — सर्वसाधारण गुणवत्ता व तात्पुरती निवड; सुधारित शिफारस सूची",
     published: "2024-04 ते 2024-08; 2025-09 ते 2026",
-    status: "MPSC च्या अधिकृत 15 एप्रिल 2024 सूचनेत PDF 8854–8856 द्वारे STI 2023 अंतिम गुणवत्ता/शिफारस यादी निश्चित; 5 जुलै 2024 च्या अधिकृत सूचनेत सुधारित STI निकाल व 9034–9037 PDF पॅकेज निश्चित; 2 ऑगस्ट, 5 ऑगस्ट व पुढील अधिकृत सूचनेत STI सुधारित निकाल क्र.6, क्र.7 व क्र.8 नोंदले. सुधारित आवृत्तीची file-wise ओळख, category-wise aggregate गुण extraction आणि waiting-list update अजून पडताळणे बाकी.",
+    status: "MPSC अधिकृत चॅनेलनुसार STI 2023 अंतिम गुणवत्ता/शिफारस PDFs 8854–8856; सुधारित निकाल क्र.6, क्र.7 व क्र.8 (ऑगस्ट 2024) आणि सुधारित PDF संच 9034–9037. STI प्रतीक्षा यादीतून शिफारस टप्पा जुलै 2025 मध्ये प्रसिद्ध. PDF 9033 STI शी संबंधित नाही. सुधारित आवृत्त्यांचे file-wise mapping, category-wise aggregate गुण व waiting-list cutoff extraction बाकी.",
     links: [
       { label: "STI 2023 — अंतिम गुणवत्ता यादी (अधिकृत PDF 8854)", url: "https://mpsc.gov.in/downloadFile/english/8854" },
       { label: "STI 2023 — शिफारसप्राप्त उमेदवार (अधिकृत PDF 8855)", url: "https://mpsc.gov.in/downloadFile/english/8855" },
@@ -1804,7 +1805,7 @@ export const mpscGroupBSourceRegister = [
     post: "सहायक कक्ष अधिकारी (ASO)",
     documents: "मुख्य परीक्षा 2023 (जा.क्र. 070/2023) — सामान्य गुणवत्ता व तात्पुरती निवड; मुख्य परीक्षा 2024 (जा.क्र. 106/2025) — सामान्य गुणवत्ता व तात्पुरती निवड/सुधारित यादी",
     published: "2024-04 ते 2024-08; 2025-09 ते 2025-11",
-    status: "MPSC अधिकृत चॅनेलवर 2023 ASO सामान्य गुणवत्ता + तात्पुरती निवड PDF 8820–8822; सुधारित तात्पुरत्या निवड याद्या 9004, 9103–9105 आणि 9034–9037 संचात असल्याची पुष्टी. ऑगस्ट 2024 मध्ये सुधारित तात्पुरती यादी क्र.6 व क्र.7 प्रसिद्ध. या टप्प्यांना अंतिम शिफारस समजू नये; अंतिम recommendation/waiting-list आणि category-wise aggregate गुण extraction बाकी.",
+    status: "MPSC अधिकृत चॅनेलवर ASO 2023 सामान्य गुणवत्ता/तात्पुरती निवड PDF 8820–8822; सुधारित तात्पुरत्या याद्या 9004, 9103–9105 व 9034–9037 संचात. ऑगस्ट 2024 मध्ये सुधारित तात्पुरती यादी क्र.6 व क्र.7; 19 ऑगस्ट 2024 अंतिम निकालासंदर्भातील प्रसिद्धीपत्रक; प्रतीक्षा यादी शिफारस टप्पा 1 (24 फेब्रुवारी 2025) व टप्पा 3 (30 ऑक्टोबर 2025) अधिकृतरीत्या नोंदले. अंतिम शिफारस व सर्व प्रतीक्षा टप्प्यांची category-wise aggregate गुण पडताळणी बाकी.",
     links: [
       { label: "ASO 2023 — सामान्य गुणवत्ता यादी PDF 8820", url: "https://mpsc.gov.in/downloadFile/english/8820" },
       { label: "ASO 2023 — तात्पुरती निवड यादी PDF 8821", url: "https://mpsc.gov.in/downloadFile/english/8821" },
@@ -1814,6 +1815,8 @@ export const mpscGroupBSourceRegister = [
       { label: "ASO 2023 — सुधारित तात्पुरती शिफारस यादी PDF 9103", url: "https://mpsc.gov.in/downloadFile/english/9103" },
       { label: "ASO 2023 — सुधारित तात्पुरती शिफारस यादी PDF 9104", url: "https://mpsc.gov.in/downloadFile/english/9104" },
       { label: "ASO 2023 — सुधारित तात्पुरती शिफारस यादी PDF 9105", url: "https://mpsc.gov.in/downloadFile/english/9105" },
+      { label: "ASO 2023 — अंतिम निकालासंदर्भातील अधिकृत सूचना (19 ऑगस्ट 2024)", url: "https://t.me/s/official_mpsc/2983" },
+      { label: "ASO 2023 — प्रतीक्षा यादी शिफारस टप्पा 1 व टप्पा 3", url: "https://mpsc.gov.in/results_recomm_waiting_list/16" },
       { label: "ASO 2023 — सामान्य गुणवत्ता / तात्पुरती निवड सूची विभाग", url: "https://mpsc.gov.in/results_merit_list/14" },
       { label: "ASO 2023 — तात्पुरती निवड सूची विभाग", url: "https://mpsc.gov.in/provisional_selection_list/105" },
       { label: "ASO 2024 — सामान्य गुणवत्ता सूची विभाग", url: "https://mpsc.gov.in/results_merit_list/14" },
