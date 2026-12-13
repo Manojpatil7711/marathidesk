@@ -1,0 +1,55 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import {
+  districts,
+  policePostTypes,
+  verifiedCutoffs,
+  police2022SourceRegister,
+  police2024SourceRegister,
+  talathi2023Summary,
+  talathi2023DistrictApplications,
+  mpscGroupBSourceRegister
+} from "../src/data/mahabharti.ts";
+
+const unique = (values) => new Set(values).size === values.length;
+
+assert.equal(districts.length, 36, "Maharashtra district reference must contain 36 entries.");
+assert.ok(unique(districts), "District reference contains duplicates.");
+assert.ok(policePostTypes.length >= 5, "Core Police post coverage is incomplete.");
+
+assert.equal(talathi2023DistrictApplications.length, 36, "Talathi district data must contain all 36 districts.");
+assert.ok(unique(talathi2023DistrictApplications.map((row) => row.district)), "Talathi district rows contain duplicates.");
+const talathiApplicationTotal = talathi2023DistrictApplications.reduce((sum, row) => sum + row.applications, 0);
+assert.equal(talathiApplicationTotal, talathi2023Summary.applications, "Talathi district application counts do not match the official statewide total.");
+assert.equal(talathi2023Summary.districts, 36);
+assert.ok(talathi2023Summary.appeared <= talathi2023Summary.applications, "Talathi appeared count cannot exceed applications.");
+
+assert.ok(verifiedCutoffs.length > 0, "At least one fully verified stage record is required.");
+for (const record of verifiedCutoffs) {
+  assert.ok(record.cycle && record.post && record.unit && record.stage && record.category, "Verified cutoff record is missing its identity or stage labels.");
+  assert.ok(Number.isFinite(record.cutoff) && record.cutoff >= 0 && record.cutoff <= record.marksOutOf, "Cutoff must be within its declared marks scale.");
+  assert.ok(record.marksOutOf > 0, "Marks scale must be positive.");
+  assert.equal(record.status, "verified", "Only verified records may appear in the verified cutoff table.");
+  assert.ok(record.sourceUrl.startsWith("https://"), "Every verified record must cite an HTTPS source.");
+  assert.ok(record.sourceUrl.includes("mahapolice.gov.in"), "Police cutoff source must be on the official Maharashtra Police domain.");
+  assert.ok(!Object.keys(record).some((key) => /candidate|name|dob|application.?number|chest|roll/i.test(key)), "Candidate personal data must never enter the public dataset.");
+}
+
+for (const [label, rows] of [["Police 2022-23", police2022SourceRegister], ["Police 2024-25", police2024SourceRegister]]) {
+  assert.ok(rows.length > 0, label + " source register is empty.");
+  assert.ok(unique(rows.map((row) => row.unit)), label + " source register contains duplicate units.");
+}
+assert.ok(mpscGroupBSourceRegister.some((row) => row.post.includes("PSI")));
+assert.ok(mpscGroupBSourceRegister.some((row) => row.post.includes("STI")));
+assert.ok(mpscGroupBSourceRegister.some((row) => row.post.includes("ASO")));
+
+const page = readFileSync(new URL("../src/pages/mr/mahabharti-data-center.astro", import.meta.url), "utf8");
+assert.match(page, /noIndex=\{true\}/, "Incomplete data explorer must remain noindex.");
+for (const id of ["mb-cycle", "mb-category", "mb-unit-type", "mb-district", "mb-post", "mb-stage", "mb-parallel", "mb-search", "talathi-search"]) {
+  assert.ok(page.includes('id="' + id + '"'), "Missing working explorer control: " + id);
+}
+assert.ok(page.includes("talathi-rows"), "Talathi district table is missing.");
+assert.ok(page.includes("MPSC Group B"), "MPSC source register section is missing.");
+assert.ok(page.includes("image-100kb"), "GetToolora 100KB referral link is missing.");
+
+console.log("MahaBharti data checks passed: 36 Talathi districts, official total reconciliation, verified stage records, source registers, no-PII rule and explorer controls.");
