@@ -2002,7 +2002,7 @@ export const talathi2023Summary = {
 
 export const policeCountCoverage = {
   cycles: ["2022-23", "2024-25"],
-  status: "SRPF गट 12 हिंगोलीसाठी अधिकृत पत्रात 21,307 एकूण अर्ज नमूद आहेत; त्याच पत्रात प्रत्यक्ष उपस्थितीचा एकत्रित आकडा दिलेला नाही. इतर तपासलेल्या पोलीस युनिट्ससाठी अधिकृत aggregate अर्जसंख्या/उपस्थिती उपलब्ध न झाल्याने ते रिक्त ठेवले आहेत. अंदाज किंवा उमेदवारांच्या वैयक्तिक याद्यांवरून संख्या तयार केलेली नाही.",
+  status: "SRPF गट 12 हिंगोलीसाठी अधिकृत पत्रात 21,307 एकूण अर्ज आहेत; उपस्थितीचा एकत्रित आकडा नाही. SRPF गट 7 दौंडसाठी 25 एप्रिलच्या प्रारंभिक 1:10 तात्पुरत्या यादीत 5,465 लेखी-पात्र उमेदवारांची संख्या आहे; 2 जूनची सुधारीत यादी नंतर प्रसिद्ध झाली. हा 5,465 आकडा अर्जसंख्या किंवा उपस्थिती नाही. इतर युनिट्सचे अधिकृत aggregate आकडे उपलब्ध नसल्याने रिक्त ठेवले आहेत.",
   checkedOn: "2026-12-13",
   sourceTitle: "महाराष्ट्र राज्य पोलीस — अधिकृत भरती निकाल संग्रह",
   sourceUrl: "https://www.mahapolice.gov.in/police-recruitment.php",
@@ -2012,10 +2012,24 @@ export const policeCountCoverage = {
       unit: "SRPF गट क्र. 12, हिंगोली",
       applications: 21307,
       appeared: null,
+      writtenEligibleCount: null,
+      writtenEligibleNote: "अधिकृत पत्रात हा आकडा नमूद नाही.",
       vacancies: 222,
       scope: "युनिटचा एकूण अर्ज आकडा; category-wise नाही. उपस्थितीचा आकडा अधिकृत पत्रात नमूद नाही.",
       sourceTitle: "SRPF Group 12 Hingoli — Official recruitment letter, 30 July 2024",
       sourceUrl: "https://www.mahapolice.gov.in/uploads/police_recruitment/704550a0f022aad31a34101ff4223113.pdf"
+    },
+    {
+      cycle: "2024-25",
+      unit: "SRPF गट क्र. 7, दौंड",
+      applications: null,
+      appeared: null,
+      writtenEligibleCount: 5465,
+      writtenEligibleNote: "25 एप्रिल 2026 ची प्रारंभिक 1:10 तात्पुरती यादी; 2 जूनची सुधारीत यादी नंतर प्रसिद्ध.",
+      vacancies: 165,
+      scope: "प्रारंभिक लेखी-पात्र यादीतील उमेदवार संख्या; अर्जसंख्या/उपस्थिती नाही आणि सुधारीत यादीने superseded.",
+      sourceTitle: "SRPF Group 7 Daund — Initial 1:10 written eligibility count table, 25 April 2026",
+      sourceUrl: "https://www.mahapolice.gov.in/uploads/police_recruitment/530f8fc48cda5fdfb5862bbdb0362800.pdf"
     }
   ]
 } as const;
