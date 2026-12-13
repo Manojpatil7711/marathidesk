@@ -46,6 +46,23 @@ for (const record of verifiedCutoffs) {
   assert.ok(record.sourceUrl.startsWith("https://"), "Every verified record must cite an HTTPS source.");
   assert.ok(record.sourceUrl.includes("mahapolice.gov.in"), "Police cutoff source must be on the official Maharashtra Police domain.");
   assert.ok(!Object.keys(record).some((key) => /candidate|name|dob|application.?number|chest|roll/i.test(key)), "Candidate personal data must never enter the public dataset.");
+  if (record.applicationCount != null) {
+    assert.ok(Number.isInteger(record.applicationCount) && record.applicationCount >= 0, "Application counts must be non-negative whole numbers.");
+  }
+  if (record.appearedCount != null) {
+    assert.ok(Number.isInteger(record.appearedCount) && record.appearedCount >= 0, "Appeared counts must be non-negative whole numbers.");
+  }
+  if (record.applicationCount != null && record.appearedCount != null) {
+    assert.ok(record.appearedCount <= record.applicationCount, "Appeared candidates cannot exceed applications.");
+  }
+  if (record.physicalMerit != null) {
+    assert.ok(Number.isFinite(record.physicalMerit) && record.physicalMerit >= 0, "Physical merit must be a non-negative numeric score.");
+    assert.ok(Number.isFinite(record.physicalMarksOutOf) && record.physicalMarksOutOf > 0 && record.physicalMerit <= record.physicalMarksOutOf, "Physical merit must fit its separately declared marks scale.");
+  }
+  if (record.finalMerit != null) {
+    assert.ok(Number.isFinite(record.finalMerit) && record.finalMerit >= 0, "Final merit must be a non-negative numeric score.");
+    assert.ok(Number.isFinite(record.finalMarksOutOf) && record.finalMarksOutOf > 0 && record.finalMerit <= record.finalMarksOutOf, "Final merit must fit its separately declared marks scale.");
+  }
 }
 
 assert.equal(srpfGroup8Cutoffs.length, 60, "SRPF Group 8 parallel-reservation cutoff coverage is incomplete.");
