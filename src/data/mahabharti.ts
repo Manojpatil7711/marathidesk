@@ -12,6 +12,8 @@ export interface VerifiedCutoffRecord {
   cutoff: number;
   marksOutOf: number;
   vacancies: number | null;
+  applicationCount?: number | null;
+  appearedCount?: number | null;
   scoreLabel?: string;
   sourceTitle: string;
   sourceUrl: string;
