@@ -1164,6 +1164,8 @@ export const srpfGroup8Cutoffs: VerifiedCutoffRecord[] = [
 
   { unit: "SRPF गट क्र. 8, मुंबई", district: "मुंबई उपनगर", type: "srpf", post: "सशस्त्र पोलीस शिपाई", documents: "1:10 लेखी पात्रता — प्रवर्गनिहाय व समांतर आरक्षण गुणमर्यादा", published: "2024-08-01", status: "गुणमर्यादा अधिकृत PDF मधून पडताळली; वैयक्तिक नोंदी प्रदर्शित नाहीत" },
 export const police2022SourceRegister = [
+  { unit: "SRPF गट क्र. 8, मुंबई", district: "मुंबई उपनगर", type: "srpf", post: "सशस्त्र पोलीस शिपाई", documents: "1:10 प्रवर्ग/समांतर आरक्षण गुणमर्यादा; अंतिम मैदानी+लेखी गुणपत्रक; तात्पुरती निवड/प्रतीक्षा यादी", published: "2024-08 to 2024-09", status: "1:10 cutoff matrix व एकत्रित गुणपत्रक पडताळले; 460 युनिट जागा; provisional selection/waiting PDF स्वतंत्रपणे लेबल" },
+
   { unit: "SRPF गट क्र. 12, हिंगोली", district: "हिंगोली", type: "srpf", post: "सशस्त्र पोलीस शिपाई", documents: "लेखी परीक्षेसाठी 1:10 अंतिम पात्र यादी", published: "2024-07-30", status: "अधिकृत PDF सूचीमध्ये नोंद; गुण काढणे बाकी" },
   { unit: "SRPF गट क्र. 4, नागपूर", district: "नागपूर", type: "srpf", post: "सशस्त्र पोलीस शिपाई", documents: "मैदानी + लेखी तात्पुरती एकत्रित गुणवत्ता यादी", published: "2024-07-30", status: "Provisional; अंतिम आवृत्ती शोधणे बाकी" },
   { unit: "छत्रपती संभाजीनगर ग्रामीण", district: "छत्रपती संभाजीनगर", type: "district-rural", post: "पोलीस शिपाई चालक", documents: "लेखी परीक्षेसाठी 1:10 अंतिम पात्र यादी", published: "2024-07-27", status: "अधिकृत PDF सूचीमध्ये नोंद; गुण काढणे बाकी" },
@@ -1175,7 +1177,11 @@ export const police2022SourceRegister = [
 ] as const;
 
 export const police2022DirectLinks = [
-  { unit: "SRPF गट क्र. 8, मुंबई", links: [{ label: "1:10 लेखी पात्रता — प्रवर्ग व समांतर आरक्षण गुणमर्यादा (01 ऑगस्ट 2024)", url: "https://www.mahapolice.gov.in/uploads/police_recruitment/b5a2503e7e80797b9aac65f08a2b1e89.pdf" }] },
+  { unit: "SRPF गट क्र. 8, मुंबई", links: [
+    { label: "1:10 लेखी पात्रता — प्रवर्ग व समांतर आरक्षण गुणमर्यादा (01 ऑगस्ट 2024)", url: "https://www.mahapolice.gov.in/uploads/police_recruitment/b5a2503e7e80797b9aac65f08a2b1e89.pdf" },
+    { label: "मैदानी + लेखी परीक्षेचे एकत्रित अंतिम गुणपत्रक (24 ऑगस्ट 2024)", url: "https://www.mahapolice.gov.in/uploads/police_recruitment/ad381806d78b2f5887c7f10f53d7ce70.pdf" },
+    { label: "तात्पुरती निवड + प्रतीक्षा यादी (03 सप्टेंबर 2024)", url: "https://www.mahapolice.gov.in/uploads/police_recruitment/dae0880cbd65ae836abb0f50adc1c45b.pdf" }
+  ] },
 
   { unit: "SRPF गट क्र. 15, बिरसी कॅम्प", links: [{ label: "1:10 प्रवर्गनिहाय लेखी पात्र यादी (26 जून 2024)", url: "https://www.mahapolice.gov.in/uploads/police_recruitment/fdda561ba8ef0c2e5113bae194a577e7.pdf" }] }
 ] as const;
