@@ -70,6 +70,12 @@ const officialDirectLinks = [...police2022DirectLinks, ...police2024DirectLinks]
 assert.ok(officialDirectLinks.length >= 8, "Direct official PDF source links are incomplete.");
 assert.ok(officialDirectLinks.every((link) => link.url.startsWith("https://www.mahapolice.gov.in/uploads/police_recruitment/")), "Direct source links must use the official Police PDF host.");
 
+const group4FinalCutoffs = verifiedCutoffs.filter((row) => row.unit === "SRPF गट क्र. 4, नागपूर");
+assert.equal(group4FinalCutoffs.length, 21, "SRPF Group 4 final cutoff table must contain all 21 published category/parallel rows.");
+assert.ok(group4FinalCutoffs.every((row) => row.cycle === "2024-25" && row.stage.includes("Final") && row.marksOutOf === 200 && row.vacancies === 52 && row.scoreLabel === "अंतिम एकत्रित गुण"), "SRPF Group 4 final cutoffs must use the correct cycle, stage, marks scale, vacancy count and label.");
+assert.ok(group4FinalCutoffs.every((row) => row.sourceUrl === "https://www.mahapolice.gov.in/uploads/police_recruitment/19bfe28b1bc956b3567b7c6d65343ac7.pdf"), "Every SRPF Group 4 final cutoff must link to the same official PDF.");
+assert.ok(group4FinalCutoffs.every((row) => !Object.keys(row).some((key) => /candidate|name|dob|application.?number|chest|roll/i.test(key))), "Final cutoff aggregates must not contain candidate PII.");
+
 const page = readFileSync(new URL("../src/pages/mr/mahabharti-data-center.astro", import.meta.url), "utf8");
 assert.match(page, /noIndex=\{true\}/, "Incomplete data explorer must remain noindex.");
 for (const id of ["mb-cycle", "mb-category", "mb-unit-type", "mb-district", "mb-post", "mb-stage", "mb-parallel", "mb-search", "mb-reset", "mb-result-count", "talathi-search", "talathi-result-count"]) {
