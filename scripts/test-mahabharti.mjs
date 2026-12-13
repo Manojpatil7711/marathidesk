@@ -253,7 +253,7 @@ const page = readFileSync(new URL("../src/pages/mr/mahabharti-data-center.astro"
 assert.ok(page.includes("MAHARASHTRA POLICE BHARTI CUTOFF · MERIT DATA EXPLORER") && page.includes("अर्जसंख्या व उपस्थिती — अधिकृत PDF पुरावे"), "Bilingual primary keyword and concise meta description must be present.");
 assert.ok(page.includes("अर्ज, उपस्थिती व लेखी पात्र संख्या") && page.includes("लेखी परीक्षेसाठी पात्र") && page.includes("writtenEligibleNote"), "The separate written-eligible count and its version note must be displayed.");
 assert.ok(page.includes('title="महाराष्ट्र पोलीस भरती कटऑफ 2024-25 | अंतिम मेरिट व अर्जसंख्या"') && page.includes("<h1>महाराष्ट्र पोलीस भरती<br/><em>कटऑफ व मेरिट डेटा सेंटर</em></h1>") && page.includes("तलाठी 2023"), "Primary Marathi SEO title, H1 and recruitment keyword coverage must remain present.");
-assert.ok(page.includes("पोलीस भरती — अधिकृत युनिटनिहाय अर्जसंख्या / उपस्थिती") && page.includes("अधिकृत आकडा उपलब्ध नाही"), "Unit-level application and attendance coverage must be displayed separately from category cutoffs.");
+assert.ok(page.includes("पोलीस भरती — अधिकृत युनिटनिहाय अर्ज, उपस्थिती व लेखी पात्र संख्या") && page.includes("अधिकृत आकडा उपलब्ध नाही"), "Unit-level applications, attendance and written-eligible coverage must be displayed separately from category cutoffs.");
 assert.match(page, /noIndex=\{true\}/, "Incomplete data explorer must remain noindex.");
 const baseLayout = readFileSync(new URL("../src/layouts/Base.astro", import.meta.url), "utf8");
 const sitemap = readFileSync(new URL("../src/pages/sitemap.xml.ts", import.meta.url), "utf8");
