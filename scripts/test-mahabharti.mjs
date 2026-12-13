@@ -102,6 +102,13 @@ assert.ok(mpscGroupBSourceRegister.every((row) => Array.isArray(row.links) && ro
 assert.ok(mpscGroupBSourceRegister.find((row) => row.post.includes("PSI")).links.some((link) => link.url.includes("results_final_recomm_list")), "PSI final result source link is missing.");
 const stiSource = mpscGroupBSourceRegister.find((row) => row.post.includes("STI"));
 assert.ok(stiSource.links.some((link) => link.url.endsWith("/8854")) && stiSource.links.some((link) => link.url.endsWith("/8855")) && stiSource.links.some((link) => link.url.endsWith("/8856")), "STI 2023 original final merit/recommendation PDFs are missing.");
+assert.ok(stiSource.links.some((link) => link.url.endsWith("/9034")) && stiSource.links.some((link) => link.url.endsWith("/9037")), "STI revised official PDF package 9034–9037 is incomplete.");
+const psiSource = mpscGroupBSourceRegister.find((row) => row.post.includes("PSI"));
+assert.ok(psiSource.links.some((link) => link.url.endsWith("/9005")) && psiSource.links.some((link) => link.url.endsWith("/9006")), "PSI 2023 official result PDFs 9005–9006 are missing.");
+const asoSource = mpscGroupBSourceRegister.find((row) => row.post.includes("ASO"));
+assert.ok(["8820", "8821", "8822", "9004", "9103", "9104", "9105"].every((id) => asoSource.links.some((link) => link.url.endsWith("/" + id))), "ASO 2023 official/revised provisional PDF sources are incomplete.");
+assert.ok(police2024SourceRegister.find((row) => row.unit.includes("नागपूर शहर") && row.type === "city").status.includes("30 मे 2026"), "Nagpur City final selection and waiting-list stage must be recorded.");
+assert.ok(police2024SourceRegister.find((row) => row.unit.includes("कारागृह")).status.includes("तात्पुरती यादीला अंतिम निवड समजू नये"), "Nagpur prison provisional selection must not be labelled final.");
 assert.ok(["9034", "9035", "9036", "9037"].every((id) => stiSource.links.some((link) => link.url.endsWith("/" + id))), "STI revised-result official PDF package 9034–9037 is incomplete.");
 assert.ok(!stiSource.links.some((link) => link.url.endsWith("/9033")), "PDF 9033 must not be mislabelled as STI; official MPSC channel maps STI revised result to PDFs 9034–9037.");
 assert.ok(mpscGroupBSourceRegister.find((row) => row.post.includes("ASO")).links.some((link) => link.url.includes("provisional_selection_list")), "ASO provisional selection source is missing.");
