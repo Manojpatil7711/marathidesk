@@ -210,6 +210,14 @@ assert.deepEqual(actualBhandaraDriverRows, expectedBhandaraDriverRows, "Bhandara
 assert.ok(bhandaraDriverMerits.every((row) => row.cutoff === row.finalMerit && row.marksOutOf === row.finalMarksOutOf && row.physicalMerit <= row.physicalMarksOutOf), "Bhandara displayed cutoff must equal final merit; physical and final scales must remain distinct.");
 assert.ok(bhandaraDriverMerits.every((row) => row.stage.includes("अंतिम निवड") && row.interpretation.includes("स्वतंत्र cutoff म्हणून जाहीर केलेले नाहीत")), "Bhandara derived final-list aggregates must be clearly distinguished from department-issued cutoffs.");
 
+const daundCutoffs = verifiedCutoffs.filter((row) => row.unit === "SRPF गट क्र. 7, दौंड");
+assert.equal(daundCutoffs.length, 48, "SRPF Group 7 Daund must contain 48 numeric category/parallel cutoff cells.");
+assert.ok(daundCutoffs.every((row) => row.stage.includes("1:10") && row.stage.includes("तात्पुरती") && row.marksOutOf === 100 && row.vacancies === 165 && row.sourceUrl.endsWith("530f8fc48cda5fdfb5862bbdb0362800.pdf")), "Daund cutoffs must remain labelled temporary physical marks for 1:10 written eligibility.");
+assert.equal(daundCutoffs.find((row) => row.category === "OPEN" && row.parallelReservation === "सर्वसाधारण")?.cutoff, 17, "Daund OPEN General cutoff must match the official matrix.");
+assert.equal(daundCutoffs.find((row) => row.category === "SBC" && row.parallelReservation === "माजी सैनिक")?.cutoff, 92, "Daund SBC Ex-servicemen cutoff must match the official matrix.");
+assert.equal(daundCutoffs.find((row) => row.category === "NT-C" && row.parallelReservation === "अनाथ")?.cutoff, 11, "Daund NT-C orphan cutoff must match the official matrix.");
+assert.ok(police2024SourceRegister.some((row) => row.unit === "SRPF गट क्र. 7, दौंड" && row.status.includes("48 numeric") && row.status.includes("अंतिम निवड मेरिट नाहीत")), "Daund source register must label the 1:10 matrix as temporary physical eligibility, not final merit.");
+assert.ok(police2024DirectLinks.some((row) => row.unit === "SRPF गट क्र. 7, दौंड" && row.links.some((link) => link.url.endsWith("530f8fc48cda5fdfb5862bbdb0362800.pdf"))), "Daund official 1:10 cutoff PDF link is missing.");
 const page = readFileSync(new URL("../src/pages/mr/mahabharti-data-center.astro", import.meta.url), "utf8");
 assert.ok(page.includes('title="महाराष्ट्र पोलीस भरती कटऑफ 2024-25 | अंतिम मेरिट व अर्जसंख्या"') && page.includes("<h1>महाराष्ट्र पोलीस भरती<br/><em>कटऑफ व मेरिट डेटा सेंटर</em></h1>") && page.includes("तलाठी 2023"), "Primary Marathi SEO title, H1 and recruitment keyword coverage must remain present.");
 assert.ok(page.includes("पोलीस भरती — अधिकृत युनिटनिहाय अर्जसंख्या / उपस्थिती") && page.includes("अधिकृत आकडा उपलब्ध नाही"), "Unit-level application and attendance coverage must be displayed separately from category cutoffs.");
