@@ -66,6 +66,7 @@ for (const [label, rows] of [["Police 2022-23", police2022SourceRegister], ["Pol
 assert.ok(mpscGroupBSourceRegister.some((row) => row.post.includes("PSI")));
 assert.ok(mpscGroupBSourceRegister.some((row) => row.post.includes("STI")));
 assert.ok(mpscGroupBSourceRegister.some((row) => row.post.includes("ASO")));
+assert.ok(police2024SourceRegister.some((row) => row.unit === "SRPF गट क्र. 2, पुणे" && row.documents.includes("सुधारित अंतिम") && row.status.includes("27 जूनची सुधारित") && row.published === "2026-06-27"), "SRPF Group 2 must prioritize the latest revised final selection/waiting list.");
 assert.ok(police2024SourceRegister.some((row) => row.unit === "SRPF गट क्र. 4, नागपूर" && row.status.includes("21 प्रवर्ग/समांतर") && row.published === "2026-05-07"), "SRPF Group 4 source register status must match the extracted official final cutoff data.");
 const officialDirectLinks = [...police2022DirectLinks, ...police2024DirectLinks].flatMap((row) => row.links);
 assert.ok(officialDirectLinks.length >= 8, "Direct official PDF source links are incomplete.");
