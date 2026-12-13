@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { districts, policePostTypes, verifiedCutoffs, srpfGroup8Cutoffs, police2022SourceRegister, police2024SourceRegister, police2022DirectLinks, police2024DirectLinks, talathi2023Summary, talathi2023DistrictApplications, talathi2023DistrictAliases, talathi2023FinalCutoffs, talathi2023FinalResultSources, mpscGroupBSourceRegister, policeCountCoverage } from "../../data/mahabharti";
-const allVerifiedCutoffs = [...verifiedCutoffs, ...srpfGroup8Cutoffs];
+const allVerifiedCutoffs = [...verifiedCutoffs, ...srpfGroup8Cutoffs].filter((row): row is NonNullable<typeof row> => Boolean(row && row.district && row.unit));
 const fmt = (n: number) => new Intl.NumberFormat("en-IN").format(n);
 const officialPoliceUrl = "https://www.mahapolice.gov.in/police-recruitment/";
 const officialVacancyUrl = "https://www.mahapolice.gov.in/police-recru-vacancy.php";
@@ -86,14 +86,14 @@ const faqJsonLd = {"@context":"https://schema.org","@type":"FAQPage","inLanguage
     <section class="mb-shell mb-section">
       <div class="mb-section-head"><div><span class="mb-eyebrow">POLICE RECRUITMENT 2022-23</span><h2>2022-23: अधिकृत स्रोत नोंदणी</h2><p>या युनिटसाठी टप्पा दस्तऐवज सापडले आहेत; संख्यात्मक डेटा पूर्ण काढून पडताळेपर्यंत कटऑफ म्हणून दाखवलेला नाही.</p></div></div>
       <div class="mb-source-grid">
-        {police2022SourceRegister.map((r) => <article class="mb-source-card"><div class="mb-source-type">{r.type === "srpf" ? "SRPF" : r.type === "city" ? "CITY POLICE" : r.type === "railway" ? "RAILWAY POLICE" : "RURAL POLICE"}</div><h3>{r.unit}</h3><p>{r.post ? r.post + " · " : ""}{r.documents}</p><div class="mb-source-meta">{r.district} · {r.published}</div><span class="mb-pending">{r.status}</span>{police2022DirectLinks.find((s) => s.unit === r.unit)?.links.map((link) => <a class="mb-source-link" href={link.url} target="_blank" rel="noopener noreferrer">{link.label} ↗</a>)}</article>)}
+        {police2022SourceRegister.filter((r) => Boolean(r && r.district)).map((r) => <article class="mb-source-card"><div class="mb-source-type">{r.type === "srpf" ? "SRPF" : r.type === "city" ? "CITY POLICE" : r.type === "railway" ? "RAILWAY POLICE" : "RURAL POLICE"}</div><h3>{r.unit}</h3><p>{r.post ? r.post + " · " : ""}{r.documents}</p><div class="mb-source-meta">{r.district} · {r.published}</div><span class="mb-pending">{r.status}</span>{police2022DirectLinks.find((s) => s.unit === r.unit)?.links.map((link) => <a class="mb-source-link" href={link.url} target="_blank" rel="noopener noreferrer">{link.label} ↗</a>)}</article>)}
       </div>
     </section>
 
     <section class="mb-shell mb-section">
       <div class="mb-section-head"><div><span class="mb-eyebrow">POLICE RECRUITMENT 2024-25</span><h2>2024-25: युनिटनिहाय अधिकृत कागदपत्रे</h2><p>शहर, ग्रामीण, SRPF, रेल्वे आणि कारागृह घटक स्वतंत्र ठेवले आहेत. अंतिम/सुधारित निकाल व प्रतीक्षा यादीची पडताळणी आवश्यक आहे.</p></div></div>
       <div class="mb-source-grid">
-        {police2024SourceRegister.map((r) => <article class="mb-source-card"><div class="mb-source-type">{r.type === "srpf" ? "SRPF" : r.type === "city" ? "CITY POLICE" : r.type === "prison" ? "PRISON" : r.type === "railway" ? "RAILWAY POLICE" : "RURAL POLICE"}</div><h3>{r.unit}</h3><p>{r.post ? r.post + " · " : ""}{r.documents}</p><div class="mb-source-meta">{r.district} · {r.published}</div><span class="mb-pending">{r.status}</span>{police2024DirectLinks.find((s) => s.unit === r.unit)?.links.map((link) => <a class="mb-source-link" href={link.url} target="_blank" rel="noopener noreferrer">{link.label} ↗</a>)}</article>)}
+        {police2024SourceRegister.filter((r) => Boolean(r && r.district)).map((r) => <article class="mb-source-card"><div class="mb-source-type">{r.type === "srpf" ? "SRPF" : r.type === "city" ? "CITY POLICE" : r.type === "prison" ? "PRISON" : r.type === "railway" ? "RAILWAY POLICE" : "RURAL POLICE"}</div><h3>{r.unit}</h3><p>{r.post ? r.post + " · " : ""}{r.documents}</p><div class="mb-source-meta">{r.district} · {r.published}</div><span class="mb-pending">{r.status}</span>{police2024DirectLinks.find((s) => s.unit === r.unit)?.links.map((link) => <a class="mb-source-link" href={link.url} target="_blank" rel="noopener noreferrer">{link.label} ↗</a>)}</article>)}
       </div>
       <div class="mb-source-actions"><a href={officialPoliceUrl} target="_blank" rel="noopener noreferrer">अधिकृत पोलीस भरती निकाल सूची ↗</a><a href={officialVacancyUrl} target="_blank" rel="noopener noreferrer">2024-25 घटकनिहाय रिक्त पदे ↗</a></div>
     </section>
@@ -107,7 +107,7 @@ const faqJsonLd = {"@context":"https://schema.org","@type":"FAQPage","inLanguage
       <div class="mb-filter mb-talathi-filter"><label class="mb-search-label">जिल्हा शोधा<input id="talathi-search" type="search" placeholder="पुणे, नागपूर, रायगड..." autocomplete="off"/></label><div class="mb-total-check"><span>जिल्हा बेरीज पडताळणी</span><strong>{fmt(talathiTotal)} / {fmt(talathi2023Summary.applications)}</strong><small>{talathiTotal === talathi2023Summary.applications ? "अधिकृत राज्यस्तरीय एकूणाशी जुळते" : "एकूणाशी तफावत — पुन्हा तपासणी आवश्यक"}</small></div></div>
       <p id="talathi-result-count" class="mb-result-count" aria-live="polite">{talathi2023DistrictApplications.length} पैकी {talathi2023DistrictApplications.length} जिल्हे</p>
       <div class="mb-table-wrap"><table class="mb-table"><thead><tr><th>जिल्हा</th><th>अर्जसंख्या</th><th>राज्य एकूणातील वाटा</th></tr></thead><tbody id="talathi-rows">
-        {talathi2023DistrictApplications.map((r) => <tr data-search={`${r.district} ${talathi2023DistrictAliases[r.district] ?? ""}`}><td><strong>{r.district}</strong></td><td><strong>{fmt(r.applications)}</strong></td><td>{(r.applications / talathi2023Summary.applications * 100).toFixed(2)}%</td></tr>)}
+        {talathi2023DistrictApplications.filter((r) => Boolean(r && r.district)).map((r) => <tr data-search={`${r.district} ${talathi2023DistrictAliases[r.district] ?? ""}`}><td><strong>{r.district}</strong></td><td><strong>{fmt(r.applications)}</strong></td><td>{(r.applications / talathi2023Summary.applications * 100).toFixed(2)}%</td></tr>)}
       </tbody></table></div>
       <p id="talathi-empty" class="mb-empty" hidden>या नावाचा जिल्हा सापडला नाही.</p>
       <p class="mb-footnote">{talathi2023Summary.scoreNote} परीक्षा: {talathi2023Summary.examStart} ते {talathi2023Summary.examEnd}. अर्जसंख्या आणि उपस्थिती वेगवेगळे मोजमाप आहेत.</p>
@@ -115,17 +115,17 @@ const faqJsonLd = {"@context":"https://schema.org","@type":"FAQPage","inLanguage
         <h3>अहिल्यानगर — अंतिम निवड यादीतील प्रवर्गनिहाय गुण</h3>
         <p>खालील गुण अधिकृत सुधारित अंतिम निवड PDF मधील प्रत्येक मूलभूत प्रवर्गाच्या (समांतर आरक्षण नसलेल्या) शेवटच्या निवड नोंदीवरून काढले आहेत. हे विभागाने स्वतंत्र cutoff म्हणून जाहीर केलेले नाहीत. गुण सामान्यीकृत आहेत; raw marks समजू नयेत.</p>
         <div class="mb-table-wrap"><table class="mb-table"><thead><tr><th>प्रवर्ग</th><th>प्रवर्गातील जागा</th><th>शेवटचे निवड गुण</th><th>गुण प्रकार</th><th>मूळ PDF</th></tr></thead><tbody>
-          {talathi2023FinalCutoffs.map((r) => <tr><td><strong>{r.category}</strong></td><td>{r.vacancies}</td><td><strong class="mb-score">{r.cutoff.toFixed(5)}</strong></td><td>{r.scoreType}</td><td><a href={talathi2023FinalResultSources.find((s) => s.district === r.district)?.url} target="_blank" rel="noopener noreferrer">अंतिम निवड PDF ↗</a></td></tr>)}
+          {talathi2023FinalCutoffs.filter((r) => Boolean(r && r.district)).map((r) => <tr><td><strong>{r.category}</strong></td><td>{r.vacancies}</td><td><strong class="mb-score">{r.cutoff.toFixed(5)}</strong></td><td>{r.scoreType}</td><td><a href={talathi2023FinalResultSources.find((s) => s.district === r.district)?.url} target="_blank" rel="noopener noreferrer">अंतिम निवड PDF ↗</a></td></tr>)}
         </tbody></table></div>
         <p class="mb-footnote">अहिल्यानगर जिल्हा PDF मधील OPEN, SC, ST, VJ-A, NT-B, NT-C, NT-D, SBC, OBC आणि EWS या मूलभूत प्रवर्गांच्या निवड यादीतील शेवटचे गुण दाखवले आहेत. महिला, दिव्यांग, माजी सैनिक, खेळाडू, प्रकल्पग्रस्त, अनाथ इत्यादी समांतर आरक्षणाच्या स्वतंत्र गुणमर्यादा या तक्त्यात मिसळलेल्या नाहीत; त्यांचे स्वतंत्र extraction बाकी आहे.</p>
-        <div class="mb-source-actions">{talathi2023FinalResultSources.map((s) => <a href={s.url} target="_blank" rel="noopener noreferrer">{s.district} — अधिकृत अंतिम/प्रतीक्षा यादी ↗</a>)}</div>
+        <div class="mb-source-actions">{talathi2023FinalResultSources.filter((s) => Boolean(s && s.district)).map((s) => <a href={s.url} target="_blank" rel="noopener noreferrer">{s.district} — अधिकृत अंतिम/प्रतीक्षा यादी ↗</a>)}</div>
       </div>
       <div class="mb-source-actions"><a href="https://mahabhumi.gov.in/Mahabhumilink/Downloads/TalathiExam/District%20wise%20Candidates.pdf" target="_blank" rel="noopener noreferrer">अधिकृत जिल्हानिहाय अर्ज PDF ↗</a><a href="https://mahabhumi.gov.in/Mahabhumilink/Downloads/TalathiExam/talathi%20press%20note%20V2.pdf" target="_blank" rel="noopener noreferrer">अधिकृत परीक्षा प्रेस नोट ↗</a></div>
     </section>
 
     <section class="mb-shell mb-section">
       <div class="mb-section-head"><div><span class="mb-eyebrow">MPSC GROUP B · PSI / STI / ASO</span><h2>MPSC Group B — अधिकृत डेटा संकलन</h2><p>PSI, STI आणि ASO यांचे पूर्वपरीक्षा, मुख्य परीक्षा, शारीरिक चाचणी (PSI लागू असल्यास), अंतिम गुणवत्ता आणि निवड टप्पे स्वतंत्र नोंदवले जातील.</p></div></div>
-      <div class="mb-source-grid mb-mpsc-grid">{mpscGroupBSourceRegister.map((r) => <article class="mb-source-card"><div class="mb-source-type">MPSC GROUP B</div><h3>{r.post}</h3><p>{r.documents}</p><div class="mb-source-meta">{r.published}</div><span class="mb-pending">{r.status}</span>{r.links.map((link) => <a class="mb-source-link" href={link.url} target="_blank" rel="noopener noreferrer">{link.label} ↗</a>)}</article>)}</div>
+      <div class="mb-source-grid mb-mpsc-grid">{mpscGroupBSourceRegister.filter((r) => Boolean(r && r.district)).map((r) => <article class="mb-source-card"><div class="mb-source-type">MPSC GROUP B</div><h3>{r.post}</h3><p>{r.documents}</p><div class="mb-source-meta">{r.published}</div><span class="mb-pending">{r.status}</span>{r.links.map((link) => <a class="mb-source-link" href={link.url} target="_blank" rel="noopener noreferrer">{link.label} ↗</a>)}</article>)}</div>
       <p class="mb-footnote">MPSC चे विशिष्ट जाहिरात क्रमांक, परीक्षा चक्र आणि अधिकृत निकाल PDF एकमेकांशी जुळवल्यानंतरच गुण/कटऑफ प्रकाशित होतील. दुय्यम वेबसाइटवरील कटऑफ अधिकृत पुरावा म्हणून वापरले जाणार नाहीत.</p>
     </section>
 
