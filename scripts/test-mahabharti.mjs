@@ -40,7 +40,7 @@ assert.equal(talathi2023Summary.applications, 1041713, "Talathi official applica
 assert.equal(talathi2023Summary.appeared, 864960, "Talathi official appeared total changed unexpectedly.");
 assert.ok(talathi2023Summary.countSourceUrl.startsWith("https://mahabhumi.gov.in/"), "Talathi counts must cite the official press note.");
 assert.ok(talathi2023Summary.countScope.includes("जिल्हानिहाय"), "Talathi attendance scope must explain that district-wise attendance is unavailable.");
-assert.equal(policeCountCoverage.checkedOn, "2026-12-13");
+assert.equal(policeCountCoverage.checkedOn, "2026-12-14");
 assert.ok(policeCountCoverage.sourceUrl === "https://www.mahapolice.gov.in/police-recruitment.php", "Police count audit must link to the official recruitment archive.");
 assert.ok(policeCountCoverage.status.includes("उपस्थितीचा एकत्रित आकडा नाही") && policeCountCoverage.status.includes("5,465 आकडा अर्जसंख्या किंवा उपस्थिती नाही"), "Unavailable police counts and the separate historical written-eligible count must be transparently disclosed.");
 assert.ok([...verifiedCutoffs, ...srpfGroup8Cutoffs].every((row) => row.applicationCount == null && row.appearedCount == null), "Do not inject unsourced police application or attendance figures.");
@@ -281,7 +281,7 @@ assert.ok(page.includes("MPSC Group B"), "MPSC source register section is missin
 assert.ok(page.includes("RECRUITMENT DATA FAQ") && page.includes("mb-faq-item") && page.includes("application/ld+json") && page.includes("FAQPage"), "Visible recruitment FAQs and matching FAQ structured data are required.");
 assert.ok(["Maharashtra Police Bharti Cut Off 2024-25","SRPF 1:10 cutoff list","Talathi Bharti 2023 district-wise application count","Police Bharti Driver skill test","MPSC PSI STI ASO merit list Maharashtra"].every((term) => page.includes(term)), "Core Marathi-English recruitment search intents must appear in visible FAQs and schema source.");
 assert.ok(page.includes("10,41,713") && page.includes("8,64,960") && page.includes("1:10"), "SEO FAQ answers must match verified recruitment counts and stage rules.");
-assert.ok(page.includes("डेटा पडताळणी: १३ डिसेंबर २०२६") && page.includes('"dateModified":"2026-12-13"') && page.includes('"inLanguage":"mr-IN"'), "SEO trust date and FAQ structured-data locale/date must be explicit.");
+assert.ok(page.includes("डेटा पडताळणी: १४ डिसेंबर २०२६") && page.includes('"dateModified":"2026-12-14"') && page.includes('"inLanguage":"mr-IN"'), "SEO trust date and FAQ structured-data locale/date must be explicit.");
 assert.ok(page.includes("srpfGroup8Cutoffs"), "SRPF Group 8 data must be rendered in the explorer.");
 assert.ok(page.includes("talathi2023FinalCutoffs"), "Talathi final category cutoff table is missing.");
 assert.ok(page.includes("police2024DirectLinks"), "Direct official PDF links are not rendered in the source register.");
