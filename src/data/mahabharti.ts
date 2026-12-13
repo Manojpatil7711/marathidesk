@@ -1758,9 +1758,48 @@ export const talathi2023DistrictAliases: Record<string, string> = {
 };
 
 export const mpscGroupBSourceRegister = [
-  { post: "पोलीस उपनिरीक्षक (PSI)", documents: "मुख्य परीक्षा, शारीरिक चाचणी, अंतिम गुणवत्ता व निवड यादी — दोन चक्रांसाठी अधिकृत PDF शोधणे", published: "चक्र / तारीख पडताळणी बाकी", status: "MPSC अधिकृत निकाल विभाग ओळखला; विशिष्ट PDF व गुण अद्याप पडताळलेले नाहीत" },
-  { post: "राज्य कर निरीक्षक (STI)", documents: "मुख्य परीक्षा, गुणवत्ता व अंतिम निवड यादी — दोन चक्रांसाठी अधिकृत PDF शोधणे", published: "चक्र / तारीख पडताळणी बाकी", status: "MPSC अधिकृत निकाल विभाग ओळखला; विशिष्ट PDF व गुण अद्याप पडताळलेले नाहीत" },
-  { post: "सहायक कक्ष अधिकारी (ASO)", documents: "मुख्य परीक्षा, गुणवत्ता व अंतिम निवड यादी — दोन चक्रांसाठी अधिकृत PDF शोधणे", published: "चक्र / तारीख पडताळणी बाकी", status: "MPSC अधिकृत निकाल विभाग ओळखला; विशिष्ट PDF व गुण अद्याप पडताळलेले नाहीत" }
+  {
+    post: "पोलीस उपनिरीक्षक (PSI)",
+    documents: "मुख्य परीक्षा 2022 (जा.क्र. 036/2023) — अंतिम निकाल/सर्वसाधारण गुणवत्ता/प्रतीक्षा; मुख्य परीक्षा 2023 (जा.क्र. 070/2023) — तात्पुरती व अंतिम गुणवत्ता/निवड; मुख्य परीक्षा 2024 (जा.क्र. 106/2025) — मुख्य निकाल व पुढील टप्पे",
+    published: "2024-08 ते 2025-05; 2025-09 ते 2025-10",
+    status: "अधिकृत निकाल सूचना व सूची विभाग सापडले. 2022/2023 final merit मधील category-wise aggregate extraction बाकी; 2024 PSI result हा पुढील Physical Test टप्प्यासाठी आहे, अंतिम निवड समजू नये.",
+    links: [
+      { label: "PSI 2022 — अंतिम गुणवत्ता / शिफारस सूची विभाग", url: "https://mpsc.gov.in/results_final_recomm_list/15" },
+      { label: "PSI 2023 — अंतिम निकाल (जा.क्र. 070/2023)", url: "https://mpsc.gov.in/results_final_recomm_list/15" },
+      { label: "PSI 2024 — मुख्य परीक्षा निकाल (जा.क्र. 106/2025)", url: "https://mpsc.gov.in/result_of_exam/11" },
+      { label: "PSI — सर्वसाधारण गुणवत्ता सूची विभाग", url: "https://mpsc.gov.in/results_merit_list/14" },
+      { label: "PSI — अधिकृत सूचना", url: "https://mpsc.gov.in/announcement_and_circular/4" }
+    ]
+  },
+  {
+    post: "राज्य कर निरीक्षक (STI)",
+    documents: "मुख्य परीक्षा 2023 (जा.क्र. 070/2023) — अंतिम गुणवत्ता व शिफारस; मुख्य परीक्षा 2024 (जा.क्र. 106/2025) — सर्वसाधारण गुणवत्ता व तात्पुरती निवड; सुधारित शिफारस सूची",
+    published: "2024-04 ते 2024-08; 2025-09 ते 2026",
+    status: "2023 अंतिम merit व 2024 general merit/provisional selection अधिकृत सूचना सापडल्या. सुधारित/अंतिम यादीतील category-wise aggregate extraction आणि पुढील waiting-list update तपासणे बाकी.",
+    links: [
+      { label: "STI 2023 — अंतिम गुणवत्ता यादी (अधिकृत PDF 8854)", url: "https://mpsc.gov.in/downloadFile/english/8854" },
+      { label: "STI 2023 — शिफारसप्राप्त उमेदवार (अधिकृत PDF 8855)", url: "https://mpsc.gov.in/downloadFile/english/8855" },
+      { label: "STI 2023 — अंतिम/पूरक अधिकृत PDF 8856", url: "https://mpsc.gov.in/downloadFile/english/8856" },
+      { label: "STI 2023 — सुधारित अंतिम गुणवत्ता (अधिकृत PDF 9033)", url: "https://mpsc.gov.in/downloadFile/english/9033" },
+      { label: "STI 2024 — सर्वसाधारण गुणवत्ता सूची विभाग", url: "https://mpsc.gov.in/results_merit_list/14" },
+      { label: "STI 2024 — तात्पुरती निवड सूची विभाग", url: "https://mpsc.gov.in/provisional_selection_list/105" },
+      { label: "STI 2024 — सुधारित शिफारस सूची विभाग", url: "https://mpsc.gov.in/results_final_recomm_list/15" },
+      { label: "STI — प्रतीक्षा यादी शिफारस विभाग", url: "https://mpsc.gov.in/results_recomm_waiting_list/16" }
+    ]
+  },
+  {
+    post: "सहायक कक्ष अधिकारी (ASO)",
+    documents: "मुख्य परीक्षा 2023 (जा.क्र. 070/2023) — सामान्य गुणवत्ता व तात्पुरती निवड; मुख्य परीक्षा 2024 (जा.क्र. 106/2025) — सामान्य गुणवत्ता व तात्पुरती निवड/सुधारित यादी",
+    published: "2024-04 ते 2024-08; 2025-09 ते 2025-11",
+    status: "अधिकृत गुणवत्ता व तात्पुरत्या निवड याद्यांचे टप्पे निश्चित; final recommendation आणि category-wise aggregate extraction बाकी.",
+    links: [
+      { label: "ASO 2023 — सामान्य गुणवत्ता / तात्पुरती निवड सूची विभाग", url: "https://mpsc.gov.in/results_merit_list/14" },
+      { label: "ASO 2023 — तात्पुरती निवड सूची विभाग", url: "https://mpsc.gov.in/provisional_selection_list/105" },
+      { label: "ASO 2024 — सामान्य गुणवत्ता सूची विभाग", url: "https://mpsc.gov.in/results_merit_list/14" },
+      { label: "ASO 2024 — सुधारित तात्पुरती निवड सूची विभाग", url: "https://mpsc.gov.in/provisional_selection_list/105" },
+      { label: "MPSC — अधिकृत निकाल/सूचना", url: "https://mpsc.gov.in/announcement_and_circular/4" }
+    ]
+  }
 ] as const;
 
 export const talathi2023Summary = {
