@@ -1,6 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { districts, policePostTypes, verifiedCutoffs, police2022SourceRegister, police2024SourceRegister, talathi2023Summary, talathi2023DistrictApplications, mpscGroupB2024SourceRegister } from "../../data/mahabharti";
+import { districts, policePostTypes, verifiedCutoffs, police2022SourceRegister, police2024SourceRegister, talathi2023Summary, talathi2023DistrictApplications, mpscGroupBSourceRegister } from "../../data/mahabharti";
 const fmt = (n: number) => new Intl.NumberFormat("en-IN").format(n);
 const officialPoliceUrl = "https://www.mahapolice.gov.in/police-recruitment/";
 const officialVacancyUrl = "https://www.mahapolice.gov.in/police-recru-vacancy.php";
@@ -64,7 +64,7 @@ const officialVacancyUrl = "https://www.mahapolice.gov.in/police-recru-vacancy.p
         <div><strong>{talathi2023Summary.districts}</strong><span>जिल्हे</span></div>
       </div>
       <p class="mb-footnote">{talathi2023Summary.scoreNote}</p>
-      <a class="mb-text-link" href="https://mahabhumi.gov.in/Mahabhumilink/Downloads/TalathiExam/District%20wise%20Candidates.pdf" target="_blank" rel="noopener noreferrer">अधिकृत जिल्हानिहाय अर्ज PDF ↗</a>
+      <a class="mb-text-link" href="https://mahabhumi.gov.in/Mahabhumilink/Downloads/TalathiExam/District%20wise%20Candidates.pdf" target="_blank" rel="noopener noreferrer">अधिकृत जिल्हानिहाय अर्ज PDF ↗</a> <a class="mb-text-link" href="https://mahabhumi.gov.in/Mahabhumilink/Downloads/TalathiExam/talathi%20press%20note%20V2.pdf" target="_blank" rel="noopener noreferrer">अधिकृत परीक्षा प्रेस नोट ↗</a>
     </section>
 
     <section class="mb-shell mb-section">
