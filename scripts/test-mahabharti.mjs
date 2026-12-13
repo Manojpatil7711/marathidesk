@@ -14,7 +14,8 @@ import {
   talathi2023DistrictAliases,
   talathi2023FinalCutoffs,
   talathi2023FinalResultSources,
-  mpscGroupBSourceRegister
+  mpscGroupBSourceRegister,
+  policeCountCoverage
 } from "../src/data/mahabharti.ts";
 
 const unique = (values) => new Set(values).size === values.length;
@@ -35,6 +36,14 @@ assert.ok(unique(talathi2023DistrictApplications.map((row) => row.district)), "T
 const talathiApplicationTotal = talathi2023DistrictApplications.reduce((sum, row) => sum + row.applications, 0);
 assert.equal(talathiApplicationTotal, talathi2023Summary.applications, "Talathi district application counts do not match the official statewide total.");
 assert.equal(talathi2023Summary.districts, 36);
+assert.equal(talathi2023Summary.applications, 1041713, "Talathi official application total changed unexpectedly.");
+assert.equal(talathi2023Summary.appeared, 864960, "Talathi official appeared total changed unexpectedly.");
+assert.ok(talathi2023Summary.countSourceUrl.startsWith("https://mahabhumi.gov.in/"), "Talathi counts must cite the official press note.");
+assert.ok(talathi2023Summary.countScope.includes("जिल्हानिहाय"), "Talathi attendance scope must explain that district-wise attendance is unavailable.");
+assert.equal(policeCountCoverage.checkedOn, "2026-12-13");
+assert.ok(policeCountCoverage.sourceUrl === "https://www.mahapolice.gov.in/police-recruitment.php", "Police count audit must link to the official recruitment archive.");
+assert.ok(policeCountCoverage.status.includes("आकडा सापडला नाही") && policeCountCoverage.status.includes("अंदाजाने"), "Unavailable police counts must be transparently disclosed.");
+assert.ok(verifiedCutoffs.every((row) => row.applicationCount == null && row.appearedCount == null), "Do not inject unsourced police application or attendance figures.");
 assert.ok(talathi2023Summary.appeared <= talathi2023Summary.applications, "Talathi appeared count cannot exceed applications.");
 
 assert.ok(verifiedCutoffs.length > 0, "At least one fully verified stage record is required.");
@@ -155,6 +164,12 @@ assert.ok(bhandaraDriverMerits.every((row) => row.stage.includes("अंति�
 
 const page = readFileSync(new URL("../src/pages/mr/mahabharti-data-center.astro", import.meta.url), "utf8");
 assert.match(page, /noIndex=\{true\}/, "Incomplete data explorer must remain noindex.");
+const baseLayout = readFileSync(new URL("../src/layouts/Base.astro", import.meta.url), "utf8");
+const sitemap = readFileSync(new URL("../src/pages/sitemap.xml.ts", import.meta.url), "utf8");
+assert.ok(baseLayout.includes('name="robots" content={noIndex ? "noindex,nofollow" : "index,follow,max-image-preview:large"}'), "Base layout must emit the correct robots directive.");
+assert.ok(baseLayout.includes('<link rel="canonical" href={canonical} />'), "Base layout canonical URL output is missing.");
+assert.ok(baseLayout.includes('hreflang={locale.tag}'), "Localized hreflang generation is missing.");
+assert.ok(sitemap.includes("noIndex") && sitemap.includes(".filter("), "Sitemap must filter out noindex pages.");
 for (const id of ["mb-cycle", "mb-category", "mb-unit-type", "mb-district", "mb-post", "mb-stage", "mb-parallel", "mb-search", "mb-reset", "mb-result-count", "talathi-search", "talathi-result-count"]) {
   assert.ok(page.includes('id="' + id + '"'), "Missing working explorer control: " + id);
 }
@@ -166,6 +181,8 @@ assert.ok(page.includes("r.post ? r.post") && policePostTypes.includes("पो�
 assert.ok(page.includes("अर्ज संख्या") && page.includes("उपस्थित"), "Application and appeared-count columns are required.");
 const dataModel = readFileSync(new URL("../src/data/mahabharti.ts", import.meta.url), "utf8");
 assert.ok(dataModel.includes("applicationCount?: number | null") && dataModel.includes("appearedCount?: number | null"), "Merit data model must support sourced application and attendance counts.");
+assert.ok(page.includes("policeCountCoverage.status") && page.includes("talathi2023Summary.countSourceUrl"), "Application and attendance provenance must be visible in the explorer.");
+assert.ok(page.includes("उपस्थिती") && page.includes("अर्जसंख्या"), "Page SEO copy must explicitly cover applications and attendance.");
 assert.ok(page.includes("MPSC Group B"), "MPSC source register section is missing.");
 assert.ok(page.includes("srpfGroup8Cutoffs"), "SRPF Group 8 data must be rendered in the explorer.");
 assert.ok(page.includes("talathi2023FinalCutoffs"), "Talathi final category cutoff table is missing.");
