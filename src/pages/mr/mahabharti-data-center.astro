@@ -94,7 +94,7 @@ const cutoffParallelTypes = [...new Set(allVerifiedCutoffs.map((r) => r.parallel
 
     <section class="mb-shell mb-section">
       <div class="mb-section-head"><div><span class="mb-eyebrow">MPSC GROUP B · PSI / STI / ASO</span><h2>MPSC Group B — अधिकृत डेटा संकलन</h2><p>PSI, STI आणि ASO यांचे पूर्वपरीक्षा, मुख्य परीक्षा, शारीरिक चाचणी (PSI लागू असल्यास), अंतिम गुणवत्ता आणि निवड टप्पे स्वतंत्र नोंदवले जातील.</p></div></div>
-      <div class="mb-source-grid mb-mpsc-grid">{mpscGroupBSourceRegister.map((r) => <article class="mb-source-card"><div class="mb-source-type">MPSC GROUP B</div><h3>{r.post}</h3><p>{r.documents}</p><div class="mb-source-meta">{r.published}</div><span class="mb-pending">{r.status}</span></article>)}</div>
+      <div class="mb-source-grid mb-mpsc-grid">{mpscGroupBSourceRegister.map((r) => <article class="mb-source-card"><div class="mb-source-type">MPSC GROUP B</div><h3>{r.post}</h3><p>{r.documents}</p><div class="mb-source-meta">{r.published}</div><span class="mb-pending">{r.status}</span>{r.links.map((link) => <a class="mb-source-link" href={link.url} target="_blank" rel="noopener noreferrer">{link.label} ↗</a>)}</article>)}</div>
       <p class="mb-footnote">MPSC चे विशिष्ट जाहिरात क्रमांक, परीक्षा चक्र आणि अधिकृत निकाल PDF एकमेकांशी जुळवल्यानंतरच गुण/कटऑफ प्रकाशित होतील. दुय्यम वेबसाइटवरील कटऑफ अधिकृत पुरावा म्हणून वापरले जाणार नाहीत.</p>
     </section>
 
