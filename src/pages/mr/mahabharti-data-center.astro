@@ -31,7 +31,7 @@ const cutoffParallelTypes = [...new Set(verifiedCutoffs.map((r) => r.parallelRes
     </section>
 
     <section class="mb-shell mb-section" id="verified-data">
-      <div class="mb-section-head"><div><span class="mb-eyebrow">VERIFIED POLICE STAGE DATA</span><h2>पडताळलेले पोलीस भरती कटऑफ</h2><p>हा अंतिम निवड कटऑफ नाही. हा मैदानी चाचणीनंतर लेखी परीक्षेसाठी प्रसिद्ध झालेल्या 1:10 पात्र यादीचा टप्पा आहे.</p></div><span class="mb-count">{verifiedCutoffs.length} पडताळलेले रेकॉर्ड</span></div>
+      <div class="mb-section-head"><div><span class="mb-eyebrow">VERIFIED POLICE STAGE DATA</span><h2>पडताळलेले टप्पानिहाय कटऑफ (यादीतील शेवटचे गुण)</h2><p>हा अंतिम निवड कटऑफ नाही. हा मैदानी चाचणीनंतर लेखी परीक्षेसाठी प्रसिद्ध झालेल्या 1:10 पात्र यादीचा टप्पा आहे.</p></div><span class="mb-count">{verifiedCutoffs.length} पडताळलेले रेकॉर्ड</span></div>
       <div class="mb-filter">
         <label>भरती चक्र<select id="mb-cycle"><option value="">सर्व चक्रे</option><option value="2022-23">2022-23</option><option value="2024-25">2024-25</option></select></label>
         <label>प्रवर्ग<select id="mb-category"><option value="">सर्व प्रवर्ग</option>{[...new Set(verifiedCutoffs.map((r) => r.category))].sort().map((v) => <option value={v}>{v}</option>)}</select></label>
@@ -43,13 +43,13 @@ const cutoffParallelTypes = [...new Set(verifiedCutoffs.map((r) => r.parallelRes
         <label class="mb-search-label">युनिट / पद शोधा<input id="mb-search" type="search" placeholder="गोंदिया, SRPF, चालक..." autocomplete="off"/></label>
       </div>
       <div class="mb-filter-actions"><span id="mb-result-count" aria-live="polite">{verifiedCutoffs.length} नोंदी</span><button id="mb-reset" type="button">फिल्टर रीसेट करा</button></div>
-      <div class="mb-table-wrap"><table class="mb-table"><thead><tr><th>चक्र / युनिट</th><th>पद व टप्पा</th><th>प्रवर्ग</th><th>समांतर आरक्षण</th><th>गुण</th><th>जागा</th><th>अधिकृत पुरावा</th></tr></thead><tbody id="mb-cutoff-rows">
+      <div class="mb-table-wrap"><table class="mb-table"><thead><tr><th>चक्र / युनिट</th><th>पद व टप्पा</th><th>प्रवर्ग</th><th>समांतर आरक्षण</th><th>गुण</th><th>युनिटमधील एकूण जागा</th><th>अधिकृत पुरावा</th></tr></thead><tbody id="mb-cutoff-rows">
         {verifiedCutoffs.map((r) => <tr data-cycle={r.cycle} data-category={r.category} data-unit-type={r.unitType} data-district={r.district} data-post={r.post} data-stage={r.stage} data-parallel={r.parallelReservation} data-search={`${r.unit} ${r.district} ${talathi2023DistrictAliases[r.district] ?? ""} ${r.post} ${r.category} ${r.stage}`}>
           <td><strong>{r.cycle}</strong><small>{r.district} · {r.unit}</small></td><td><strong>{r.post}</strong><small>{r.stage}</small></td><td><span class="mb-cat">{r.category}</span></td><td>{r.parallelReservation}</td><td><strong class="mb-score">{r.cutoff}/{r.marksOutOf}</strong><small>मैदानी गुण</small></td><td>{r.vacancies ?? "अधिकृत आकडा उपलब्ध नाही"}</td><td><a href={r.sourceUrl} target="_blank" rel="noopener noreferrer">मूळ PDF ↗</a><small>{r.publishedOn}</small></td>
         </tr>)}
       </tbody></table></div>
       <p id="mb-empty" class="mb-empty" hidden>या फिल्टरसाठी पडताळलेला डेटा उपलब्ध नाही.</p>
-      <p class="mb-footnote">स्रोत: SRPF गट क्र. 15, बिरसी कॅम्प, गोंदिया — 2022-23 भरतीतील 133 जागांसाठीची प्रवर्गनिहाय 1:10 लेखी-पात्र यादी. SEBC 86 आणि EWS 54 हे संबंधित प्रवर्गातील समांतर आरक्षण नसलेल्या शेवटच्या प्रकाशित मैदानी गुणांचे निरीक्षण आहे. हे अंतिम निवड गुण नाहीत.</p>
+      <p class="mb-footnote">स्रोत: SRPF गट क्र. 15, बिरसी कॅम्प, गोंदिया — 2022-23 भरतीतील 133 जागांसाठीची प्रवर्गनिहाय 1:10 लेखी-पात्र यादी. SEBC 86 आणि EWS 54 हे संबंधित प्रवर्गातील समांतर आरक्षण नसलेल्या शेवटच्या प्रकाशित मैदानी गुणांचे निरीक्षण आहे. हे अधिकृतपणे घोषित केलेले स्वतंत्र cutoff नाहीत; संबंधित 1:10 यादीतील शेवटच्या पात्र उमेदवाराचे मैदानी गुण आहेत. 133 ही युनिटची एकूण जागा आहे, प्रवर्गनिहाय जागा नाहीत. हे अंतिम निवड गुण नाहीत.</p>
     </section>
 
     <section class="mb-shell mb-section">
