@@ -99,7 +99,7 @@ assert.ok(police2022SourceRegister.some((row) => row.unit === "SRPF गट क�
 assert.equal(policeCountCoverage.unitCounts.find((row) => row.unit === "SRPF गट क्र. 12, हिंगोली")?.applications, 21307, "SRPF Group 12 official application count must be recorded.");
 assert.equal(policeCountCoverage.unitCounts.find((row) => row.unit === "SRPF गट क्र. 12, हिंगोली")?.appeared, null, "SRPF Group 12 attendance must remain unavailable when the official letter does not state it.");
 
-assert.ok(police2022SourceRegister.some((row) => row.unit === "SRPF गट क्र. 12, हिंगोली" && row.status.includes("48 aggregate rows") && row.status.includes("तात्पुरती") && row.status.includes("अंतिम निवड/मेरिट म्हणून दाखवू नये")), "SRPF Group 12 must distinguish the verified 1:10 matrix from provisional selection and waiting lists.");
+assert.ok(police2022SourceRegister.some((row) => row.unit === "SRPF गट क्र. 12, हिंगोली" && row.status.includes("48 aggregate rows") && row.status.includes("तात्पुरती") && row.status.includes("अंतिम एकत्रित गुण extraction बाकी")), "SRPF Group 12 must distinguish the verified 1:10 matrix from provisional selection and pending final merit extraction.");
 const hingoliCutoffs = verifiedCutoffs.filter((row) => row.unit === "SRPF गट क्र. 12, हिंगोली");
 assert.equal(hingoliCutoffs.length, 48, "SRPF Group 12 must contain all 48 non-empty category/parallel-reservation cutoff cells.");
 assert.ok(hingoliCutoffs.every((row) => row.stage.includes("1:10") && row.marksOutOf === 100 && row.vacancies === 222 && row.sourceUrl.endsWith("d67dc2ed0b5a0f6af8b34cde049787b6.pdf") && row.interpretation.includes("अंतिम निवड मेरिट नाहीत")), "SRPF Group 12 values must remain clearly labelled as physical marks for 1:10 written eligibility.");
