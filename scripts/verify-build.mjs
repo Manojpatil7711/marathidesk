@@ -132,22 +132,26 @@ for (const locale of ["hi", "en"]) {
 
 const seenTitles = new Map();
 const seenDescriptions = new Map();
+const seenH1 = new Map();
 const brokenInternalLinks = [];
 for (const { file, url, noindex } of localizedHtml) {
   const html = readFileSync(file, "utf8");
   const title = html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]?.trim();
   const description = html.match(/<meta name="description" content="([^"]*)"/i)?.[1]?.trim();
   const h1Count = (html.match(/<h1(?:\s|>)/gi) || []).length;
+  const h1Text = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1]?.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
   const ogTitle = html.match(/<meta property="og:title" content="([^"]*)"/i)?.[1];
   const ogDescription = html.match(/<meta property="og:description" content="([^"]*)"/i)?.[1];
   const ogUrl = html.match(/<meta property="og:url" content="([^"]*)"/i)?.[1];
   const twitterCard = html.match(/<meta name="twitter:card" content="([^"]*)"/i)?.[1];
-  if (!title || !description || h1Count < 1) fail("Missing title, meta description, or H1 in " + path.relative(dist, file) + ".");
+  if (!title || !description || !h1Text || h1Count !== 1) fail("Each page must have a title, description, and exactly one H1 in " + path.relative(dist, file) + ".");
   if (!ogTitle || !ogDescription || ogUrl !== url || !twitterCard) fail("Open Graph/Twitter metadata is incomplete or mismatched in " + path.relative(dist, file) + ".");
   if (seenTitles.has(title)) fail("Duplicate page title: " + title + " in " + seenTitles.get(title) + " and " + path.relative(dist, file) + ".");
   if (seenDescriptions.has(description)) fail("Duplicate meta description in " + seenDescriptions.get(description) + " and " + path.relative(dist, file) + ".");
+  if (seenH1.has(h1Text)) fail("Duplicate H1: " + h1Text + " in " + seenH1.get(h1Text) + " and " + path.relative(dist, file) + ".");
   seenTitles.set(title, path.relative(dist, file));
   seenDescriptions.set(description, path.relative(dist, file));
+  seenH1.set(h1Text, path.relative(dist, file));
 
   for (const match of html.matchAll(/\bhref="([^"]+)"/gi)) {
     const href = match[1];
