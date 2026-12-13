@@ -65,17 +65,16 @@ for (const { file, url } of localizedHtml) {
   if (isLocaleHomepage ? !expectedUrl.pathname.endsWith("/") : expectedUrl.pathname.endsWith("/")) {
     fail("Unexpected trailing-slash policy in " + path.relative(dist, file) + ".");
   }
-  const alternateTags = [...html.matchAll(/<link\b[^>]*>/gi)].map((match) => match[0]).filter((tag) => /\brel=["']alternate["']/i.test(tag) && /\bhreflang=/i.test(tag));
-  if (alternateTags.length < 2) fail(\`Missing language alternates in \${path.relative(dist, file)}.\`);
+  const alternateTags = [...html.matchAll(/<link\b[^>]*>/gi)].map((match) => match[0]).filter((tag) => /\brel="alternate"/i.test(tag) && /\bhreflang=/i.test(tag));
+  if (alternateTags.length < 2) fail(`Missing language alternates in ${path.relative(dist, file)}.`);
   for (const tag of alternateTags) {
-    const href = tag.match(/\bhref=["']([^"']+)["']/i)?.[1];
-    if (!href) fail(\`Hreflang URL is missing in \${path.relative(dist, file)}.\`);
+    const href = tag.match(/\bhref="([^"]+)"/i)?.[1];
+    if (!href) fail(`Hreflang URL is missing in ${path.relative(dist, file)}.`);
     const alternateUrl = new URL(href);
-    if (alternateUrl.origin !== siteUrl) fail(\`Hreflang points outside the production hostname in \${path.relative(dist, file)}.\`);
+    if (alternateUrl.origin !== siteUrl) fail(`Hreflang points outside the production hostname in ${path.relative(dist, file)}.`);
     const alternateFile = path.join(dist, alternateUrl.pathname.replace(/^\/+/, ""), "index.html");
-    if (!existsSync(alternateFile)) fail(\`Hreflang points to a missing localized route: \${alternateUrl.pathname}.\`);
-  }
-}
+    if (!existsSync(alternateFile)) fail(`Hreflang points to a missing localized route: ${alternateUrl.pathname}.`);
+  }}
 
 const robots = readFileSync(robotsPath, "utf8");
 if (!robots.includes("User-agent: *") || !robots.includes("Allow: /")) fail("robots.txt does not allow crawling.");
