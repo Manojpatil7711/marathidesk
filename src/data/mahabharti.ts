@@ -87,6 +87,31 @@ export const police2022SourceRegister = [
   { unit: "लोहमार्ग पोलीस अधीक्षक कार्यालय", district: "राज्यस्तरीय / युनिटनिहाय", type: "railway", post: "पोलीस शिपाई", documents: "मैदानी + लेखी परीक्षेचे एकत्रित गुण", published: "2024-08-06", status: "एकत्रित गुणपत्रक; अंतिम निवड/युनिट मॅपिंग बाकी" }
 ] as const;
 
+export const police2022DirectLinks = [
+  { unit: "SRPF गट क्र. 15, बिरसी कॅम्प", links: [{ label: "1:10 प्रवर्गनिहाय लेखी पात्र यादी (26 जून 2024)", url: "https://www.mahapolice.gov.in/uploads/police_recruitment/fdda561ba8ef0c2e5113bae194a577e7.pdf" }] }
+] as const;
+
+export const police2024DirectLinks = [
+  { unit: "SRPF गट क्र. 2, पुणे", links: [{ label: "अंतिम निवड + अंतिम प्रतीक्षा यादी", url: "https://www.mahapolice.gov.in/uploads/police_recruitment/bbfcc49fdd334ebd8b38999c5a74bd46.pdf" }] },
+  { unit: "SRPF गट क्र. 15, बिरसी कॅम्प", links: [{ label: "अंतिम निवड यादी", url: "https://www.mahapolice.gov.in/uploads/police_recruitment/84e877c2dd5659a77e4089f8ba4d4ca0.pdf" }] },
+  { unit: "पोलीस आयुक्तालय, नागपूर शहर", links: [
+    { label: "अंतिम निवड यादी", url: "https://www.mahapolice.gov.in/uploads/police_recruitment/12041022ccea95b12c337ff9bf9af5e4.pdf" },
+    { label: "प्रतीक्षा यादी", url: "https://www.mahapolice.gov.in/uploads/police_recruitment/5015fc34992f58d9ea2dd4e4acfab0b5.pdf" }
+  ] },
+  { unit: "SRPF गट क्र. 20, वरणगाव", links: [
+    { label: "मैदानी + लेखी एकत्रित गुण", url: "https://www.mahapolice.gov.in/uploads/police_recruitment/fbb5cb640da5d1bd374da2b63fdc97cc.pdf" },
+    { label: "1:10 अंतिम पात्र यादी", url: "https://www.mahapolice.gov.in/uploads/police_recruitment/974d579c75019bdd3347c04a9dd5bb61.pdf" },
+    { label: "तात्पुरती निवड + प्रतीक्षा यादी", url: "https://www.mahapolice.gov.in/uploads/police_recruitment/fe19eed7eb6e2fb89831d1bc290ea4d8.pdf" }
+  ] },
+  { unit: "पोलीस आयुक्तालय, नागपूर शहर — कारागृह", links: [
+    { label: "शारीरिक + लेखी + NCC गुणपत्रिका", url: "https://www.mahapolice.gov.in/uploads/police_recruitment/c3b299253d64f787d829d85bdb6916ba.pdf" },
+    { label: "तात्पुरती निवड यादी", url: "https://www.mahapolice.gov.in/uploads/police_recruitment/0950e37f86dc85ee49ac031b21a8e25f.pdf" },
+    { label: "तात्पुरती प्रतीक्षा यादी", url: "https://www.mahapolice.gov.in/uploads/police_recruitment/04b462bdae908fdb7ddea6bdd5675675.pdf" }
+  ] },
+  { unit: "SRPF गट क्र. 13, विसोरा", links: [{ label: "अंतिम निवड + अंतिम प्रतीक्षा यादी", url: "https://www.mahapolice.gov.in/uploads/police_recruitment/acd49e0e2e08fb37eb68d0e649519ed6.pdf" }] },
+  { unit: "SRPF गट क्र. 4, नागपूर", links: [{ label: "अंतिम निवड + अंतिम प्रतीक्षा यादी", url: "https://www.mahapolice.gov.in/uploads/police_recruitment/19bfe28b1bc956b3567b7c6d65343ac7.pdf" }] }
+] as const;
+
 export const police2024SourceRegister = [
   { unit: "SRPF गट क्र. 2, पुणे", district: "पुणे", type: "srpf", documents: "अंतिम निवड यादी + अंतिम प्रतीक्षा यादी", published: "2026-06-27", status: "PDF उपलब्ध; आकडे काढणे बाकी" },
   { unit: "SRPF गट क्र. 15, बिरसी कॅम्प", district: "गोंदिया", type: "srpf", documents: "अंतिम निवड यादी", published: "2026-06-15", status: "PDF उपलब्ध; आकडे काढणे बाकी" },
