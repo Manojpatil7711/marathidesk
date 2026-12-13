@@ -70,6 +70,10 @@ for (const [label, rows] of [["Police 2022-23", police2022SourceRegister], ["Pol
 assert.ok(mpscGroupBSourceRegister.some((row) => row.post.includes("PSI")));
 assert.ok(mpscGroupBSourceRegister.some((row) => row.post.includes("STI")));
 assert.ok(mpscGroupBSourceRegister.some((row) => row.post.includes("ASO")));
+assert.ok(mpscGroupBSourceRegister.every((row) => Array.isArray(row.links) && row.links.length > 0), "PSI/STI/ASO source cards must expose official result links.");
+assert.ok(mpscGroupBSourceRegister.find((row) => row.post.includes("PSI")).links.some((link) => link.url.includes("results_final_recomm_list")), "PSI final result source link is missing.");
+assert.ok(mpscGroupBSourceRegister.find((row) => row.post.includes("STI")).links.some((link) => link.url.endsWith("/9033")), "STI revised final merit PDF source is missing.");
+assert.ok(mpscGroupBSourceRegister.find((row) => row.post.includes("ASO")).links.some((link) => link.url.includes("provisional_selection_list")), "ASO provisional selection source is missing.");
 assert.ok(police2024SourceRegister.some((row) => row.unit === "SRPF गट क्र. 2, पुणे" && row.documents.includes("सुधारित अंतिम") && row.status.includes("26 जूनची सुधारित PDF लिंक") && row.published === "2026-06-26"), "SRPF Group 2 must reference the official revised final selection/waiting list PDF.");
 assert.ok(police2024SourceRegister.some((row) => row.unit === "SRPF गट क्र. 15, बिरसी कॅम्प" && row.published === "2026-08-14" && row.status.includes("14 ऑगस्टला") && row.status.includes("cutoff नोंदवू नये")), "SRPF Group 15 must track post-final-list updates and keep unverified cutoffs out.");
 assert.ok(police2024DirectLinks.some((row) => row.unit === "SRPF गट क्र. 15, बिरसी कॅम्प" && row.links.some((link) => link.url === "https://maharashtrasrpf.gov.in/recruitment/659e75d3ce2473c5d5c65e3c")), "SRPF Group 15 official recruitment page is missing.");
