@@ -43,7 +43,7 @@ assert.ok(talathi2023Summary.countScope.includes("जिल्हानिहा
 assert.equal(policeCountCoverage.checkedOn, "2026-12-13");
 assert.ok(policeCountCoverage.sourceUrl === "https://www.mahapolice.gov.in/police-recruitment.php", "Police count audit must link to the official recruitment archive.");
 assert.ok(policeCountCoverage.status.includes("आकडा सापडला नाही") && policeCountCoverage.status.includes("अंदाजाने"), "Unavailable police counts must be transparently disclosed.");
-assert.ok(verifiedCutoffs.every((row) => row.applicationCount == null && row.appearedCount == null), "Do not inject unsourced police application or attendance figures.");
+assert.ok([...verifiedCutoffs, ...srpfGroup8Cutoffs].every((row) => row.applicationCount == null && row.appearedCount == null), "Do not inject unsourced police application or attendance figures.");
 assert.ok(talathi2023Summary.appeared <= talathi2023Summary.applications, "Talathi appeared count cannot exceed applications.");
 
 assert.ok(verifiedCutoffs.length > 0, "At least one fully verified stage record is required.");
