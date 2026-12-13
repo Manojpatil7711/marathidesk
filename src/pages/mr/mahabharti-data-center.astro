@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { districts, policePostTypes, verifiedCutoffs, srpfGroup8Cutoffs, police2022SourceRegister, police2024SourceRegister, police2022DirectLinks, police2024DirectLinks, talathi2023Summary, talathi2023DistrictApplications, talathi2023DistrictAliases, talathi2023FinalCutoffs, talathi2023FinalResultSources, mpscGroupBSourceRegister } from "../../data/mahabharti";
-const allVerifiedCutoffs = [...allVerifiedCutoffs, ...srpfGroup8Cutoffs];
+const allVerifiedCutoffs = [...verifiedCutoffs, ...srpfGroup8Cutoffs];
 const fmt = (n: number) => new Intl.NumberFormat("en-IN").format(n);
 const officialPoliceUrl = "https://www.mahapolice.gov.in/police-recruitment/";
 const officialVacancyUrl = "https://www.mahapolice.gov.in/police-recru-vacancy.php";
