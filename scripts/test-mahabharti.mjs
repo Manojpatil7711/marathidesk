@@ -91,6 +91,12 @@ assert.ok(police2022DirectLinks.some((row) => row.unit === "भंडारा �
 assert.ok(police2022SourceRegister.some((row) => row.unit === "पोलीस आयुक्तालय, नागपूर शहर" && row.post === "पोलीस शिपाई चालक" && row.status.includes("कौशल्य चाचणी")), "Nagpur city driver skill-test source must be tracked separately from final merit.");
 assert.ok(police2022DirectLinks.some((row) => row.unit === "SRPF गट क्र. 8, मुंबई" && row.links.length >= 3), "SRPF Group 8 official stage/result PDF links are incomplete.");
 assert.ok(police2022DirectLinks.some((row) => row.unit === "SRPF गट क्र. 12, हिंगोली" && row.links.some((link) => link.url.includes("d67dc2ed0b5a0f6af8b34cde049787b6.pdf"))), "SRPF Group 12 official 1:10 PDF link is missing.");
+const hingoliCutoffs = verifiedCutoffs.filter((row) => row.unit === "SRPF गट क्र. 12, हिंगोली");
+assert.equal(hingoliCutoffs.length, 48, "SRPF Group 12 must contain all 48 non-empty category/parallel-reservation cutoff cells.");
+assert.ok(hingoliCutoffs.every((row) => row.stage.includes("1:10") && row.marksOutOf === 100 && row.vacancies === 222 && row.sourceUrl.endsWith("d67dc2ed0b5a0f6af8b34cde049787b6.pdf") && row.interpretation.includes("अंतिम निवड मेरिट नाहीत")), "SRPF Group 12 values must remain clearly labelled as physical marks for 1:10 written eligibility.");
+assert.equal(hingoliCutoffs.find((row) => row.category === "SC" && row.parallelReservation === "सर्वसाधारण")?.cutoff, 11, "SRPF Group 12 SC General cutoff must match the official matrix.");
+assert.equal(hingoliCutoffs.find((row) => row.category === "SBC" && row.parallelReservation === "सर्वसाधारण")?.cutoff, 88, "SRPF Group 12 SBC General cutoff must match the official matrix.");
+assert.equal(hingoliCutoffs.find((row) => row.category === "OPEN" && row.parallelReservation === "अनाथ")?.cutoff, 62, "SRPF Group 12 Orphan OPEN cutoff must match the official matrix.");
 for (const [label, rows] of [["Police 2022-23", police2022SourceRegister], ["Police 2024-25", police2024SourceRegister]]) {
   assert.ok(rows.length > 0, label + " source register is empty.");
   assert.ok(unique(rows.map((row) => row.unit)), label + " source register contains duplicate units.");
