@@ -1571,6 +1571,8 @@ export const police2022SourceRegister = [
   { unit: "SRPF गट क्र. 4, नागपूर", district: "नागपूर", type: "srpf", post: "सशस्त्र पोलीस शिपाई", documents: "मैदानी + लेखी तात्पुरती एकत्रित गुणवत्ता यादी", published: "2024-07-30", status: "Provisional; अंतिम आवृत्ती शोधणे बाकी" },
   { unit: "छत्रपती संभाजीनगर ग्रामीण", district: "छत्रपती संभाजीनगर", type: "district-rural", post: "पोलीस शिपाई चालक", documents: "लेखी परीक्षेसाठी 1:10 अंतिम पात्र यादी", published: "2024-07-27", status: "अधिकृत PDF सूचीमध्ये नोंद; गुण काढणे बाकी" },
   { unit: "कोल्हापूर जिल्हा पोलीस", district: "कोल्हापूर", type: "district-rural", post: "पोलीस शिपाई चालक", documents: "लेखी परीक्षेसाठी पात्र यादी + मैदानी गुणपत्रके", published: "2024-06 to 2024-07", status: "एकापेक्षा अधिक टप्पे; एकत्रित पडताळणी बाकी" },
+  { unit: "भंडारा जिल्हा पोलीस", district: "भंडारा", type: "district-rural", post: "पोलीस शिपाई चालक", documents: "अंतिम निवड + अंतिम प्रतीक्षा यादी; अधिकृत PDF मध्ये 56 जागा नमूद", published: "2023-04-24", status: "अंतिम यादीचा अधिकृत स्रोत सापडला; PDF English header मध्ये 2021 व मराठी पत्रात 2022 असा वर्ष-विसंगती उल्लेख; category/parallel merit extraction पडताळणी बाकी" },
+  { unit: "पोलीस आयुक्तालय, नागपूर शहर", district: "नागपूर", type: "city", post: "पोलीस शिपाई चालक", documents: "Driving Skill Test साठी सुधारित पात्र उमेदवार यादी; 121 पदांचा संदर्भ", published: "2023-02-10", status: "कौशल्य चाचणी पात्रता टप्पा; अंतिम निवड/मेरिट म्हणून वापरलेले नाही" },
   { unit: "SRPF गट क्र. 16, कोल्हापूर", district: "कोल्हापूर", type: "srpf", post: "सशस्त्र पोलीस शिपाई", documents: "शारीरिक चाचणी गुणपत्रके (वेगवेगळ्या तारखा)", published: "2024-07-08", status: "मैदानी टप्पा; लेखी/अंतिम यादी शोधणे बाकी" },
   { unit: "SRPF गट क्र. 15, बिरसी कॅम्प", district: "गोंदिया", type: "srpf", post: "सशस्त्र पोलीस शिपाई", documents: "प्रवर्गनिहाय 1:10 लेखी पात्र यादी; 133 जागा", published: "2024-06-26", status: "SEBC आणि EWS stage data अंशतः पडताळले" },
   { unit: "पोलीस आयुक्तालय, अमरावती शहर", district: "अमरावती", type: "city", post: "पोलीस शिपाई", documents: "लेखी परीक्षेसाठी तात्पुरती पात्र यादी", published: "2024-06-27", status: "Provisional; अंतिम यादी शोधणे बाकी" },
@@ -1586,7 +1588,9 @@ export const police2022DirectLinks = [
     { label: "तात्पुरती निवड + प्रतीक्षा यादी (03 सप्टेंबर 2024)", url: "https://www.mahapolice.gov.in/uploads/police_recruitment/dae0880cbd65ae836abb0f50adc1c45b.pdf" }
   ] },
 
-  { unit: "SRPF गट क्र. 15, बिरसी कॅम्प", links: [{ label: "1:10 प्रवर्गनिहाय लेखी पात्र यादी (26 जून 2024)", url: "https://www.mahapolice.gov.in/uploads/police_recruitment/fdda561ba8ef0c2e5113bae194a577e7.pdf" }] }
+  { unit: "SRPF गट क्र. 15, बिरसी कॅम्प", links: [{ label: "1:10 प्रवर्गनिहाय लेखी पात्र यादी (26 जून 2024)", url: "https://www.mahapolice.gov.in/uploads/police_recruitment/fdda561ba8ef0c2e5113bae194a577e7.pdf" }] },
+  { unit: "भंडारा जिल्हा पोलीस", links: [{ label: "पोलीस शिपाई चालक — अंतिम निवड व अंतिम प्रतीक्षा यादी (24 एप्रिल 2023; 56 पदे; वर्ष पडताळणी नोंद)", url: "https://www.mahapolice.gov.in/uploads/police_recruitment/72682da3cbdf455bb78f830b38f99fc0.pdf" }] },
+  { unit: "पोलीस आयुक्तालय, नागपूर शहर", links: [{ label: "पोलीस शिपाई चालक — Driving Skill Test सुधारित पात्र यादी (10 फेब्रुवारी 2023)", url: "https://www.mahapolice.gov.in/uploads/police_recruitment/4101547a6bfa3f02ce6a3057f40f7dc1.pdf" }] }
 ] as const;
 
 export const police2024DirectLinks = [
