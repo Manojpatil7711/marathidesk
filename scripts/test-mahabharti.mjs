@@ -58,6 +58,9 @@ for (const row of srpfGroup8Cutoffs) {
   assert.ok(!Object.keys(row).some((key) => /candidate|name|dob|application.?number|chest|roll/i.test(key)), "SRPF Group 8 aggregate data must not contain candidate PII.");
 }
 assert.ok(police2022SourceRegister.some((row) => row.unit === "SRPF गट क्र. 8, मुंबई"), "SRPF Group 8 must appear in the 2022-23 source register.");
+assert.ok(police2022SourceRegister.some((row) => row.unit === "भंडारा जिल्हा पोलीस" && row.post === "पोलीस शिपाई चालक" && row.status.includes("वर्ष-विसंगती")), "Bhandara driver recruitment must be tracked with its official year discrepancy.");
+assert.ok(police2022DirectLinks.some((row) => row.unit === "भंडारा जिल्हा पोलीस" && row.links.some((link) => link.url.endsWith("72682da3cbdf455bb78f830b38f99fc0.pdf"))), "Bhandara driver final selection PDF is missing.");
+assert.ok(police2022SourceRegister.some((row) => row.unit === "पोलीस आयुक्तालय, नागपूर शहर" && row.post === "पोलीस शिपाई चालक" && row.status.includes("कौशल्य चाचणी")), "Nagpur city driver skill-test source must be tracked separately from final merit.");
 assert.ok(police2022DirectLinks.some((row) => row.unit === "SRPF गट क्र. 8, मुंबई" && row.links.length >= 3), "SRPF Group 8 official stage/result PDF links are incomplete.");
 assert.ok(police2022DirectLinks.some((row) => row.unit === "SRPF गट क्र. 12, हिंगोली" && row.links.some((link) => link.url.includes("d67dc2ed0b5a0f6af8b34cde049787b6.pdf"))), "SRPF Group 12 official 1:10 PDF link is missing.");
 for (const [label, rows] of [["Police 2022-23", police2022SourceRegister], ["Police 2024-25", police2024SourceRegister]]) {
@@ -93,6 +96,7 @@ for (const id of ["mb-cycle", "mb-category", "mb-unit-type", "mb-district", "mb-
 }
 assert.ok(page.includes("talathi-rows"), "Talathi district table is missing.");
 assert.ok(page.includes("Physical Merit (मैदानी)") && page.includes("Final Merit (अंतिम)"), "The main merit table must separate physical and final merit columns.");
+assert.ok(page.includes("r.post ? r.post") && page.includes("पोलीस शिपाई चालक"), "Source cards must display the recruitment post.");
 assert.ok(page.includes("अर्ज संख्या") && page.includes("उपस्थित"), "Application and appeared-count columns are required.");
 assert.ok(page.includes("applicationCount?: number | null") && page.includes("appearedCount?: number | null"), "Merit data model must support sourced application and attendance counts.");
 assert.ok(page.includes("MPSC Group B"), "MPSC source register section is missing.");
