@@ -2,7 +2,8 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 
 const dist = path.resolve("dist");
-const siteUrl = process.env.PUBLIC_SITE_URL?.replace(/\/$/, "");
+const isPreviewBuild = Boolean(process.env.CF_PAGES_BRANCH && process.env.CF_PAGES_BRANCH !== "main");
+const siteUrl = (process.env.PUBLIC_SITE_URL || process.env.CF_PAGES_URL)?.replace(/\/$/, "");
 const fail = (message) => {
   console.error(`BUILD CHECK FAILED: ${message}`);
   process.exit(1);
@@ -41,7 +42,8 @@ if (!existsSync(robotsPath)) fail("dist/robots.txt was not generated.");
 
 const xml = readFileSync(sitemapPath, "utf8");
 const locs = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
-if (!xml.includes("<urlset") || locs.length === 0) fail("Sitemap is empty or malformed.");
+if (!xml.includes("<urlset") || (!isPreviewBuild && locs.length === 0)) fail("Sitemap is empty or malformed.");
+if (isPreviewBuild && locs.length > 0) fail("Preview sitemap must stay empty while every preview page is noindex.");
 if (new Set(locs).size !== locs.length) fail("Sitemap contains duplicate URL entries.");
 if (locs.some((url) => !url.startsWith(siteUrl + "/"))) fail("Sitemap contains a URL outside the production hostname.");
 const noindexUrls = localizedHtml.filter((page) => page.noindex).map((page) => page.url);
@@ -81,9 +83,14 @@ for (const { file, url } of localizedHtml) {
   }}
 
 const robots = readFileSync(robotsPath, "utf8");
-if (!robots.includes("User-agent: *") || !robots.includes("Allow: /")) fail("robots.txt does not allow crawling.");
-if (!robots.includes(`Sitemap: ${siteUrl}/sitemap.xml`)) fail("robots.txt does not point to the production sitemap.");
-if (/Disallow:\s*\//i.test(robots)) fail("robots.txt blocks the entire site.");
+if (!robots.includes("User-agent: *")) fail("robots.txt is missing a user-agent group.");
+if (isPreviewBuild) {
+  if (!/Disallow:\s*\//i.test(robots)) fail("Preview robots.txt must block crawling.");
+} else {
+  if (!robots.includes("Allow: /")) fail("robots.txt does not allow crawling.");
+  if (!robots.includes(`Sitemap: ${siteUrl}/sitemap.xml`)) fail("robots.txt does not point to the production sitemap.");
+  if (/Disallow:\s*\//i.test(robots)) fail("robots.txt blocks the entire site.");
+}
 
 const verificationPath = path.join(dist, "google37a46c4e54d79e25.html");
 if (!existsSync(verificationPath)) fail("Google Search Console verification file is missing from dist root.");
