@@ -25,7 +25,7 @@ for (const locale of ["mr", "hi", "en"]) {
     const relative = path.relative(dist, file).split(path.sep).join("/");
     const parts = relative.split("/");
     const isIndexFile = parts.at(-1) === "index.html";
-    const urlPath = isIndexFile ? `/${parts.slice(0, -1).join("/")}/` : `/${relative.replace(/\\.html$/, "")}`;
+    const urlPath = isIndexFile ? `/${parts.slice(0, -1).join("/")}/` : `/${relative.replace(/\.html$/, "")}`;
     const html = readFileSync(file, "utf8");
     const robotsMeta = html.match(/<meta name="robots" content="([^"]+)"/i)?.[1] || "";
     const noindex = /noindex/i.test(robotsMeta);
@@ -75,8 +75,8 @@ for (const { file, url } of localizedHtml) {
     if (alternateUrl.origin !== siteUrl) fail(`Hreflang points outside the production hostname in ${path.relative(dist, file)}.`);
     const alternatePath = alternateUrl.pathname;
     const alternateFile = alternatePath.endsWith("/")
-      ? path.join(dist, alternatePath.replace(/^\\/+/, ""), "index.html")
-      : path.join(dist, `${alternatePath.replace(/^\\/+/, "")}.html`);
+      ? path.join(dist, alternatePath.replace(/^\/+/, ""), "index.html")
+      : path.join(dist, `${alternatePath.replace(/^\/+/, "")}.html`);
     if (!existsSync(alternateFile)) fail(`Hreflang points to a missing localized route: ${alternateUrl.pathname}.`);
   }}
 
@@ -163,10 +163,10 @@ for (const { file, url, noindex } of localizedHtml) {
     const pathname = decodeURIComponent(href.split(/[?#]/, 1)[0]);
     if (!pathname || pathname === "/") continue;
     const target = pathname.endsWith("/")
-      ? path.join(dist, pathname.replace(/^\\/+/, ""), "index.html")
+      ? path.join(dist, pathname.replace(/^\/+/, ""), "index.html")
       : path.extname(pathname)
-        ? path.join(dist, pathname.replace(/^\\/+/, ""))
-        : path.join(dist, `${pathname.replace(/^\\/+/, "")}.html`);
+        ? path.join(dist, pathname.replace(/^\/+/, ""))
+        : path.join(dist, `${pathname.replace(/^\/+/, "")}.html`);
     if (!existsSync(target)) brokenInternalLinks.push({ source: path.relative(dist, file), href, target: path.relative(dist, target) });
   }
 }
