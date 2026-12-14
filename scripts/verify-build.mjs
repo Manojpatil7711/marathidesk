@@ -2,7 +2,8 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 
 const dist = path.resolve("dist");
-const siteUrl = process.env.PUBLIC_SITE_URL?.replace(/\/$/, "");
+const isPreviewBuild = Boolean(process.env.CF_PAGES_BRANCH && process.env.CF_PAGES_BRANCH !== "main");
+const siteUrl = (process.env.PUBLIC_SITE_URL || process.env.CF_PAGES_URL)?.replace(/\/$/, "");
 const fail = (message) => {
   console.error(`BUILD CHECK FAILED: ${message}`);
   process.exit(1);
@@ -13,7 +14,7 @@ if (!siteUrl) fail("PUBLIC_SITE_URL is missing; refusing to validate an empty si
 const collectHtml = (directory) =>
   readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
     const fullPath = path.join(directory, entry.name);
-    return entry.isDirectory() ? collectHtml(fullPath) : entry.isFile() && entry.name === "index.html" ? [fullPath] : [];
+    return entry.isDirectory() ? collectHtml(fullPath) : entry.isFile() && entry.name.endsWith(".html") ? [fullPath] : [];
   });
 
 const expectedUrls = [];
@@ -24,7 +25,8 @@ for (const locale of ["mr", "hi", "en"]) {
   for (const file of collectHtml(localeDir)) {
     const relative = path.relative(dist, file).split(path.sep).join("/");
     const parts = relative.split("/");
-    const urlPath = parts.length === 2 ? `/${parts[0]}/` : `/${parts.slice(0, -1).join("/")}`;
+    const isIndexFile = parts.at(-1) === "index.html";
+    const urlPath = isIndexFile ? `/${parts.slice(0, -1).join("/")}/` : `/${relative.replace(/\.html$/, "")}`;
     const html = readFileSync(file, "utf8");
     const robotsMeta = html.match(/<meta name="robots" content="([^"]+)"/i)?.[1] || "";
     const noindex = /noindex/i.test(robotsMeta);
@@ -40,7 +42,8 @@ if (!existsSync(robotsPath)) fail("dist/robots.txt was not generated.");
 
 const xml = readFileSync(sitemapPath, "utf8");
 const locs = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
-if (!xml.includes("<urlset") || locs.length === 0) fail("Sitemap is empty or malformed.");
+if (!xml.includes("<urlset") || (!isPreviewBuild && locs.length === 0)) fail("Sitemap is empty or malformed.");
+if (isPreviewBuild && locs.length > 0) fail("Preview sitemap must stay empty while every preview page is noindex.");
 if (new Set(locs).size !== locs.length) fail("Sitemap contains duplicate URL entries.");
 if (locs.some((url) => !url.startsWith(siteUrl + "/"))) fail("Sitemap contains a URL outside the production hostname.");
 const noindexUrls = localizedHtml.filter((page) => page.noindex).map((page) => page.url);
@@ -72,14 +75,22 @@ for (const { file, url } of localizedHtml) {
     if (!href) fail(`Hreflang URL is missing in ${path.relative(dist, file)}.`);
     const alternateUrl = new URL(href);
     if (alternateUrl.origin !== siteUrl) fail(`Hreflang points outside the production hostname in ${path.relative(dist, file)}.`);
-    const alternateFile = path.join(dist, alternateUrl.pathname.replace(/^\/+/, ""), "index.html");
+    const alternatePath = alternateUrl.pathname;
+    const alternateFile = alternatePath.endsWith("/")
+      ? path.join(dist, alternatePath.replace(/^\/+/, ""), "index.html")
+      : path.join(dist, `${alternatePath.replace(/^\/+/, "")}.html`);
     if (!existsSync(alternateFile)) fail(`Hreflang points to a missing localized route: ${alternateUrl.pathname}.`);
   }}
 
 const robots = readFileSync(robotsPath, "utf8");
-if (!robots.includes("User-agent: *") || !robots.includes("Allow: /")) fail("robots.txt does not allow crawling.");
-if (!robots.includes(`Sitemap: ${siteUrl}/sitemap.xml`)) fail("robots.txt does not point to the production sitemap.");
-if (/Disallow:\s*\//i.test(robots)) fail("robots.txt blocks the entire site.");
+if (!robots.includes("User-agent: *")) fail("robots.txt is missing a user-agent group.");
+if (isPreviewBuild) {
+  if (!/Disallow:\s*\//i.test(robots)) fail("Preview robots.txt must block crawling.");
+} else {
+  if (!robots.includes("Allow: /")) fail("robots.txt does not allow crawling.");
+  if (!robots.includes(`Sitemap: ${siteUrl}/sitemap.xml`)) fail("robots.txt does not point to the production sitemap.");
+  if (/Disallow:\s*\//i.test(robots)) fail("robots.txt blocks the entire site.");
+}
 
 const verificationPath = path.join(dist, "google37a46c4e54d79e25.html");
 if (!existsSync(verificationPath)) fail("Google Search Console verification file is missing from dist root.");
@@ -162,7 +173,7 @@ for (const { file, url, noindex } of localizedHtml) {
       ? path.join(dist, pathname.replace(/^\/+/, ""), "index.html")
       : path.extname(pathname)
         ? path.join(dist, pathname.replace(/^\/+/, ""))
-        : path.join(dist, pathname.replace(/^\/+/, ""), "index.html");
+        : path.join(dist, `${pathname.replace(/^\/+/, "")}.html`);
     if (!existsSync(target)) brokenInternalLinks.push({ source: path.relative(dist, file), href, target: path.relative(dist, target) });
   }
 }
