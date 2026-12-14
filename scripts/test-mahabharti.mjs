@@ -149,6 +149,7 @@ assert.ok(asoSource.links.some((link) => link.url.includes("results_recomm_waiti
 assert.ok(["8820", "8821", "8822", "9004", "9103", "9104", "9105"].every((id) => asoSource.links.some((link) => link.url.endsWith("/" + id))), "ASO 2023 official/revised provisional PDF sources are incomplete.");
 assert.ok(police2024SourceRegister.find((row) => row.unit.includes("नागपूर शहर") && row.type === "city").status.includes("30 मे 2026"), "Nagpur City final selection and waiting-list stage must be recorded.");
 assert.ok(police2024SourceRegister.find((row) => row.unit.includes("नागपूर शहर") && row.type === "city").status.includes("11 GEN"), "Nagpur City general-category final merit extraction must be recorded.");
+assert.ok(police2024SourceRegister.find((row) => row.unit.includes("नागपूर शहर") && row.type === "city").status.includes("14 समांतर आरक्षण aggregate rows") && police2024SourceRegister.find((row) => row.unit.includes("नागपूर शहर") && row.type === "city").status.includes("उर्वरित 9 सामाजिक प्रवर्ग"), "Nagpur City partial parallel-reservation extraction coverage must be recorded accurately.");
 assert.ok(police2024SourceRegister.find((row) => row.unit.includes("कारागृह")).status.includes("तात्पुरती यादीला अंतिम निवड समजू नये"), "Nagpur prison provisional selection must not be labelled final.");
 assert.ok(["9034", "9035", "9036", "9037"].every((id) => stiSource.links.some((link) => link.url.endsWith("/" + id))), "STI revised-result official PDF package 9034–9037 is incomplete.");
 assert.ok(!stiSource.links.some((link) => link.url.endsWith("/9033")), "PDF 9033 must not be mislabelled as STI; official MPSC channel maps STI revised result to PDFs 9034–9037.");
@@ -173,7 +174,7 @@ assert.equal(group4FinalCutoffs.length, 21, "SRPF Group 4 final cutoff table mus
 assert.ok(group4FinalCutoffs.every((row) => row.cycle === "2024-25" && row.stage.includes("Final") && row.marksOutOf === 200 && row.vacancies === 52 && row.scoreLabel === "अंतिम एकत्रित गुण"), "SRPF Group 4 final cutoffs must use the correct cycle, stage, marks scale, vacancy count and label.");
 assert.ok(group4FinalCutoffs.every((row) => row.sourceUrl === "https://www.mahapolice.gov.in/uploads/police_recruitment/19bfe28b1bc956b3567b7c6d65343ac7.pdf"), "Every SRPF Group 4 final cutoff must link to the same official PDF.");
 assert.ok(group4FinalCutoffs.every((row) => !Object.keys(row).some((key) => /candidate|name|dob|application.?number|chest|roll/i.test(key))), "Final cutoff aggregates must not contain candidate PII.");
-const nagpurCityFinalCutoffs = verifiedCutoffs.filter((row) => row.unit === "पोलीस आयुक्तालय, नागपूर शहर" && row.post === "पोलीस शिपाई" && row.cycle === "2024-25");
+const nagpurCityFinalCutoffs = verifiedCutoffs.filter((row) => row.unit === "पोलीस आयुक्तालय, नागपूर शहर" && row.post === "पोलीस शिपाई" && row.cycle === "2024-25" && row.parallelReservation === "सर्वसाधारण");
 assert.equal(nagpurCityFinalCutoffs.length, 11, "Nagpur City final selection must contain 11 general-category aggregate rows.");
 assert.ok(nagpurCityFinalCutoffs.every((row) => row.stage.includes("अंतिम निवड") && row.marksOutOf === 150 && row.finalMarksOutOf === 150 && row.finalMerit === row.cutoff && row.vacancies === null), "Nagpur City general cutoffs must remain final-list aggregates out of 150 with unknown vacancy counts left blank.");
 assert.ok(nagpurCityFinalCutoffs.every((row) => row.sourceUrl === "https://www.mahapolice.gov.in/uploads/police_recruitment/12041022ccea95b12c337ff9bf9af5e4.pdf" && row.publishedOn === "2026-05-30" && row.interpretation.includes("स्वतंत्र विभागीय cutoff घोषणा नसून")), "Nagpur City final cutoff rows must retain official source provenance and derived-cutoff caveat.");
@@ -181,6 +182,17 @@ assert.ok(nagpurCityFinalCutoffs.every((row) => !Object.keys(row).some((key) => 
 const expectedNagpurCityFinalRows = [["OPEN",127],["SC",119],["ST",112],["VJ-A",123],["NT-B",125],["NT-C",123],["NT-D",122],["SBC",121],["OBC",123],["SEBC",119],["EWS",107]].map((row) => row.join("|")).sort();
 const actualNagpurCityFinalRows = nagpurCityFinalCutoffs.map((row) => [row.category,row.cutoff].join("|")).sort();
 assert.deepEqual(actualNagpurCityFinalRows, expectedNagpurCityFinalRows, "Nagpur City general-category final marks must match the official final selection PDF.");
+const nagpurCityParallelCutoffs = verifiedCutoffs.filter((row) => row.unit === "पोलीस आयुक्तालय, नागपूर शहर" && row.post === "पोलीस शिपाई" && row.cycle === "2024-25" && ["SEBC", "EWS"].includes(row.category) && row.parallelReservation !== "सर्वसाधारण");
+assert.equal(nagpurCityParallelCutoffs.length, 14, "Nagpur City SEBC/EWS final selection must contain 14 verified parallel-reservation aggregates.");
+assert.ok(nagpurCityParallelCutoffs.every((row) => row.stage.includes("अंतिम निवड") && row.marksOutOf === 150 && row.finalMarksOutOf === 150 && row.finalMerit === row.cutoff && row.vacancies === null && row.sourceUrl === "https://www.mahapolice.gov.in/uploads/police_recruitment/12041022ccea95b12c337ff9bf9af5e4.pdf" && row.publishedOn === "2026-05-30" && row.interpretation.includes("स्वतंत्र विभागीय cutoff घोषणा नाही")), "Nagpur City parallel-reservation aggregates must preserve final-list provenance and derived-cutoff caveats.");
+assert.ok(nagpurCityParallelCutoffs.every((row) => !Object.keys(row).some((key) => /candidate|name|dob|application.?number|chest|roll/i.test(key))), "Nagpur City parallel cutoff aggregates must not contain candidate PII.");
+const expectedNagpurCityParallelRows = [
+  ["SEBC","महिला",106],["SEBC","Home Guard",93],["SEBC","प्रकल्पग्रस्त",108],["SEBC","खेळाडू",100],["SEBC","पोलीस पाल्य",108],["SEBC","भूकंपग्रस्त",107],["SEBC","माजी सैनिक",90],
+  ["EWS","महिला",90],["EWS","खेळाडू",83],["EWS","माजी सैनिक",82],["EWS","प्रकल्पग्रस्त",104],["EWS","पोलीस पाल्य",102],["EWS","Home Guard",98],["EWS","भूकंपग्रस्त",106]
+].map((row) => row.join("|")).sort();
+const actualNagpurCityParallelRows = nagpurCityParallelCutoffs.map((row) => [row.category,row.parallelReservation,row.cutoff].join("|")).sort();
+assert.deepEqual(actualNagpurCityParallelRows, expectedNagpurCityParallelRows, "Nagpur City SEBC/EWS parallel-reservation final marks must match the official final selection PDF.");
+
 const bhandaraDriverMerits = verifiedCutoffs.filter((row) => row.unit === "भंडारा जिल्हा पोलीस" && row.post === "पोलीस शिपाई चालक");
 assert.equal(bhandaraDriverMerits.length, 21, "Bhandara driver final merit must contain 21 category/parallel-reservation aggregate rows.");
 assert.ok(bhandaraDriverMerits.every((row) => row.cycle === "2022-23" && row.vacancies === 56 && row.physicalMarksOutOf === 50 && row.finalMarksOutOf === 150 && row.physicalMerit != null && row.finalMerit === row.cutoff), "Bhandara driver physical and final merit scales must be kept separate.");
