@@ -2,7 +2,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 
 const dist = path.resolve("dist");
-const siteUrl = process.env.PUBLIC_SITE_URL?.replace(/\/$/, "");
+const siteUrl = (process.env.PUBLIC_SITE_URL || "https://marathidesk.pages.dev").replace(/\/$/, "");
 const fail = (message) => {
   console.error(`BUILD CHECK FAILED: ${message}`);
   process.exit(1);
