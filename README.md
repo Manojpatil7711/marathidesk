@@ -22,7 +22,7 @@ MarathiDesk is a Marathi-first, multilingual citizen utility and document platfo
 - Build output directory: dist
 
 ## Domain and indexing
-Do not set a production URL until the final domain is purchased and connected. Set the build environment variable PUBLIC_SITE_URL to the final HTTPS origin only after domain launch. Without this variable, canonical URLs are omitted and robots.txt blocks indexing. This prevents preview deployments from being indexed.
+The production site currently uses https://marathidesk.pages.dev as its canonical origin by default. When a custom domain is purchased and connected, set PUBLIC_SITE_URL to that final HTTPS origin in the Cloudflare Pages build environment; the environment variable overrides the default. Preview deployments should use separate settings and must not be submitted for indexing.
 
 ## Short URL rules
 - /mr/typing
