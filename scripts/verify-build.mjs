@@ -18,6 +18,8 @@ const collectHtml = (directory) =>
 
 const htmlFileForUrlPath = (pathname) => {
   const clean = pathname.replace(/^\/+/, "");
+  const localeHome = clean.match(/^(mr|hi|en)\/$/);
+  if (localeHome) return path.join(dist, localeHome[1] + ".html");
   return clean.endsWith("/") ? path.join(dist, clean, "index.html") : path.join(dist, clean + ".html");
 };
 
@@ -29,9 +31,12 @@ for (const locale of ["mr", "hi", "en"]) {
   for (const file of collectHtml(localeDir)) {
     const relative = path.relative(dist, file).split(path.sep).join("/");
     const withoutExtension = relative.replace(/\.html$/, "");
-    const urlPath = withoutExtension.endsWith("/index")
-      ? `/${withoutExtension.slice(0, -6)}/`
-      : `/${withoutExtension}`;
+    const localeHome = withoutExtension.match(/^(mr|hi|en)$/);
+    const urlPath = localeHome
+      ? `/${localeHome[1]}/`
+      : withoutExtension.endsWith("/index")
+        ? `/${withoutExtension.slice(0, -6)}/`
+        : `/${withoutExtension}`;
     const html = readFileSync(file, "utf8");
     const robotsMeta = html.match(/<meta name="robots" content="([^"]+)"/i)?.[1] || "";
     const noindex = /noindex/i.test(robotsMeta);
