@@ -16,6 +16,11 @@ const collectHtml = (directory) =>
     return entry.isDirectory() ? collectHtml(fullPath) : entry.isFile() && entry.name === "index.html" ? [fullPath] : [];
   });
 
+const htmlFileForUrlPath = (pathname) => {
+  const clean = pathname.replace(/^\/+/, "");
+  return clean.endsWith("/") ? path.join(dist, clean, "index.html") : path.join(dist, clean + ".html");
+};
+
 const expectedUrls = [];
 const localizedHtml = [];
 for (const locale of ["mr", "hi", "en"]) {
@@ -23,8 +28,10 @@ for (const locale of ["mr", "hi", "en"]) {
   if (!existsSync(localeDir)) fail(`Missing locale output: ${locale}`);
   for (const file of collectHtml(localeDir)) {
     const relative = path.relative(dist, file).split(path.sep).join("/");
-    const parts = relative.split("/");
-    const urlPath = parts.length === 2 ? `/${parts[0]}/` : `/${parts.slice(0, -1).join("/")}`;
+    const withoutExtension = relative.replace(/\.html$/, "");
+    const urlPath = withoutExtension.endsWith("/index")
+      ? `/${withoutExtension.slice(0, -6)}/`
+      : `/${withoutExtension}`;
     const html = readFileSync(file, "utf8");
     const robotsMeta = html.match(/<meta name="robots" content="([^"]+)"/i)?.[1] || "";
     const noindex = /noindex/i.test(robotsMeta);
@@ -72,7 +79,7 @@ for (const { file, url } of localizedHtml) {
     if (!href) fail(`Hreflang URL is missing in ${path.relative(dist, file)}.`);
     const alternateUrl = new URL(href);
     if (alternateUrl.origin !== siteUrl) fail(`Hreflang points outside the production hostname in ${path.relative(dist, file)}.`);
-    const alternateFile = path.join(dist, alternateUrl.pathname.replace(/^\/+/, ""), "index.html");
+    const alternateFile = htmlFileForUrlPath(alternateUrl.pathname);
     if (!existsSync(alternateFile)) fail(`Hreflang points to a missing localized route: ${alternateUrl.pathname}.`);
   }}
 
@@ -158,11 +165,7 @@ for (const { file, url, noindex } of localizedHtml) {
     if (!href.startsWith("/") || href.startsWith("//")) continue;
     const pathname = decodeURIComponent(href.split(/[?#]/, 1)[0]);
     if (!pathname || pathname === "/") continue;
-    const target = pathname.endsWith("/")
-      ? path.join(dist, pathname.replace(/^\/+/, ""), "index.html")
-      : path.extname(pathname)
-        ? path.join(dist, pathname.replace(/^\/+/, ""))
-        : path.join(dist, pathname.replace(/^\/+/, ""), "index.html");
+    const target = path.extname(pathname) ? path.join(dist, pathname.replace(/^\/+/, "")) : htmlFileForUrlPath(pathname);
     if (!existsSync(target)) brokenInternalLinks.push({ source: path.relative(dist, file), href, target: path.relative(dist, target) });
   }
 }
