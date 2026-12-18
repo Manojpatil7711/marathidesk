@@ -1,2 +1,2 @@
 import { defineConfig } from "astro/config";
-export default defineConfig({ output: "static", site: process.env.PUBLIC_SITE_URL || undefined, build: { format: "directory" } });
+export default defineConfig({ output: "static", site: process.env.PUBLIC_SITE_URL || "https://marathidesk.pages.dev", build: { format: "directory" } });
