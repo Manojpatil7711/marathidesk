@@ -63,7 +63,7 @@ const actualSet = new Set(locs);
 const missing = expectedUrls.filter((url) => !actualSet.has(url));
 const unexpected = locs.filter((url) => !expectedSet.has(url));
 if (missing.length || unexpected.length) {
-  fail(`Sitemap does not match generated pages. Missing: ${missing.length}; unexpected: ${unexpected.length}.`);
+  fail(`Sitemap does not match generated pages. Missing: ${missing.length}; unexpected: ${unexpected.length}. Unexpected URLs: ${unexpected.slice(0, 10).join(", ")}.`);
 }
 
 for (const { file, url } of localizedHtml) {
