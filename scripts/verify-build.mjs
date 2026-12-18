@@ -13,7 +13,7 @@ if (!siteUrl) fail("PUBLIC_SITE_URL is missing; refusing to validate an empty si
 const collectHtml = (directory) =>
   readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
     const fullPath = path.join(directory, entry.name);
-    return entry.isDirectory() ? collectHtml(fullPath) : entry.isFile() && entry.name === "index.html" ? [fullPath] : [];
+    return entry.isDirectory() ? collectHtml(fullPath) : entry.isFile() && entry.name.endsWith(".html") ? [fullPath] : [];
   });
 
 const htmlFileForUrlPath = (pathname) => {
