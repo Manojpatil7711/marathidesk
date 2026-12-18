@@ -3,7 +3,7 @@ import type { APIRoute } from "astro";
 // Build the sitemap from routes that actually exist in the localized page tree.
 // Do not invent lastmod timestamps: Astro's static build does not expose each
 // source file's last Git modification time. Omit lastmod until it can be supplied truthfully.
-const siteUrl = import.meta.env.PUBLIC_SITE_URL?.replace(/\/$/, "");
+const siteUrl = (import.meta.env.PUBLIC_SITE_URL || "https://marathidesk.pages.dev").replace(/\/$/, "");
 const localeMeta = {
   mr: { hreflang: "mr-IN" },
   hi: { hreflang: "hi-IN" },
