@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && npm run verify:build",
+    "build": "astro build && node scripts/fix-locale-homepages.mjs && npm run verify:build",
     "preview": "astro preview",
     "verify:build": "node scripts/test-shree-dev-0714.mjs && node scripts/verify-build.mjs"
   },
