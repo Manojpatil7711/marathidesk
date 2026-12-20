@@ -19,21 +19,16 @@ const collectHtml = (directory) =>
 const htmlFileForUrlPath = (pathname) => {
   const clean = pathname.replace(/^\/+/, "");
   const localeHome = clean.match(/^(mr|hi|en)\/$/);
-  if (localeHome) return path.join(dist, localeHome[1] + ".html");
+  if (localeHome) return path.join(dist, localeHome[1], "index.html");
   return clean.endsWith("/") ? path.join(dist, clean, "index.html") : path.join(dist, clean + ".html");
 };
 
 const expectedUrls = [];
 const localizedHtml = [];
 for (const locale of ["mr", "hi", "en"]) {
-  const localeHomeFile = path.join(dist, `${locale}.html`);
-  if (!existsSync(localeHomeFile)) fail(`Missing locale homepage output: ${localeHomeFile}`);
-  const localeHomeHtml = readFileSync(localeHomeFile, "utf8");
-  const localeHomeRobots = localeHomeHtml.match(/<meta name="robots" content="([^"]+)"/i)?.[1] || "";
-  const localeHomeNoindex = /noindex/i.test(localeHomeRobots);
-  const localeHomeUrl = `${siteUrl}/${locale}/`;
-  if (!localeHomeNoindex) expectedUrls.push(localeHomeUrl);
-  localizedHtml.push({ file: localeHomeFile, url: localeHomeUrl, noindex: localeHomeNoindex });
+  const localeHomeFile = path.join(dist, locale, "index.html");
+  if (!existsSync(localeHomeFile)) fail(`Missing locale homepage directory output: ${localeHomeFile}`);
+  if (existsSync(path.join(dist, `${locale}.html`))) fail(`Locale homepage must be served from /${locale}/, not /${locale}.html.`);
 
   const localeDir = path.join(dist, locale);
   if (!existsSync(localeDir)) fail(`Missing locale output: ${locale}`);

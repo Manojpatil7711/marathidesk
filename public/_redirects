@@ -1,7 +1,7 @@
 / /mr/ 301
 /mr /mr/ 301
-/mr/ /mr.html 200
 /hi /hi/ 301
-/hi/ /hi.html 200
 /en /en/ 301
-/en/ /en.html 200
+/mr.html /mr/ 301
+/hi.html /hi/ 301
+/en.html /en/ 301
