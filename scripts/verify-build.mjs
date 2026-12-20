@@ -26,6 +26,15 @@ const htmlFileForUrlPath = (pathname) => {
 const expectedUrls = [];
 const localizedHtml = [];
 for (const locale of ["mr", "hi", "en"]) {
+  const localeHomeFile = path.join(dist, `${locale}.html`);
+  if (!existsSync(localeHomeFile)) fail(`Missing locale homepage output: ${localeHomeFile}`);
+  const localeHomeHtml = readFileSync(localeHomeFile, "utf8");
+  const localeHomeRobots = localeHomeHtml.match(/<meta name="robots" content="([^"]+)"/i)?.[1] || "";
+  const localeHomeNoindex = /noindex/i.test(localeHomeRobots);
+  const localeHomeUrl = `${siteUrl}/${locale}/`;
+  if (!localeHomeNoindex) expectedUrls.push(localeHomeUrl);
+  localizedHtml.push({ file: localeHomeFile, url: localeHomeUrl, noindex: localeHomeNoindex });
+
   const localeDir = path.join(dist, locale);
   if (!existsSync(localeDir)) fail(`Missing locale output: ${locale}`);
   for (const file of collectHtml(localeDir)) {
