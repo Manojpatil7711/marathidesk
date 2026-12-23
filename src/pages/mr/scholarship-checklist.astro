@@ -1,26 +1,39 @@
 ---
 import Base from "../../layouts/Base.astro";
 const items=[
-"विद्यार्थ्याचे नाव, जन्मतारीख व शैक्षणिक नोंदीतील तपशील जुळतात",
-"मागील परीक्षेची गुणपत्रिका / निकाल उपलब्ध आहे",
-"चालू प्रवेशाचा पुरावा / बोनाफाईड / फी पावती (योजनेनुसार)",
-"आधार तपशील अधिकृत पोर्टलवर अचूक आहेत (इथे क्रमांक लिहू नका)",
-"बँक खाते विद्यार्थ्याच्या नावाशी व DBT आवश्यकतांशी जुळते",
+"विद्यार्थ्याचे नाव व जन्मतारीख सर्व अधिकृत नोंदींशी जुळतात",
+"अधिकृत MahaDBT 2.0 पोर्टलवर योग्य शैक्षणिक वर्ष 2026-27 निवडले आहे",
+"Fresh किंवा Renewal पर्याय योग्य निवडला आहे",
+"आधार / ओळख तपशील पोर्टलवरील नोंदींशी जुळतात (या पानावर क्रमांक लिहू नका)",
+"महाराष्ट्र अधिवास / रहिवासी प्रमाणपत्र — योजनेत आवश्यक असल्यास",
 "उत्पन्न प्रमाणपत्र — योजनेत आवश्यक असल्यास",
-"जात प्रमाणपत्र / जात वैधता — योजनेत आवश्यक असल्यास",
-"महाराष्ट्र अधिवास / रहिवासी पुरावा — योजनेत आवश्यक असल्यास",
-"दिव्यांग प्रमाणपत्र — लागू असल्यास",
-"वसतिगृह / CAP / इतर विशेष पुरावे — योजनेनुसार",
-"संस्थेची मान्यता, अभ्यासक्रम व प्रवेश तपशील तपासले",
-"अधिकृत योजनेची अंतिम तारीख आणि चालू वर्षाची सूचना वाचली"
+"जात प्रमाणपत्र / जात वैधता / Non-Creamy Layer — लागू असल्यास",
+"मागील परीक्षेची गुणपत्रिका / निकाल उपलब्ध आहे",
+"चालू प्रवेशाचा पुरावा / Bonafide / फी पावती — योजनेनुसार",
+"CAP / CET तपशील किंवा प्रवेश पत्र — लागू असल्यास",
+"अभ्यासक्रम, वर्ष, महाविद्यालय व विद्यापीठाची माहिती तपासली",
+"विद्यार्थ्याच्या नावाचे बँक खाते व DBT-संबंधित तपशील तपासले",
+"वसतिगृह प्रमाणपत्र / Day Scholar माहिती — लागू असल्यास",
+"योजनेचा अधिकृत शासन निर्णय (GR), पात्रता आणि लाभ वाचले",
+"अपलोड करायच्या फाइल्स स्पष्ट, पूर्ण आणि पोर्टलने स्वीकारलेल्या स्वरूपात आहेत",
+"अर्ज सबमिट केल्यानंतर Application ID / पावती सुरक्षित ठेवण्याची तयारी आहे"
 ];
 ---
-<Base lang="mr" title="शिष्यवृत्ती कागदपत्र तपासणी सूची | MarathiDesk" description="MahaDBT शिष्यवृत्ती अर्जापूर्वी सामान्य कागदपत्रांची तपासणी यादी. योजनेनुसार अटी बदलतात.">
-<section class="studio"><div class="shell"><p class="eyebrow" style="color:#66559b">विद्यार्थी कागदपत्र तपासणी</p><h1 style="font-size:34px;color:#151d32;margin:12px 0">शिष्यवृत्ती कागदपत्र तपासणी सूची</h1><p class="muted">अर्ज करण्यापूर्वी खालील बाबी तपासा. ही सामान्य यादी आहे; प्रत्येक योजनेची अधिकृत कागदपत्र यादी वेगळी असू शकते.</p>
-<div class="usage-panel"><strong>कसे वापरायचे?</strong><ol><li>तुमच्या योजनेच्या अधिकृत सूचनेशी ही यादी जुळवा.</li><li>तयार असलेल्या बाबींना टिक करा.</li><li>नसलेली कागदपत्रे संबंधित संस्था / सक्षम कार्यालयाकडून मिळवा.</li><li>अर्ज फक्त अधिकृत पोर्टलवर करा.</li></ol></div>
-<div class="studio-card" style="margin-top:18px"><div class="tool-row"><strong>तपासणी यादी</strong><button class="tool-btn" type="button" id="check-reset">सर्व टिक काढा</button></div><div id="scholarship-list" style="display:grid;gap:13px;margin-top:18px">{items.map((item,i)=><label style="display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid #e4e8f1;border-radius:11px;font-size:14px;line-height:1.6"><input type="checkbox" style="width:18px;height:18px;flex-shrink:0;margin-top:2px" /><span>{item}</span></label>)}</div><p id="check-progress" class="count" style="margin-top:16px">0 / {items.length} पूर्ण</p></div>
-<div class="actions"><a class="btn primary" href="https://mahadbt2.maharashtra.gov.in/" target="_blank" rel="noopener noreferrer">महाडीबीटी २.० अधिकृत संकेतस्थळ ↗</a><a class="btn secondary" style="background:#182033" href="/mr/education">शिक्षण विभाग</a></div>
-<div class="disclaimer-panel"><strong>अस्वीकरण:</strong> ही सरकारी कागदपत्र यादी नाही आणि पात्रता तपासणी / मंजुरीची हमी देत नाही. कागदपत्रे योजना, प्रवर्ग, अभ्यासक्रम, शैक्षणिक वर्ष व वैयक्तिक परिस्थितीनुसार बदलतात. आधार क्रमांक, बँक खाते क्रमांक, पासवर्ड किंवा OTP या पानावर टाकू नका. टिक केलेली माहिती या पानावर सेव्ह होत नाही; पान refresh केल्यास reset होईल.</div>
+<Base lang="mr" title="महाडीबीटी 2.0 2026-27 कागदपत्र सूची | MarathiDesk" description="महाडीबीटी 2.0 शिष्यवृत्ती अर्जापूर्वी अधिवास, उत्पन्न, जात, प्रवेश, गुणपत्रिका व बँक तपशील तपासा. योजनेनुसार अंतिम यादी अधिकृत पोर्टलवर पडताळा.">
+<section class="studio"><div class="shell">
+<p class="eyebrow" style="color:#66559b">MahaDBT 2.0 · शैक्षणिक वर्ष 2026-27</p>
+<h1 style="font-size:34px;color:#151d32;margin:12px 0">महाडीबीटी शिष्यवृत्ती कागदपत्र तपासणी सूची</h1>
+<p class="muted">नवीन अर्ज किंवा नूतनीकरण सुरू करण्यापूर्वी खालील तयारी तपासा. ही सर्व योजनांसाठी बंधनकारक अधिकृत यादी नाही; प्रत्येक योजनेचे निकष आणि कागदपत्रे वेगळी असू शकतात.</p>
+<div class="callout"><strong>योग्य पोर्टल निवडा:</strong> 2026-27 साठी Fresh आणि Renewal अर्ज MahaDBT 2.0 वरूनच करायचे आहेत. अधिकृत सूचना बदलू शकतात, त्यामुळे अर्ज सुरू करण्यापूर्वी पोर्टलवरील ताजी माहिती वाचा. <a href="https://mahadbt2.maharashtra.gov.in/" target="_blank" rel="noopener noreferrer">MahaDBT 2.0 उघडा ↗</a></div>
+<div class="usage-panel"><strong>कसे वापरायचे?</strong><ol><li>तुमच्या योजनेचे अधिकृत पात्रता निकष आणि GR वाचा.</li><li>खालील सामान्य तयारीची यादी तपासा.</li><li>लागू नसलेल्या कागदपत्रांबाबत संस्थेकडून किंवा अधिकृत पोर्टलवर खात्री करा.</li><li>अर्ज फक्त अधिकृत पोर्टलवर सबमिट करा आणि Application ID जतन करा.</li></ol></div>
+<div class="studio-card" style="margin-top:18px"><div class="tool-row"><strong>अर्जापूर्वी तपासणी</strong><button class="tool-btn" type="button" id="check-reset">सर्व टिक काढा</button></div>
+<div id="scholarship-list" style="display:grid;gap:13px;margin-top:18px">{items.map((item,i)=><label style="display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid #e4e8f1;border-radius:11px;font-size:14px;line-height:1.6"><input type="checkbox" style="width:18px;height:18px;flex-shrink:0;margin-top:2px" /><span>{item}</span></label>)}</div>
+<p id="check-progress" class="count" style="margin-top:16px">0 / {items.length} पूर्ण</p>
+</div>
+<section class="usage-panel" style="margin-top:18px"><h2>अर्जापूर्वी लक्षात ठेवा</h2><ul><li>Fresh आणि Renewal साठी योग्य पर्याय निवडा.</li><li>नाव, जन्मतारीख, प्रवर्ग, उत्पन्न आणि प्रवेश तपशील प्रमाणपत्रांशी जुळवा.</li><li>योजनेनुसार मागितलेलीच कागदपत्रे अपलोड करा; दुसऱ्या योजनेची यादी तशीच लागू समजू नका.</li><li>अर्ज सबमिट झाला म्हणजे शिष्यवृत्ती मंजूर झाली असे नाही. पुढील पडताळणी आणि स्थिती पोर्टलवर तपासा.</li></ul></section>
+<div class="actions"><a class="btn primary" href="https://mahadbt2.maharashtra.gov.in/" target="_blank" rel="noopener noreferrer">MahaDBT 2.0 अधिकृत पोर्टल ↗</a><a class="btn secondary" style="background:#182033" href="/mr/education">शिक्षण व विद्यार्थी सेवा</a></div>
+<div class="disclaimer-panel"><strong>गोपनीयता सूचना:</strong> आधार क्रमांक, बँक खाते क्रमांक, पासवर्ड किंवा OTP या पानावर टाकू नका. ही तपासणी यादी ब्राउझरमध्येच दिसते; तुमचे टिक केलेले पर्याय सेव्ह केले जात नाहीत. पान refresh केल्यास यादी पुन्हा रिकामी होईल. पात्रता, कागदपत्रे आणि अंतिम तारीख यासाठी अधिकृत पोर्टलवरील सूचना अंतिम आहेत.</div>
+<p class="updated">माहिती तपासलेली तारीख: 23 डिसेंबर 2026.</p>
 </div></section>
 <script>
 const root=document.querySelector("#scholarship-list");
