@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 ---
-<Base lang="mr" title="संख्या मराठी अक्षरांत | MarathiDesk" description="1 ते 99,99,99,99,99,99,999 पर्यंत संख्या मराठी शब्दांत बदला. लाख कोटी, हजार कोटी, कोटी आणि रुपये-पैसे रक्कम अक्षरात लिहा. मोफत मोबाइल साधन.">
+<Base lang="mr" title="Number to Words Marathi – संख्या व रुपये अक्षरांत | MarathiDesk" description="Number to words Marathi converter: अंक मराठी शब्दांत बदला. रुपये-पैसे, लाख, कोटी आणि मोठ्या रकमा अक्षरांत लिहा; भारतीय पद्धतीत संख्या कॉपी करा.">
 <section class="hero"><div class="shell"><span class="eyebrow">संख्या मराठी शब्दांत रूपांतर</span><h1>संख्या मराठी अक्षरात लिहा</h1><p>अंक टाका आणि संख्या मराठी शब्दांत मिळवा. अर्ज, पावती, रक्कम आणि लेखी नोंदींसाठी उपयोगी.</p><div class="actions"><a class="btn primary" href="#converter">रूपांतर सुरू करा ↓</a><a class="btn secondary" href="/mr/tools">सर्व साधने</a></div></div></section>
 <section class="section" id="converter"><div class="shell" style="max-width:850px"><div class="usage-panel"><strong>कसे वापरायचे?</strong><ol><li>इंग्रजी किंवा मराठी अंक टाइप करा.</li><li>साधी संख्या किंवा रुपये-पैसे हा प्रकार निवडा.</li><li>मराठी शब्द लगेच दिसतील. Copy करून अर्जात वापरा.</li></ol></div>
 <div class="studio-card"><label for="number-input" class="field-label">संख्या / रक्कम</label><input id="number-input" inputmode="decimal" autocomplete="off" value="125000" placeholder="उदा. 125000 किंवा १,२५,०००"/><div class="field-row"><label for="number-mode" class="field-label">रूपांतर प्रकार</label><select id="number-mode"><option value="number">साधी संख्या</option><option value="currency">रुपये आणि पैसे</option></select></div><div class="result-box"><span class="result-label">मराठी अक्षरी रूप</span><p id="words-output" aria-live="polite">एक लाख पंचवीस हजार</p><span class="result-label">भारतीय पद्धतीतील संख्या</span><p id="formatted-output">१,२५,०००</p></div><div class="tool-row"><button id="copy-words" class="tool-btn dark" type="button">शब्द कॉपी करा</button><button id="copy-number" class="tool-btn" type="button">अंक कॉपी करा</button><span id="copy-status" class="count" aria-live="polite"></span></div></div>
@@ -25,4 +25,6 @@ input.addEventListener("input",update);mode.addEventListener("change",update);
 async function copy(text){try{await navigator.clipboard.writeText(text);status.textContent="कॉपी झाले.";}catch{status.textContent="कॉपी झाले नाही; मजकूर निवडून कॉपी करा.";}}
 document.querySelector("#copy-words").addEventListener("click",()=>copy(output.textContent));document.querySelector("#copy-number").addEventListener("click",()=>copy(formatted.textContent));update();
 </script>
+
+<section class="section"><div class="shell"><div class="usage-panel"><strong>संबंधित MarathiDesk साधने</strong><ul><li><a href="/mr/text-tools">मराठी Text Cleaner व Number Tools</a></li><li><a href="/mr/typing">मराठी टायपिंग ऑनलाइन</a></li></ul><p><a href="/mr/tools">सर्व मराठी डिजिटल साधने पहा →</a></p></div></div></section>
 </Base>
