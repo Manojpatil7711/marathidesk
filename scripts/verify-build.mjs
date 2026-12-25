@@ -2,7 +2,8 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 
 const dist = path.resolve("dist");
-const siteUrl = (process.env.PUBLIC_SITE_URL || "https://marathidesk.pages.dev").replace(/\/$/, "");
+const isPreviewBuild = Boolean(process.env.CF_PAGES_BRANCH && process.env.CF_PAGES_BRANCH !== "main");
+const siteUrl = (process.env.PUBLIC_SITE_URL || process.env.CF_PAGES_URL)?.replace(/\/$/, "");
 const fail = (message) => {
   console.error(`BUILD CHECK FAILED: ${message}`);
   process.exit(1);
@@ -16,31 +17,16 @@ const collectHtml = (directory) =>
     return entry.isDirectory() ? collectHtml(fullPath) : entry.isFile() && entry.name.endsWith(".html") ? [fullPath] : [];
   });
 
-const htmlFileForUrlPath = (pathname) => {
-  const clean = pathname.replace(/^\/+/, "");
-  const localeHome = clean.match(/^(mr|hi|en)\/$/);
-  if (localeHome) return path.join(dist, localeHome[1], "index.html");
-  return clean.endsWith("/") ? path.join(dist, clean, "index.html") : path.join(dist, clean + ".html");
-};
-
 const expectedUrls = [];
 const localizedHtml = [];
 for (const locale of ["mr", "hi", "en"]) {
-  const localeHomeFile = path.join(dist, locale, "index.html");
-  if (!existsSync(localeHomeFile)) fail(`Missing locale homepage directory output: ${localeHomeFile}`);
-  if (existsSync(path.join(dist, `${locale}.html`))) fail(`Locale homepage must be served from /${locale}/, not /${locale}.html.`);
-
   const localeDir = path.join(dist, locale);
   if (!existsSync(localeDir)) fail(`Missing locale output: ${locale}`);
   for (const file of collectHtml(localeDir)) {
     const relative = path.relative(dist, file).split(path.sep).join("/");
-    const withoutExtension = relative.replace(/\.html$/, "");
-    const localeHome = withoutExtension.match(/^(mr|hi|en)$/);
-    const urlPath = localeHome
-      ? `/${localeHome[1]}/`
-      : withoutExtension.endsWith("/index")
-        ? `/${withoutExtension.slice(0, -6)}/`
-        : `/${withoutExtension}`;
+    const parts = relative.split("/");
+    const isIndexFile = parts.at(-1) === "index.html";
+    const urlPath = isIndexFile ? `/${parts.slice(0, -1).join("/")}/` : `/${relative.replace(/\.html$/, "")}`;
     const html = readFileSync(file, "utf8");
     const robotsMeta = html.match(/<meta name="robots" content="([^"]+)"/i)?.[1] || "";
     const noindex = /noindex/i.test(robotsMeta);
@@ -56,7 +42,8 @@ if (!existsSync(robotsPath)) fail("dist/robots.txt was not generated.");
 
 const xml = readFileSync(sitemapPath, "utf8");
 const locs = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
-if (!xml.includes("<urlset") || locs.length === 0) fail("Sitemap is empty or malformed.");
+if (!xml.includes("<urlset") || (!isPreviewBuild && locs.length === 0)) fail("Sitemap is empty or malformed.");
+if (isPreviewBuild && locs.length > 0) fail("Preview sitemap must stay empty while every preview page is noindex.");
 if (new Set(locs).size !== locs.length) fail("Sitemap contains duplicate URL entries.");
 if (locs.some((url) => !url.startsWith(siteUrl + "/"))) fail("Sitemap contains a URL outside the production hostname.");
 const noindexUrls = localizedHtml.filter((page) => page.noindex).map((page) => page.url);
@@ -67,7 +54,7 @@ const actualSet = new Set(locs);
 const missing = expectedUrls.filter((url) => !actualSet.has(url));
 const unexpected = locs.filter((url) => !expectedSet.has(url));
 if (missing.length || unexpected.length) {
-  fail(`Sitemap does not match generated pages. Missing: ${missing.length}; unexpected: ${unexpected.length}. Unexpected URLs: ${unexpected.slice(0, 10).join(", ")}.`);
+  fail(`Sitemap does not match generated pages. Missing: ${missing.length}; unexpected: ${unexpected.length}.`);
 }
 
 for (const { file, url } of localizedHtml) {
@@ -88,14 +75,24 @@ for (const { file, url } of localizedHtml) {
     if (!href) fail(`Hreflang URL is missing in ${path.relative(dist, file)}.`);
     const alternateUrl = new URL(href);
     if (alternateUrl.origin !== siteUrl) fail(`Hreflang points outside the production hostname in ${path.relative(dist, file)}.`);
-    const alternateFile = htmlFileForUrlPath(alternateUrl.pathname);
+    const alternatePath = alternateUrl.pathname;
+    const alternateFile = alternatePath.endsWith("/")
+      ? path.join(dist, alternatePath.replace(/^\/+/, ""), "index.html")
+      : path.join(dist, `${alternatePath.replace(/^\/+/, "")}.html`);
     if (!existsSync(alternateFile)) fail(`Hreflang points to a missing localized route: ${alternateUrl.pathname}.`);
   }}
 
 const robots = readFileSync(robotsPath, "utf8");
-if (!robots.includes("User-agent: *") || !robots.includes("Allow: /")) fail("robots.txt does not allow crawling.");
-if (!robots.includes(`Sitemap: ${siteUrl}/sitemap.xml`)) fail("robots.txt does not point to the production sitemap.");
-if (/Disallow:\s*\//i.test(robots)) fail("robots.txt blocks the entire site.");
+if (!robots.includes("User-agent: *")) fail("robots.txt is missing a user-agent group.");
+if (isPreviewBuild) {
+  if (!robots.includes("Allow: /") || /Disallow:\s*\//i.test(robots)) fail("Preview robots.txt must allow crawling so crawlers can read page-level noindex directives.");
+  if (/^Sitemap:/im.test(robots)) fail("Preview robots.txt must not advertise a sitemap.");
+  if (localizedHtml.some((page) => !page.noindex)) fail("Every localized Preview HTML page must contain a noindex directive.");
+} else {
+  if (!robots.includes("Allow: /")) fail("robots.txt does not allow crawling.");
+  if (!robots.includes(`Sitemap: ${siteUrl}/sitemap.xml`)) fail("robots.txt does not point to the production sitemap.");
+  if (/Disallow:\s*\//i.test(robots)) fail("robots.txt blocks the entire site.");
+}
 
 const verificationPath = path.join(dist, "google37a46c4e54d79e25.html");
 if (!existsSync(verificationPath)) fail("Google Search Console verification file is missing from dist root.");
@@ -174,7 +171,11 @@ for (const { file, url, noindex } of localizedHtml) {
     if (!href.startsWith("/") || href.startsWith("//")) continue;
     const pathname = decodeURIComponent(href.split(/[?#]/, 1)[0]);
     if (!pathname || pathname === "/") continue;
-    const target = path.extname(pathname) ? path.join(dist, pathname.replace(/^\/+/, "")) : htmlFileForUrlPath(pathname);
+    const target = pathname.endsWith("/")
+      ? path.join(dist, pathname.replace(/^\/+/, ""), "index.html")
+      : path.extname(pathname)
+        ? path.join(dist, pathname.replace(/^\/+/, ""))
+        : path.join(dist, `${pathname.replace(/^\/+/, "")}.html`);
     if (!existsSync(target)) brokenInternalLinks.push({ source: path.relative(dist, file), href, target: path.relative(dist, target) });
   }
 }

@@ -1,6 +1,7 @@
 ---
-const { title = "MarathiDesk", description = "Marathi, Hindi and English typing and useful digital tools.", lang = "mr", noIndex = false } = Astro.props;
-const siteUrl = (import.meta.env.PUBLIC_SITE_URL || "https://marathidesk.pages.dev").replace(/\/$/, "");
+const isPreviewBuild = Boolean(process.env.CF_PAGES_BRANCH && process.env.CF_PAGES_BRANCH !== "main");
+const { title = "MarathiDesk", description = "Marathi, Hindi and English typing and useful digital tools.", lang = "mr", noIndex = isPreviewBuild || !import.meta.env.PUBLIC_SITE_URL } = Astro.props;
+const siteUrl = (isPreviewBuild ? process.env.CF_PAGES_URL : (import.meta.env.PUBLIC_SITE_URL || process.env.CF_PAGES_URL))?.replace(/\/$/, "");
 const normalizedPath = Astro.url.pathname.replace(/\.html$/, "").replace(/\/+$/, "") || "/";
 const routeSuffix = normalizedPath.replace(/^\/(mr|hi|en)(?=\/|$)/, "") || "/";
 const locales = [{ code: "mr", tag: "mr-IN" }, { code: "hi", tag: "hi-IN" }, { code: "en", tag: "en-IN" }];
@@ -9,7 +10,7 @@ const routeSet = new Set(pageFiles.map((file) => file.replace("../pages", "").re
 const routeForLocale = (code) => "/" + code + (routeSuffix === "/" ? "/" : routeSuffix);
 const hasLocalizedRoute = (code) => routeSet.has(routeForLocale(code));
 const localizedPath = (code) => hasLocalizedRoute(code) ? routeForLocale(code) : "/" + code + "/";
-const canonical = siteUrl ? new URL(localizedPath(lang), siteUrl).toString() : undefined;
+const canonical = siteUrl ? new URL(routeForLocale(lang), siteUrl).toString() : undefined;
 ---
 <!doctype html>
 <html lang={lang}>
