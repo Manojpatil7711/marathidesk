@@ -85,7 +85,9 @@ for (const { file, url } of localizedHtml) {
 const robots = readFileSync(robotsPath, "utf8");
 if (!robots.includes("User-agent: *")) fail("robots.txt is missing a user-agent group.");
 if (isPreviewBuild) {
-  if (!/Disallow:\s*\//i.test(robots)) fail("Preview robots.txt must block crawling.");
+  if (!robots.includes("Allow: /") || /Disallow:\s*\//i.test(robots)) fail("Preview robots.txt must allow crawling so crawlers can read page-level noindex directives.");
+  if (/^Sitemap:/im.test(robots)) fail("Preview robots.txt must not advertise a sitemap.");
+  if (localizedHtml.some((page) => !page.noindex)) fail("Every localized Preview HTML page must contain a noindex directive.");
 } else {
   if (!robots.includes("Allow: /")) fail("robots.txt does not allow crawling.");
   if (!robots.includes(`Sitemap: ${siteUrl}/sitemap.xml`)) fail("robots.txt does not point to the production sitemap.");
