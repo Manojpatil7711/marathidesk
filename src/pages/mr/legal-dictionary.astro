@@ -32,4 +32,6 @@ import Base from "../../layouts/Base.astro";
 <script>
 const input=document.querySelector("#dictionary-search"),list=document.querySelector("#dictionary-list"),count=document.querySelector("#dictionary-count");const terms=[...list.querySelectorAll(".term")];input.addEventListener("input",()=>{const q=input.value.trim().toLocaleLowerCase("mr");let n=0;terms.forEach(term=>{const match=term.textContent.toLocaleLowerCase("mr").includes(q)||term.dataset.search.includes(q);term.hidden=!match;if(match)n++;});count.textContent=n+" संज्ञा सापडल्या.";});
 </script>
+
+<section class="section"><div class="shell"><div class="usage-panel"><strong>संबंधित MarathiDesk मार्गदर्शक व साधने</strong><ul><li><a href="/mr/criminal-laws">BNS, BNSS व BSA संदर्भ</a></li><li><a href="/mr/revenue">महसूल व जमीन अभिलेख</a></li><li><a href="/mr/rti">माहिती अधिकार अर्ज</a></li></ul><p><a href="/mr/tools">सर्व साधने पहा →</a></p></div></div></section>
 </Base>

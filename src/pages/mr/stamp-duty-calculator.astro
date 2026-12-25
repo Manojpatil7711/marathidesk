@@ -73,4 +73,6 @@ $("stamp-calculate").addEventListener("click",calculate);
 ["stamp-agreement","stamp-asr","stamp-surcharge","stamp-area","stamp-property","stamp-buyer"].forEach(id=>$(id).addEventListener("input",()=>{if(!$("stamp-results").hidden)calculate();}));
 $("stamp-copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(summary);$("stamp-copy-status").textContent=copiedMessage; }catch{$("stamp-copy-status").textContent=copyFailedMessage;}});
 </script>
+
+<section class="section"><div class="shell"><div class="usage-panel"><strong>संबंधित MarathiDesk साधने</strong><ul><li><a href="/mr/property-purchase-checklist">मालमत्ता खरेदी कागदपत्र तपासणी</a></li><li><a href="/mr/land-record-area-reader">७/१२ क्षेत्रफळ वाचक</a></li></ul><p><a href="/mr/tools">सर्व साधने पहा →</a></p></div></div></section>
 </Base>

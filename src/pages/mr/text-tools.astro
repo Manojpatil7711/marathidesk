@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 ---
-<Base lang="mr" title="मराठी Text Tools: Cleaner & Word Counter | MarathiDesk" description="मराठी मजकूर स्वच्छ करा, शब्द-अक्षरे मोजा, रिकाम्या ओळी व डुप्लिकेट ओळी काढा आणि इंग्रजी अंक मराठी अंकांत बदला. मजकूर ब्राउझरमध्येच प्रक्रिया होतो.">
+<Base lang="mr" title="Marathi Text Tools – मराठी Text Cleaner & Word Counter | MarathiDesk" description="मराठी Text Tools वापरून मजकूर स्वच्छ करा, शब्द व अक्षरे मोजा, duplicate lines आणि extra spaces काढा, ओळी sort करा आणि मराठी-इंग्रजी अंक बदला.">
 <section class="hero"><div class="shell"><span class="eyebrow">MARATHI TEXT UTILITIES</span><h1>मराठी मजकूर टूल्स</h1><p>सरकारी अर्ज, पत्र, नोट्स आणि कॉपी केलेला मजकूर स्वच्छ करा. शब्द-अक्षरे मोजा आणि अंकांचे रूपांतर करा.</p><div class="actions"><a class="btn primary" href="#text-workspace">टूल्स वापरा ↓</a><a class="btn secondary" href="/mr/typing">टायपिंग स्टुडिओ</a></div></div></section>
 <section class="section" id="text-workspace"><div class="shell"><div class="usage-panel"><strong>वापरण्याची पद्धत</strong><ol><li>मजकूर बॉक्समध्ये मजकूर टाइप करा किंवा पेस्ट करा.</li><li>खालील टूल निवडा — स्वच्छता, मोजणी किंवा अंक रूपांतरण.</li><li>निकाल तपासा आणि कॉपी करा. मूळ मजकूर बदलण्यापूर्वी स्वतःची प्रत ठेवा.</li></ol></div>
 <div class="studio-card"><label for="text-input" class="field-label">तुमचा मराठी / हिंदी / इंग्रजी मजकूर</label><textarea id="text-input" class="editor" placeholder="इथे मजकूर टाइप करा किंवा पेस्ट करा…"></textarea><div class="stats" aria-live="polite"><span>शब्द <strong id="word-count">0</strong></span><span>अक्षरे <strong id="char-count">0</strong></span><span>स्पेसशिवाय <strong id="char-no-space">0</strong></span><span>ओळी <strong id="line-count">0</strong></span></div>
@@ -21,4 +21,6 @@ document.querySelector("#copy-text").addEventListener("click",async()=>{try{awai
 document.querySelector("#download-text").addEventListener("click",()=>{const blob=new Blob([input.value],{type:"text/plain;charset=utf-8"});const a=document.createElement("a");const url=URL.createObjectURL(blob);a.href=url;a.download="marathidesk-text.txt";a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);status.textContent="TXT डाउनलोड सुरू झाले.";});
 document.querySelector("#undo-text").addEventListener("click",()=>{if(!history.length){status.textContent="मागील मजकूर उपलब्ध नाही.";return;}input.value=history.pop();updateStats();status.textContent="मागील मजकूर परत आणला."});document.querySelector("#reset-text").addEventListener("click",()=>{history.push(input.value);input.value="";updateStats();status.textContent="मजकूर साफ केला."});updateStats();
 </script>
+
+<section class="section"><div class="shell"><div class="usage-panel"><strong>संबंधित MarathiDesk साधने</strong><ul><li><a href="/mr/typing">मराठी टायपिंग ऑनलाइन</a></li><li><a href="/mr/number-to-words">Number to Words Marathi</a></li></ul><p><a href="/mr/tools">सर्व मराठी डिजिटल साधने पहा →</a></p></div></div></section>
 </Base>
