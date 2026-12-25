@@ -7,7 +7,9 @@ on:
 env:
   PUBLIC_SITE_URL: ${{ github.event_name == 'push' && 'https://marathidesk.pages.dev' || '' }}
   CF_PAGES_BRANCH: ${{ github.event_name == 'pull_request' && 'preview' || 'main' }}
-  CF_PAGES_URL: ${{ github.event_name == 'pull_request' && 'https://preview-marathidesk.pages.dev' || '' }}
+  # Reserved .invalid origin used only by GitHub Actions preview validation.
+  # Real Cloudflare Pages builds supply their actual CF_PAGES_URL automatically.
+  CF_PAGES_URL: ${{ github.event_name == 'pull_request' && 'https://preview.invalid' || '' }}
 jobs:
   build:
     runs-on: ubuntu-latest
