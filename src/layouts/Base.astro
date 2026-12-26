@@ -3,10 +3,8 @@ const isPreviewBuild = Boolean(process.env.CF_PAGES_BRANCH && process.env.CF_PAG
 const { title = "MarathiDesk", description = "Marathi, Hindi and English typing and useful digital tools.", lang = "mr", noIndex = isPreviewBuild || !import.meta.env.PUBLIC_SITE_URL } = Astro.props;
 const siteUrl = (isPreviewBuild ? process.env.CF_PAGES_URL : (import.meta.env.PUBLIC_SITE_URL || process.env.CF_PAGES_URL))?.replace(/\/$/, "");
 const normalizedPath = Astro.url.pathname.replace(/\.html$/, "").replace(/\/+$/, "") || "/";
-const isNonContentPage = /(?:^|\/)(?:privacy|terms|disclaimer|about|contact|editorial-policy|sources|correction-policy)$/.test(normalizedPath);
-const adsenseReviewMode = import.meta.env.PUBLIC_ADSENSE_REVIEW_MODE === "true";
-const showAdsense = !isPreviewBuild && !isNonContentPage;
-const showThirdPartyAds = !isPreviewBuild && !isNonContentPage && !adsenseReviewMode;
+const showAdsense = !isPreviewBuild;
+const showThirdPartyAds = !isPreviewBuild;
 const routeSuffix = normalizedPath.replace(/^\/(mr|hi|en)(?=\/|$)/, "") || "/";
 const locales = [{ code: "mr", tag: "mr-IN" }, { code: "hi", tag: "hi-IN" }, { code: "en", tag: "en-IN" }];
 const pageFiles = Object.keys(import.meta.glob("../pages/**/*.astro"));
