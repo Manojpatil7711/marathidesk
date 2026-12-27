@@ -85,9 +85,9 @@ for (const filename of farmerFormFiles) {
   }
   const keys = [...source.matchAll(/key:"([^"]+)"/g)].map((match) => match[1]);
   if (!keys.length || new Set(keys).size !== keys.length) fail("Farmer application has missing or duplicate field keys: " + filename);
-  const templateMatch = source.match(/const template="([\\s\\S]*?)";/);
+  const templateMatch = source.match(/const template="([\s\S]*?)";/);
   if (!templateMatch) fail("Farmer application template could not be validated: " + filename);
-  const placeholders = [...templateMatch[1].matchAll(/\\{\\{([^{}]+)\\}\\}/g)].map((match) => match[1]);
+  const placeholders = [...templateMatch[1].matchAll(/\{\{([^{}]+)\}\}/g)].map((match) => match[1]);
   const unknown = [...new Set(placeholders.filter((key) => !keys.includes(key)))];
   const unused = [...new Set(keys.filter((key) => !placeholders.includes(key)))];
   if (unknown.length || unused.length) fail("Farmer application field/template mismatch in " + filename + ". Unknown: " + unknown.join(", ") + "; unused: " + unused.join(", "));
