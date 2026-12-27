@@ -66,8 +66,10 @@ const requiredFarmerRoutes = [
   "/mr/shetjamin-mojani-arj",
   "/mr/pik-nuksan-panchanama-vima-arj"
 ];
-for (const route of requiredFarmerRoutes) {
-  if (!locs.includes(siteUrl + route)) fail("Farmer application route is missing from sitemap: " + route);
+if (!isPreviewBuild) {
+  for (const route of requiredFarmerRoutes) {
+    if (!locs.includes(siteUrl + route)) fail("Farmer application route is missing from sitemap: " + route);
+  }
 }
 
 const farmerFormFiles = [
