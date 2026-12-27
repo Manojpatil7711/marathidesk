@@ -4,7 +4,7 @@ import type { APIRoute } from "astro";
 // Do not invent lastmod timestamps: Astro's static build does not expose each
 // source file's last Git modification time. Omit lastmod until it can be supplied truthfully.
 const isPreviewBuild = Boolean(process.env.CF_PAGES_BRANCH && process.env.CF_PAGES_BRANCH !== "main");
-const siteUrl = isPreviewBuild ? "" : import.meta.env.PUBLIC_SITE_URL?.replace(/\/$/, "");
+const siteUrl = isPreviewBuild ? "" : (import.meta.env.PUBLIC_SITE_URL || "https://marathidesk.pages.dev").replace(/\/+$/, "");
 const localeMeta = {
   mr: { hreflang: "mr-IN" },
   hi: { hreflang: "hi-IN" },

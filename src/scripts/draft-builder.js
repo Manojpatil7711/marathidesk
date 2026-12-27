@@ -30,6 +30,8 @@ function initDraftBuilder(){
   const validate=()=>{
    const empty=missing();
    if(empty.length){empty[0].focus();alert(msg.required);return false;}
+   const invalid=inputs.find(input=>!input.checkValidity());
+   if(invalid){invalid.focus();invalid.reportValidity();return false;}
    return true;
   };
   inputs.forEach(input=>input.addEventListener(input.tagName==="SELECT"?"change":"input",render));
@@ -75,8 +77,23 @@ function initDraftBuilder(){
   copyButton.addEventListener("click",async()=>{
    if(!validate())return;
    render();
-   try{await navigator.clipboard.writeText(output.textContent);copyButton.textContent=msg.copyDone;}
-   catch{alert(msg.copyFail);}
+   try{
+    if(navigator.clipboard?.writeText) await navigator.clipboard.writeText(output.textContent);
+    else throw new Error("Clipboard API unavailable");
+    copyButton.textContent=msg.copyDone;
+   }catch{
+    try{
+     const range=document.createRange();
+     range.selectNodeContents(output);
+     const selection=window.getSelection();
+     selection?.removeAllRanges();
+     selection?.addRange(range);
+     const copied=document.execCommand("copy");
+     selection?.removeAllRanges();
+     if(!copied)throw new Error("Legacy copy failed");
+     copyButton.textContent=msg.copyDone;
+    }catch{alert(msg.copyFail);}
+   }
   });
   render();
  });

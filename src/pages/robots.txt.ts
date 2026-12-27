@@ -1,7 +1,7 @@
 import type { APIRoute } from "astro";
 
 const isPreviewBuild = Boolean(process.env.CF_PAGES_BRANCH && process.env.CF_PAGES_BRANCH !== "main");
-const siteUrl = isPreviewBuild ? "" : import.meta.env.PUBLIC_SITE_URL?.replace(/\/$/, "");
+const siteUrl = isPreviewBuild ? "" : (import.meta.env.PUBLIC_SITE_URL || "https://marathidesk.pages.dev").replace(/\/+$/, "");
 
 export const GET: APIRoute = () => {
   // Preview pages must remain crawlable so search engines can read their noindex meta tag.

@@ -3,7 +3,7 @@ import path from "node:path";
 
 const dist = path.resolve("dist");
 const isPreviewBuild = Boolean(process.env.CF_PAGES_BRANCH && process.env.CF_PAGES_BRANCH !== "main");
-const siteUrl = (process.env.PUBLIC_SITE_URL || process.env.CF_PAGES_URL)?.replace(/\/$/, "");
+const siteUrl = (process.env.PUBLIC_SITE_URL || (isPreviewBuild ? process.env.CF_PAGES_URL : "https://marathidesk.pages.dev"))?.replace(/\/+$/, "");
 const fail = (message) => {
   console.error(`BUILD CHECK FAILED: ${message}`);
   process.exit(1);
@@ -55,6 +55,44 @@ const missing = expectedUrls.filter((url) => !actualSet.has(url));
 const unexpected = locs.filter((url) => !expectedSet.has(url));
 if (missing.length || unexpected.length) {
   fail(`Sitemap does not match generated pages. Missing: ${missing.length}; unexpected: ${unexpected.length}.`);
+}
+
+const requiredFarmerRoutes = [
+  "/mr/krushi-arj",
+  "/mr/shetrasta-magni-arj-tahsildar",
+  "/mr/sahamatipatra-consent-letter-marathi",
+  "/mr/grampanchayat-namuna-8-utara-arj",
+  "/mr/e-pik-pahani-durusti-arj",
+  "/mr/shetjamin-mojani-arj",
+  "/mr/pik-nuksan-panchanama-vima-arj"
+];
+if (!isPreviewBuild) {
+  for (const route of requiredFarmerRoutes) {
+    if (!locs.includes(siteUrl + route)) fail("Farmer application route is missing from sitemap: " + route);
+  }
+}
+
+const farmerFormFiles = [
+  "shetrasta-magni-arj-tahsildar.astro",
+  "sahamatipatra-consent-letter-marathi.astro",
+  "grampanchayat-namuna-8-utara-arj.astro",
+  "e-pik-pahani-durusti-arj.astro",
+  "shetjamin-mojani-arj.astro",
+  "pik-nuksan-panchanama-vima-arj.astro"
+];
+for (const filename of farmerFormFiles) {
+  const source = readFileSync(path.resolve("src", "pages", "mr", filename), "utf8");
+  if (!source.includes("DraftBuilder") || !source.includes("const fields=") || !source.includes("const template=")) {
+    fail("Farmer application is missing its generator, field schema, or draft template: " + filename);
+  }
+  const keys = [...source.matchAll(/key:"([^"]+)"/g)].map((match) => match[1]);
+  if (!keys.length || new Set(keys).size !== keys.length) fail("Farmer application has missing or duplicate field keys: " + filename);
+  const templateMatch = source.match(/const template="([\s\S]*?)";/);
+  if (!templateMatch) fail("Farmer application template could not be validated: " + filename);
+  const placeholders = [...templateMatch[1].matchAll(/\{\{([^{}]+)\}\}/g)].map((match) => match[1]);
+  const unknown = [...new Set(placeholders.filter((key) => !keys.includes(key)))];
+  const unused = [...new Set(keys.filter((key) => !placeholders.includes(key)))];
+  if (unknown.length || unused.length) fail("Farmer application field/template mismatch in " + filename + ". Unknown: " + unknown.join(", ") + "; unused: " + unused.join(", "));
 }
 
 for (const { file, url } of localizedHtml) {
