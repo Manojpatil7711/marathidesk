@@ -3,7 +3,7 @@ import path from "node:path";
 
 const dist = path.resolve("dist");
 const isPreviewBuild = Boolean(process.env.CF_PAGES_BRANCH && process.env.CF_PAGES_BRANCH !== "main");
-const siteUrl = (process.env.PUBLIC_SITE_URL || process.env.CF_PAGES_URL)?.replace(/\/$/, "");
+const siteUrl = (process.env.PUBLIC_SITE_URL || (isPreviewBuild ? process.env.CF_PAGES_URL : "https://marathidesk.pages.dev"))?.replace(/\/+$/, "");
 const fail = (message) => {
   console.error(`BUILD CHECK FAILED: ${message}`);
   process.exit(1);
