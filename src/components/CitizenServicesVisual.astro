@@ -1,0 +1,12 @@
+<div class="citizen-services-visual" aria-hidden="true">
+  <img src="/images/citizen-services-hero.svg" alt="" width="720" height="520" loading="eager" decoding="async" fetchpriority="high" />
+</div>
+<style>
+  :global(.home-hero){position:relative;overflow:hidden;isolation:isolate}
+  .citizen-services-visual{position:absolute;z-index:0;right:max(2vw,calc((100vw - 1120px)/2));top:50%;width:min(43vw,500px);transform:translateY(-50%);opacity:.9;pointer-events:none}
+  .citizen-services-visual img{display:block;width:100%;height:auto}
+  :global(.home-hero > .shell){position:relative;z-index:1}
+  :global(.home-hero h1),:global(.home-hero .md-intro),:global(.home-hero .hero p){position:relative;z-index:1}
+  @media(max-width:760px){.citizen-services-visual{width:260px;right:-72px;top:auto;bottom:-62px;transform:none;opacity:.13}}
+  @media(prefers-reduced-motion:reduce){.citizen-services-visual{scroll-behavior:auto}}
+</style>
