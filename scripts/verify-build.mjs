@@ -47,6 +47,76 @@ if (isPreviewBuild && locs.length > 0) fail("Preview sitemap must stay empty whi
 if (new Set(locs).size !== locs.length) fail("Sitemap contains duplicate URL entries.");
 if (locs.some((url) => !url.startsWith(siteUrl + "/"))) fail("Sitemap contains a URL outside the production hostname.");
 const noindexUrls = localizedHtml.filter((page) => page.noindex).map((page) => page.url);
+
+// Validate the sitemap's XML structure and its complete, reciprocal language map.
+// Sitemap alternates are checked independently of the HTML head tags below.
+const urlBlocks = [...xml.matchAll(/<url>([\\s\\S]*?)<\\/url>/g)].map((match) => match[1]);
+if (urlBlocks.length !== locs.length) fail("Sitemap URL blocks and loc elements do not match.");
+if (locs.length > 50000) fail("Sitemap exceeds the 50,000 URL limit.");
+if (!xml.includes('xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"')) fail("Sitemap protocol namespace is missing.");
+if (!xml.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"')) fail("Sitemap XHTML namespace is missing for language alternates.");
+if (/&(?!amp;|quot;|lt;|gt;|apos;|#\\d+;|#x[0-9a-f]+;)/i.test(xml)) fail("Sitemap contains an unescaped XML ampersand.");
+
+const decodeXml = (value) => value
+  .replaceAll("&amp;", "&")
+  .replaceAll("&quot;", '"')
+  .replaceAll("&lt;", "<")
+  .replaceAll("&gt;", ">")
+  .replaceAll("&apos;", "'");
+const sitemapEntries = new Map();
+for (const block of urlBlocks) {
+  const entryLocs = [...block.matchAll(/<loc>([\\s\\S]*?)<\\/loc>/g)].map((match) => decodeXml(match[1]));
+  if (entryLocs.length !== 1) fail("Each sitemap URL entry must contain exactly one loc element.");
+  const loc = entryLocs[0];
+  const alternateTags = [...block.matchAll(/<xhtml:link\\b([^>]*)\\/>/g)].map((match) => match[1]);
+  const alternates = new Map();
+  for (const attributes of alternateTags) {
+    const hreflang = attributes.match(/\\bhreflang="([^"]+)"/)?.[1];
+    const href = attributes.match(/\\bhref="([^"]+)"/)?.[1];
+    const rel = attributes.match(/\\brel="([^"]+)"/)?.[1];
+    if (rel !== "alternate" || !hreflang || !href) fail("Sitemap contains a malformed language alternate.");
+    if (alternates.has(hreflang)) fail("Sitemap contains duplicate hreflang " + hreflang + " for " + loc + ".");
+    alternates.set(hreflang, decodeXml(href));
+  }
+  if (!alternates.has("x-default")) fail("Sitemap entry is missing its x-default alternate: " + loc + ".");
+  sitemapEntries.set(loc, alternates);
+}
+
+const routeInfo = (url) => {
+  let parsed;
+  try { parsed = new URL(url); } catch { fail("Sitemap contains an invalid URL: " + url); }
+  const match = parsed.pathname.match(/^\\/(mr|hi|en)\\/(.*)$/);
+  if (!match) fail("Sitemap URL is outside a supported locale route: " + url);
+  return { locale: match[1], slug: match[2].replace(/\\/$/, "") };
+};
+const languageCodes = { mr: "mr-IN", hi: "hi-IN", en: "en-IN" };
+const groupedRoutes = new Map();
+for (const loc of locs) {
+  const info = routeInfo(loc);
+  const group = groupedRoutes.get(info.slug) || [];
+  group.push({ loc, ...info });
+  groupedRoutes.set(info.slug, group);
+}
+for (const loc of locs) {
+  const current = routeInfo(loc);
+  const group = groupedRoutes.get(current.slug) || [];
+  const alternates = sitemapEntries.get(loc);
+  const expectedLanguages = new Set(group.map((item) => languageCodes[item.locale]));
+  const actualLanguages = new Set([...alternates.keys()].filter((language) => language !== "x-default"));
+  if (expectedLanguages.size !== actualLanguages.size || [...expectedLanguages].some((language) => !actualLanguages.has(language))) {
+    fail("Sitemap language alternates do not exactly match the available localized pages for " + loc + ".");
+  }
+  for (const item of group) {
+    if (alternates.get(languageCodes[item.locale]) !== item.loc) {
+      fail("Sitemap language alternate is missing or points to the wrong localized URL for " + loc + ".");
+    }
+  }
+  const defaultLocale = group.some((item) => item.locale === "mr") ? "mr" : current.locale;
+  const defaultEntry = group.find((item) => item.locale === defaultLocale);
+  if (!defaultEntry || alternates.get("x-default") !== defaultEntry.loc) {
+    fail("Sitemap x-default does not point to the preferred available locale for " + loc + ".");
+  }
+}
 if (locs.some((url) => noindexUrls.includes(url))) fail("Sitemap contains a page marked noindex.");
 
 const expectedSet = new Set(expectedUrls);
