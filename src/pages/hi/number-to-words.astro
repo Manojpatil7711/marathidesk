@@ -25,4 +25,7 @@ input.addEventListener("input",update);mode.addEventListener("change",update);
 async function copy(text){try{await navigator.clipboard.writeText(text);status.textContent="कॉपी हो गया।";}catch{status.textContent="कॉपी नहीं हुआ; पाठ चुनकर कॉपी करें।";}}
 document.querySelector("#copy-words").addEventListener("click",()=>copy(output.textContent));document.querySelector("#copy-number").addEventListener("click",()=>copy(formatted.textContent));update();
 </script>
+
+
+<section class="section" id="number-faq"><div class="shell"><h2>संख्या को मराठी शब्दों में बदलें — सामान्य प्रश्न</h2><div class="usage-panel"><h3>दशमलव राशि को शब्दों में कैसे लिखें?</h3><p>रूपांतरण प्रकार में “रुपये और पैसे” चुनें। उदाहरण के लिए 1250.50 दर्ज करने पर रुपये और पैसे का मराठी शब्द रूप दिखाई देगा। सामान्य संख्या मोड में दशमलव स्वीकार नहीं होता।</p><h3>क्या अंग्रेज़ी और देवनागरी दोनों अंक काम करते हैं?</h3><p>हाँ। आप 1250 या १२५० दर्ज कर सकते हैं। परिणाम भारतीय संख्या समूह पद्धति में दिखाया जाता है।</p><h3>क्या मेरी राशि सर्वर पर भेजी या सेव की जाती है?</h3><p>रूपांतरण आपके ब्राउज़र में होता है। पाठ MarathiDesk सर्वर पर नहीं भेजा जाता और अपने आप सेव नहीं होता। वित्तीय या सरकारी दस्तावेज़ में उपयोग से पहले परिणाम जाँचें।</p></div><p class="muted">संबंधित साधन: <a href="/hi/text-tools">पाठ संपादन साधन</a> · <a href="/hi/typing">टंकण केंद्र</a></p></div></section>
 </Base>
