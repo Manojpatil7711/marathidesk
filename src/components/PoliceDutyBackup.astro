@@ -112,7 +112,7 @@ if (panel) {
     if (!window.confirm(t.confirm)) return;
     try {
       const data = JSON.parse(await file.text());
-      const valid = data && data.app === "marathidesk-police-duty-register" && data.version === 1 &&
+      const valid = data && data.app === "marathidesk-police-duty-register" && data.version === 1 && data.locale === locale &&
         data.meta && typeof data.meta === "object" && Array.isArray(data.rows) &&
         data.rows.length <= 500 && data.rows.every((row) => Array.isArray(row) && row.length === 7 && row.every((value) => typeof value === "string")) &&
         Array.isArray(data.routine) && data.routine.length <= 30 && data.routine.every((value) => typeof value === "boolean") &&
