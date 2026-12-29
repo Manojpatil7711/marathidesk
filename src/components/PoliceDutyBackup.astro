@@ -4,7 +4,8 @@ const copy = {
   mr: {
     eyebrow: "ऑफलाइन बॅकअप व पुनर्संचय",
     title: "नोंदींचा सुरक्षित बॅकअप",
-    intro: "ड्युटी रोस्टर, युनिट संदर्भ, तपासणी यादी आणि चार्ज हस्तांतरण नोंद एका JSON फाईलमध्ये डाउनलोड करा. नंतर त्याच फाईलमधून नोंदी परत आणता येतील.",
+    intro: "या साधनात भरलेला डेटा सर्व्हरवर किंवा कायमस्वरूपी सेव्ह होत नाही; पान बंद / रिफ्रेश केल्यास नोंदी नष्ट होऊ शकतात. गरज असल्यास JSON बॅकअप डाउनलोड करा.",
+    clear: "सर्व नोंदी हटवा", clearConfirm: "या पानावरील सर्व नोंदी, तपासणी खुणा आणि मजकूर हटवायचा आहे का? ही कृती पूर्ववत करता येणार नाही.", clearDone: "या पानावरील सर्व नोंदी हटवल्या.",
     "export": "JSON बॅकअप डाउनलोड",
     "import": "बॅकअप फाईलमधून पुनर्संचय",
     privacy: "बॅकअप फाईल फक्त या डिव्हाइसवर डाउनलोड / निवडली जाते. ती MarathiDesk सर्व्हरवर अपलोड होत नाही. फाईल सुरक्षित ठिकाणी ठेवा; संवेदनशील किंवा खरी पोलीस माहिती या सार्वजनिक साधनात भरू नका.",
@@ -18,7 +19,8 @@ const copy = {
   hi: {
     eyebrow: "ऑफ़लाइन बैकअप और पुनर्स्थापन",
     title: "रिकॉर्ड का सुरक्षित बैकअप",
-    intro: "ड्यूटी रोस्टर, इकाई संदर्भ, जाँच सूची और कार्यभार हस्तांतरण नोट को एक JSON फ़ाइल में डाउनलोड करें। बाद में उसी फ़ाइल से रिकॉर्ड वापस लाएँ।",
+    intro: "इस टूल में भरा डेटा सर्वर या स्थायी रूप से सेव नहीं होता; पेज बंद / रीफ़्रेश करने पर रिकॉर्ड मिट सकते हैं। ज़रूरत हो तो JSON बैकअप डाउनलोड करें।",
+    clear: "सभी रिकॉर्ड हटाएँ", clearConfirm: "क्या इस पेज के सभी रिकॉर्ड, चेकलिस्ट और नोट हटाने हैं? यह कार्रवाई वापस नहीं की जा सकती।", clearDone: "इस पेज के सभी रिकॉर्ड हटा दिए गए हैं।",
     "export": "JSON बैकअप डाउनलोड",
     "import": "बैकअप फ़ाइल से पुनर्स्थापन",
     privacy: "बैकअप फ़ाइल केवल इस डिवाइस पर डाउनलोड / चुनी जाती है। यह MarathiDesk सर्वर पर अपलोड नहीं होती। फ़ाइल सुरक्षित रखें; इस सार्वजनिक टूल में वास्तविक या संवेदनशील पुलिस जानकारी न भरें।",
@@ -32,7 +34,8 @@ const copy = {
   en: {
     eyebrow: "OFFLINE BACKUP & RESTORE",
     title: "Keep a portable record backup",
-    intro: "Download the duty roster, unit references, checklist states and handover note as one JSON file. Restore the same file later when needed.",
+    intro: "Data entered here is not saved to a server or stored permanently. Records may be lost when you close or refresh the page. Download a JSON backup if you need to keep them.",
+    clear: "Delete all entries", clearConfirm: "Delete all entries, checklist selections and notes on this page? This cannot be undone.", clearDone: "All entries on this page have been cleared.",
     "export": "Download JSON backup",
     "import": "Restore from backup file",
     privacy: "The backup file is downloaded to / selected from this device only. It is not uploaded to MarathiDesk servers. Keep it secure; never enter real or sensitive police information in this public tool.",
@@ -51,6 +54,7 @@ const t = copy[locale] || copy.mr;
   <div class="backup-actions">
     <button type="button" data-export>{t["export"]}</button>
     <button type="button" data-import>{t["import"]}</button>
+    <button type="button" data-clear>{t.clear}</button>
     <input type="file" accept="application/json,.json" data-file hidden />
   </div>
   <p class="backup-privacy">{t.privacy}</p>
@@ -99,6 +103,17 @@ if (panel) {
     if (!planner) { status.textContent = t.missing; return; }
     download(payload());
     status.textContent = "";
+  });
+  panel.querySelector("[data-clear]").addEventListener("click", () => {
+    if (!planner) { status.textContent = t.missing; return; }
+    if (!window.confirm(t.clearConfirm)) return;
+    planner.querySelectorAll("[data-meta]").forEach((field) => { field.value = ""; });
+    planner.querySelector("[data-rows]")?.replaceChildren();
+    planner.querySelectorAll("[data-routine], [data-check]").forEach((field) => { field.checked = false; });
+    const note = planner.querySelector("[data-handover]");
+    if (note) note.value = "";
+    planner.querySelector("[data-update]")?.click();
+    status.textContent = t.clearDone;
   });
   panel.querySelector("[data-import]").addEventListener("click", () => {
     if (!planner) { status.textContent = t.missing; return; }
