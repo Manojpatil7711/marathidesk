@@ -1,0 +1,166 @@
+---
+const { locale = "mr" } = Astro.props;
+const copy = {
+  mr: {
+    eyebrow: "ऑफलाइन बॅकअप व पुनर्संचय",
+    title: "नोंदींचा सुरक्षित बॅकअप",
+    intro: "या साधनात भरलेला डेटा सर्व्हरवर किंवा कायमस्वरूपी सेव्ह होत नाही; पान बंद / रिफ्रेश केल्यास नोंदी नष्ट होऊ शकतात. गरज असल्यास JSON बॅकअप डाउनलोड करा.",
+    clear: "सर्व नोंदी हटवा", clearConfirm: "या पानावरील सर्व नोंदी, तपासणी खुणा आणि मजकूर हटवायचा आहे का? ही कृती पूर्ववत करता येणार नाही.", clearDone: "या पानावरील सर्व नोंदी हटवल्या.",
+    "export": "JSON बॅकअप डाउनलोड",
+    "import": "बॅकअप फाईलमधून पुनर्संचय",
+    privacy: "बॅकअप फाईल फक्त या डिव्हाइसवर डाउनलोड / निवडली जाते. ती MarathiDesk सर्व्हरवर अपलोड होत नाही. फाईल सुरक्षित ठिकाणी ठेवा; संवेदनशील किंवा खरी पोलीस माहिती या सार्वजनिक साधनात भरू नका.",
+    invalid: "ही वैध MarathiDesk ड्युटी बॅकअप फाईल नाही किंवा तिची रचना समर्थित नाही.",
+    tooLarge: "फाईल 1 MB पेक्षा मोठी आहे. लहान बॅकअप फाईल निवडा.",
+    success: "बॅकअपमधील नोंदी या पानावर पुनर्संचयित केल्या. कृपया तपासून मग प्रिंट करा.",
+    empty: "पुनर्संचयासाठी बॅकअप फाईल निवडा.",
+    confirm: "सध्याच्या पानावरील नोंदी बॅकअपमधील नोंदींनी बदलल्या जातील. पुढे जायचे?",
+    missing: "ड्युटी रोस्टर उपलब्ध नाही. पान पुन्हा लोड करून प्रयत्न करा."
+  },
+  hi: {
+    eyebrow: "ऑफ़लाइन बैकअप और पुनर्स्थापन",
+    title: "रिकॉर्ड का सुरक्षित बैकअप",
+    intro: "इस टूल में भरा डेटा सर्वर या स्थायी रूप से सेव नहीं होता; पेज बंद / रीफ़्रेश करने पर रिकॉर्ड मिट सकते हैं। ज़रूरत हो तो JSON बैकअप डाउनलोड करें।",
+    clear: "सभी रिकॉर्ड हटाएँ", clearConfirm: "क्या इस पेज के सभी रिकॉर्ड, चेकलिस्ट और नोट हटाने हैं? यह कार्रवाई वापस नहीं की जा सकती।", clearDone: "इस पेज के सभी रिकॉर्ड हटा दिए गए हैं।",
+    "export": "JSON बैकअप डाउनलोड",
+    "import": "बैकअप फ़ाइल से पुनर्स्थापन",
+    privacy: "बैकअप फ़ाइल केवल इस डिवाइस पर डाउनलोड / चुनी जाती है। यह MarathiDesk सर्वर पर अपलोड नहीं होती। फ़ाइल सुरक्षित रखें; इस सार्वजनिक टूल में वास्तविक या संवेदनशील पुलिस जानकारी न भरें।",
+    invalid: "यह वैध MarathiDesk ड्यूटी बैकअप फ़ाइल नहीं है या इसकी संरचना समर्थित नहीं है।",
+    tooLarge: "फ़ाइल 1 MB से बड़ी है। छोटी बैकअप फ़ाइल चुनें।",
+    success: "बैकअप रिकॉर्ड इस पेज पर पुनर्स्थापित किए गए। प्रिंट करने से पहले जाँच लें।",
+    empty: "पुनर्स्थापन के लिए बैकअप फ़ाइल चुनें।",
+    confirm: "वर्तमान पेज के रिकॉर्ड बैकअप के रिकॉर्ड से बदल दिए जाएँगे। आगे बढ़ें?",
+    missing: "ड्यूटी रोस्टर उपलब्ध नहीं है। पेज रीफ़्रेश करके फिर प्रयास करें।"
+  },
+  en: {
+    eyebrow: "OFFLINE BACKUP & RESTORE",
+    title: "Keep a portable record backup",
+    intro: "Data entered here is not saved to a server or stored permanently. Records may be lost when you close or refresh the page. Download a JSON backup if you need to keep them.",
+    clear: "Delete all entries", clearConfirm: "Delete all entries, checklist selections and notes on this page? This cannot be undone.", clearDone: "All entries on this page have been cleared.",
+    "export": "Download JSON backup",
+    "import": "Restore from backup file",
+    privacy: "The backup file is downloaded to / selected from this device only. It is not uploaded to MarathiDesk servers. Keep it secure; never enter real or sensitive police information in this public tool.",
+    invalid: "This is not a valid MarathiDesk duty backup file or its structure is unsupported.",
+    tooLarge: "The file is larger than 1 MB. Choose a smaller backup file.",
+    success: "Backup records have been restored on this page. Review them before printing.",
+    empty: "Choose a backup file to restore.",
+    confirm: "Current page records will be replaced with records from the backup. Continue?",
+    missing: "The duty roster is unavailable. Reload the page and try again."
+  }
+};
+const t = copy[locale] || copy.mr;
+---
+<section class="duty-backup" data-duty-backup>
+  <div class="backup-heading"><span>{t.eyebrow}</span><h3>{t.title}</h3><p>{t.intro}</p></div>
+  <div class="backup-actions">
+    <button type="button" data-export>{t["export"]}</button>
+    <button type="button" data-import>{t["import"]}</button>
+    <button type="button" data-clear>{t.clear}</button>
+    <input type="file" accept="application/json,.json" data-file hidden />
+  </div>
+  <p class="backup-privacy">{t.privacy}</p>
+  <p class="backup-status" data-status role="status" aria-live="polite"></p>
+</section>
+<script define:vars={{ locale, messages: copy }}>
+const panel = document.querySelector("[data-duty-backup]");
+if (panel) {
+  const t = messages[locale] || messages.mr;
+  const planner = document.querySelector("[data-duty-planner]");
+  const status = panel.querySelector("[data-status]");
+  const fileInput = panel.querySelector("[data-file]");
+  const getRows = () => planner ? [...planner.querySelectorAll("[data-rows] tr")].map((tr) => {
+    const fields = [...tr.querySelectorAll("input,select")];
+    return fields.map((field) => field.value);
+  }) : [];
+  const getChecks = (selector) => planner ? [...planner.querySelectorAll(selector)].map((field) => field.checked) : [];
+  const getMeta = () => {
+    const values = {};
+    if (planner) planner.querySelectorAll("[data-meta]").forEach((field) => { values[field.dataset.meta] = field.value; });
+    return values;
+  };
+  const payload = () => ({
+    app: "marathidesk-police-duty-register",
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    locale,
+    meta: getMeta(),
+    rows: getRows(),
+    routine: getChecks("[data-routine]"),
+    handoverChecks: getChecks("[data-check]"),
+    handoverNote: planner?.querySelector("[data-handover]")?.value || ""
+  });
+  const download = (data) => {
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = "marathidesk-police-duty-backup.json";
+    document.body.append(anchor);
+    anchor.click();
+    anchor.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+  panel.querySelector("[data-export]").addEventListener("click", () => {
+    if (!planner) { status.textContent = t.missing; return; }
+    download(payload());
+    status.textContent = "";
+  });
+  panel.querySelector("[data-clear]").addEventListener("click", () => {
+    if (!planner) { status.textContent = t.missing; return; }
+    if (!window.confirm(t.clearConfirm)) return;
+    planner.querySelectorAll("[data-meta]").forEach((field) => { field.value = ""; });
+    planner.querySelector("[data-rows]")?.replaceChildren();
+    planner.querySelectorAll("[data-routine], [data-check]").forEach((field) => { field.checked = false; });
+    const note = planner.querySelector("[data-handover]");
+    if (note) note.value = "";
+    planner.querySelector("[data-update]")?.click();
+    status.textContent = t.clearDone;
+  });
+  panel.querySelector("[data-import]").addEventListener("click", () => {
+    if (!planner) { status.textContent = t.missing; return; }
+    fileInput.click();
+  });
+  fileInput.addEventListener("change", async () => {
+    const file = fileInput.files?.[0];
+    fileInput.value = "";
+    if (!file) { status.textContent = t.empty; return; }
+    if (file.size > 1024 * 1024) { status.textContent = t.tooLarge; return; }
+    if (!window.confirm(t.confirm)) return;
+    try {
+      const data = JSON.parse(await file.text());
+      const valid = data && data.app === "marathidesk-police-duty-register" && data.version === 1 && data.locale === locale &&
+        data.meta && typeof data.meta === "object" && Array.isArray(data.rows) &&
+        data.rows.length <= 500 && data.rows.every((row) => Array.isArray(row) && row.length === 7 && row.every((value) => typeof value === "string")) &&
+        Array.isArray(data.routine) && data.routine.length <= 30 && data.routine.every((value) => typeof value === "boolean") &&
+        Array.isArray(data.handoverChecks) && data.handoverChecks.length <= 30 && data.handoverChecks.every((value) => typeof value === "boolean") &&
+        typeof data.handoverNote === "string" && data.handoverNote.length <= 5000;
+      if (!valid) { status.textContent = t.invalid; return; }
+      Object.entries(data.meta).forEach(([key, value]) => {
+        const field = planner.querySelector('[data-meta="' + CSS.escape(key) + '"]');
+        if (field && typeof value === "string") field.value = value.slice(0, 200);
+      });
+      const add = planner.querySelector("[data-add]");
+      const body = planner.querySelector("[data-rows]");
+      body.replaceChildren();
+      data.rows.forEach((row) => {
+        add.click();
+        const fields = [...body.lastElementChild.querySelectorAll("input,select")];
+        fields.forEach((field, index) => {
+          field.value = row[index];
+          field.dispatchEvent(new Event(field.tagName === "SELECT" ? "change" : "input", { bubbles: true }));
+        });
+      });
+      planner.querySelectorAll("[data-routine]").forEach((field, index) => { field.checked = data.routine[index] === true; });
+      planner.querySelectorAll("[data-check]").forEach((field, index) => { field.checked = data.handoverChecks[index] === true; });
+      const note = planner.querySelector("[data-handover]");
+      if (note) note.value = data.handoverNote;
+      planner.querySelector("[data-update]")?.click();
+      status.textContent = t.success;
+    } catch {
+      status.textContent = t.invalid;
+    }
+  });
+}
+</script>
+<style>
+.duty-backup{margin:14px 0 28px;padding:18px;border:1px solid #e3e7f0;border-radius:15px;background:#fff;box-shadow:0 8px 25px #1b234008;color:#1b2338}.backup-heading>span{font-size:11px;font-weight:900;letter-spacing:.07em;color:#64518e}.backup-heading h3{font-size:18px;margin:7px 0;color:#161d32}.backup-heading p,.backup-privacy{font-size:12px;line-height:1.7;color:#667189}.backup-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.backup-actions button{border:1px solid #dce1ed;border-radius:9px;background:#f1f3f8;padding:10px 13px;font-size:12px;font-weight:800;color:#252d43;cursor:pointer}.backup-actions button:focus-visible{outline:3px solid #7a68a8;outline-offset:2px}.backup-privacy{margin:13px 0 0}.backup-status{font-size:12px;font-weight:800;color:#51417f;min-height:1.2em;margin:8px 0 0}@media print{.duty-backup{display:none!important}}
+</style>
