@@ -5,8 +5,8 @@ const copy = {
     eyebrow: "ऑफलाइन बॅकअप व पुनर्संचय",
     title: "नोंदींचा सुरक्षित बॅकअप",
     intro: "ड्युटी रोस्टर, युनिट संदर्भ, तपासणी यादी आणि चार्ज हस्तांतरण नोंद एका JSON फाईलमध्ये डाउनलोड करा. नंतर त्याच फाईलमधून नोंदी परत आणता येतील.",
-    export: "JSON बॅकअप डाउनलोड",
-    import: "बॅकअप फाईलमधून पुनर्संचय",
+    "export": "JSON बॅकअप डाउनलोड",
+    "import": "बॅकअप फाईलमधून पुनर्संचय",
     privacy: "बॅकअप फाईल फक्त या डिव्हाइसवर डाउनलोड / निवडली जाते. ती MarathiDesk सर्व्हरवर अपलोड होत नाही. फाईल सुरक्षित ठिकाणी ठेवा; संवेदनशील किंवा खरी पोलीस माहिती या सार्वजनिक साधनात भरू नका.",
     invalid: "ही वैध MarathiDesk ड्युटी बॅकअप फाईल नाही किंवा तिची रचना समर्थित नाही.",
     tooLarge: "फाईल 1 MB पेक्षा मोठी आहे. लहान बॅकअप फाईल निवडा.",
@@ -19,8 +19,8 @@ const copy = {
     eyebrow: "ऑफ़लाइन बैकअप और पुनर्स्थापन",
     title: "रिकॉर्ड का सुरक्षित बैकअप",
     intro: "ड्यूटी रोस्टर, इकाई संदर्भ, जाँच सूची और कार्यभार हस्तांतरण नोट को एक JSON फ़ाइल में डाउनलोड करें। बाद में उसी फ़ाइल से रिकॉर्ड वापस लाएँ।",
-    export: "JSON बैकअप डाउनलोड",
-    import: "बैकअप फ़ाइल से पुनर्स्थापन",
+    "export": "JSON बैकअप डाउनलोड",
+    "import": "बैकअप फ़ाइल से पुनर्स्थापन",
     privacy: "बैकअप फ़ाइल केवल इस डिवाइस पर डाउनलोड / चुनी जाती है। यह MarathiDesk सर्वर पर अपलोड नहीं होती। फ़ाइल सुरक्षित रखें; इस सार्वजनिक टूल में वास्तविक या संवेदनशील पुलिस जानकारी न भरें।",
     invalid: "यह वैध MarathiDesk ड्यूटी बैकअप फ़ाइल नहीं है या इसकी संरचना समर्थित नहीं है।",
     tooLarge: "फ़ाइल 1 MB से बड़ी है। छोटी बैकअप फ़ाइल चुनें।",
@@ -33,8 +33,8 @@ const copy = {
     eyebrow: "OFFLINE BACKUP & RESTORE",
     title: "Keep a portable record backup",
     intro: "Download the duty roster, unit references, checklist states and handover note as one JSON file. Restore the same file later when needed.",
-    export: "Download JSON backup",
-    import: "Restore from backup file",
+    "export": "Download JSON backup",
+    "import": "Restore from backup file",
     privacy: "The backup file is downloaded to / selected from this device only. It is not uploaded to MarathiDesk servers. Keep it secure; never enter real or sensitive police information in this public tool.",
     invalid: "This is not a valid MarathiDesk duty backup file or its structure is unsupported.",
     tooLarge: "The file is larger than 1 MB. Choose a smaller backup file.",
@@ -49,8 +49,8 @@ const t = copy[locale] || copy.mr;
 <section class="duty-backup" data-duty-backup>
   <div class="backup-heading"><span>{t.eyebrow}</span><h3>{t.title}</h3><p>{t.intro}</p></div>
   <div class="backup-actions">
-    <button type="button" data-export>{t.export}</button>
-    <button type="button" data-import>{t.import}</button>
+    <button type="button" data-export>{t["export"]}</button>
+    <button type="button" data-import>{t["import"]}</button>
     <input type="file" accept="application/json,.json" data-file hidden />
   </div>
   <p class="backup-privacy">{t.privacy}</p>
