@@ -1,0 +1,42 @@
+---
+import Base from "../../layouts/Base.astro";
+import DraftBuilder from "../../components/DraftBuilder.astro";
+const fields=[
+{key:"applicant",label:"अर्जदाराचे पूर्ण नाव",placeholder:"शासकीय नोंदीप्रमाणे पूर्ण नाव",required:true},
+{key:"parent",label:"वडील / आई / पती / पालकाचे नाव",placeholder:"पूर्ण नाव",required:true},
+{key:"address",label:"सध्याचा संपूर्ण पत्ता",placeholder:"घर, रस्ता, गाव/शहर, तालुका, जिल्हा, पिनकोड",required:true,rows:3},
+{key:"birth",label:"जन्मतारीख व जन्मस्थान",placeholder:"अधिकृत पुराव्यानुसार"},
+{key:"residence",label:"महाराष्ट्रातील वास्तव्याचा तपशील",placeholder:"कधीपासून, कोणत्या ठिकाणी व कोणत्या पुराव्यांसह",required:true,rows:3},
+{key:"purpose",label:"प्रमाणपत्राचा उद्देश",placeholder:"शिक्षण / नोकरी / प्रवेश / इतर",required:true,rows:2},
+{key:"minor",label:"अल्पवयीन असल्यास पालक व शाळेचा तपशील",placeholder:"लागू नसल्यास लागू नाही लिहा",rows:2},
+{key:"documents",label:"जोडपत्रांची यादी",placeholder:"ओळख, पत्ता, वय, वास्तव्य आणि Self-Declaration यांचे पोर्टलनुसार पुरावे",rows:3},
+{key:"place",label:"ठिकाण",placeholder:"गाव / शहर"},
+{key:"date",label:"दिनांक",type:"date",required:true}
+];
+const template="प्रति,\nमा. तहसीलदार,\nतहसील कार्यालय, {{address}}\n\nविषय: वय, राष्ट्रीयत्व व अधिवास प्रमाणपत्र मिळण्याबाबत विनंती.\n\nमहोदय / महोदया,\n\nमी {{applicant}}, पालकाचे नाव {{parent}}, राहणार {{address}}. माझी जन्मतारीख / जन्मस्थान (लागू असल्यास): {{birth}}.\n\nमहाराष्ट्रातील माझ्या वास्तव्याचा तपशील: {{residence}}. मला {{purpose}} या कारणासाठी वय, राष्ट्रीयत्व व अधिवास प्रमाणपत्र आवश्यक आहे. अल्पवयीन अर्जदाराबाबत तपशील (लागू असल्यास): {{minor}}.\n\nअधिकृत पोर्टलवरील लागू checklist नुसार जोडपत्रे: {{documents}}. कृपया कागदपत्रांची पडताळणी करून नियमानुसार प्रमाणपत्र देण्यात यावे.\n\nठिकाण: {{place}}\nदिनांक: {{date}}\nअर्जदार / पालकाची सही: __________________\nनाव: {{applicant}}";
+---
+<Base lang="mr" title="अधिवास दाखला अर्ज मराठी – Domicile Certificate | MarathiDesk" description="महाराष्ट्र वय, राष्ट्रीयत्व व अधिवास प्रमाणपत्रासाठी मराठी अर्ज मसुदा, कागदपत्रे, आपले सरकार प्रक्रिया, शुल्क आणि कालमर्यादा तपासा.">
+<DraftBuilder title="अधिवास प्रमाणपत्र अर्ज मसुदा" subtitle="वय, राष्ट्रीयत्व व अधिवास प्रमाणपत्रासाठी तहसीलदारांना सादर करावयाच्या विनंतीचा मसुदा." fields={fields} template={template} notice="हा विनंती अर्जाचा नमुना आहे; प्रमाणपत्र नाही. अधिवास, राष्ट्रीयत्व व वय सिद्ध करण्यासाठी कोणते पुरावे पुरेसे आहेत हे अर्जदाराचे वय, परिस्थिती व लागू नियमांवर अवलंबून असते. आधार क्रमांक/OTP मसुद्यात लिहू नका. अधिकृत पोर्टलवरील चालू checklist अंतिम समजा."/>
+<section class="section"><div class="shell">
+<h2>अधिवास प्रमाणपत्र आणि रहिवासी पुरावा यात फरक</h2>
+<p class="muted">Domicile / वय–राष्ट्रीयत्व–अधिवास प्रमाणपत्र हे विशिष्ट शासकीय उद्देशासाठी जारी होणारे प्रमाणपत्र आहे. साधा पत्ता पुरावा, ग्रामपंचायत रहिवासी दाखला किंवा तात्पुरता रहिवासी दाखला यांच्याशी ते आपोआप समान नसते. अर्ज मागणाऱ्या संस्था/भरती/प्रवेश नियमांत नेमके कोणते प्रमाणपत्र आवश्यक आहे ते आधी तपासा.</p>
+<div class="usage-panel"><strong>कागदपत्रांची तयारी</strong><ul>
+<li>ओळख पुरावा: अधिकृत checklist मधील मान्य पर्यायांपैकी एक.</li>
+<li>पत्ता पुरावा: अधिकृत checklist मधील सध्याचा पत्ता सिद्ध करणारा पुरावा.</li>
+<li>वास्तव्य/रहिवास पुरावा: परिस्थितीनुसार तलाठी, ग्रामसेवक किंवा बिल कलेक्टर यांचा रहिवास पुरावा तसेच इतर मान्य कागदपत्रे लागू होऊ शकतात.</li>
+<li>अल्पवयीन अर्जदारासाठी: शाळेचा दाखला, जन्म प्रमाणपत्र किंवा पालकांचा अधिवास पुरावा यापैकी लागू पुरावा.</li>
+<li>Self-Declaration आणि इतर अनिवार्य कागदपत्रे: पोर्टलवरील चालू यादीप्रमाणे.</li>
+</ul></div>
+<div class="usage-panel"><strong>अर्ज प्रक्रिया</strong><ol>
+<li>आपले सरकार पोर्टलवर नोंदणी / लॉगिन करा.</li>
+<li>Revenue Department मधून Age, Nationality and Domicile Certificate निवडा.</li>
+<li>अर्जदाराची माहिती, पत्ता व सेवा-विशिष्ट तपशील भरा.</li>
+<li>पोर्टलवरील यादीप्रमाणे पुरावे अपलोड करून दाखवलेले शुल्क भरा.</li>
+<li>Application ID आणि पावती जतन करा; पोर्टलवरून स्थिती तपासा.</li>
+</ol></div>
+<div class="usage-panel"><strong>अधिकृत शुल्क व कालमर्यादा</strong><p>आपले सरकारच्या उपलब्ध अधिकृत checklist PDF मध्ये ₹20 शुल्क आणि 15 दिवसांची अधिसूचित कालमर्यादा नमूद आहे. शुल्क/मुदत जुनी किंवा अद्ययावत बदललेली असू शकते; अर्ज करताना पोर्टलवरील सध्याची माहिती तपासा. नियुक्त अधिकारी: तहसीलदार; पहिली अपील: उपविभागीय अधिकारी; दुसरी अपील: अप्पर जिल्हाधिकारी.</p></div>
+<div class="actions"><a class="btn primary" href="https://aaplesarkar.mahaonline.gov.in/" target="_blank" rel="noopener noreferrer">अधिकृत अर्ज पोर्टल ↗</a><a class="btn secondary" style="color:#182033;border-color:#cbd2e2" href="https://aaplesarkar.mahaonline.gov.in/pdf/Fees%2C%20Procedure%2C%20Checklist_Domicile%20Certificate.pdf" target="_blank" rel="noopener noreferrer">अधिकृत checklist PDF ↗</a></div>
+<div class="disclaimer-panel"><strong>महत्त्वाचे:</strong> शैक्षणिक प्रवेश, सरकारी भरती, आरक्षण किंवा इतर लाभांसाठी अधिवासाची स्वतंत्र अट असू शकते. केवळ या मार्गदर्शकावरून पात्रता ठरवू नका; संबंधित जाहिरात/संस्था आणि अधिकृत महसूल पोर्टल तपासा.</div>
+<div class="usage-panel"><strong>संबंधित सेवा</strong><ul><li><a href="/mr/income-certificate">उत्पन्न दाखला अर्ज</a></li><li><a href="/mr/non-creamy-layer-certificate">नॉन-क्रीमीलेयर प्रमाणपत्र</a></li><li><a href="/mr/revenue">महसूल विभाग सेवा</a></li></ul></div>
+</div></section>
+</Base>
