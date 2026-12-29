@@ -1,0 +1,34 @@
+---
+import Base from "../../layouts/Base.astro";
+import ToolCard from "../../components/ToolCard.astro";
+const transport="https://transport.maharashtra.gov.in/";
+const parivahan="https://parivahan.gov.in/parivahan/";
+---
+<Base lang="mr" title="RTO व परिवहन सेवा महाराष्ट्र – Learning Licence, DL, RC, NOC | MarathiDesk" description="महाराष्ट्र RTO सेवांसाठी Learning Licence, Driving Licence, Renewal, Duplicate DL, RC, वाहन हस्तांतरण व NOC ची अधिकृत ऑनलाइन प्रक्रिया शोधा.">
+<section class="hero"><div class="shell"><span class="eyebrow">महाराष्ट्र नागरिक सेवा • परिवहन</span><h1>RTO व परिवहन सेवा</h1><p>लर्नर लायसन्स, ड्रायव्हिंग लायसन्स, वाहन नोंदणी, RC, मालकी हस्तांतरण आणि NOC — योग्य सरकारी पोर्टल व प्रक्रिया शोधा.</p><div class="actions"><a class="btn primary" href={parivahan} target="_blank" rel="noopener noreferrer">Parivahan पोर्टल ↗</a><a class="btn secondary" href={transport} target="_blank" rel="noopener noreferrer">महाराष्ट्र परिवहन विभाग ↗</a></div></div></section>
+<section class="section"><div class="shell">
+<div class="disclaimer-panel"><strong>महत्त्वाचे:</strong> सेवा, शुल्क, कागदपत्रे, चाचणी, RTO भेट आणि faceless पात्रता वाहनाचा प्रकार, अर्जदाराची माहिती व व्यवहारानुसार बदलतात. अर्ज सुरू करताना राज्य म्हणून Maharashtra निवडा आणि पोर्टलवरील सध्याच्या सूचना अंतिम समजा.</div>
+<h2>ड्रायव्हिंग लायसन्स — Sarathi</h2><div class="grid">
+<ToolCard href="https://sarathi.parivahan.gov.in/" title="Learning Licence (LL) नवीन अर्ज" description="लर्नर लायसन्ससाठी अर्ज, कागदपत्र अपलोड, शुल्क, चाचणी व अर्ज स्थिती." icon="car" label="Sarathi उघडा" external={true} featured={true}/>
+<ToolCard href="https://sarathi.parivahan.gov.in/" title="Permanent Driving Licence" description="लर्नर लायसन्सनंतर पात्रतेनुसार ड्रायव्हिंग टेस्ट व कायमस्वरूपी लायसन्ससाठी अर्ज." icon="car" label="Sarathi उघडा" external={true}/>
+<ToolCard href="https://sarathi.parivahan.gov.in/" title="DL Renewal / Duplicate / Address Change" description="लायसन्स नूतनीकरण, हरवलेले/डुप्लिकेट लायसन्स आणि पत्ता बदलासाठी उपलब्ध सेवा." icon="file" label="DL सेवा उघडा" external={true}/>
+<ToolCard href="https://sarathi.parivahan.gov.in/" title="International Driving Permit (IDP)" description="परदेशात वाहन चालविण्यासाठी IDP पात्रता, आवश्यक कागदपत्रे व प्रक्रिया तपासा." icon="globe" label="IDP सेवा तपासा" external={true}/>
+</div>
+<h2>वाहन नोंदणी — Vahan</h2><div class="grid">
+<ToolCard href="https://vahan.parivahan.gov.in/vahanservice/" title="Duplicate RC / RC हरवली" description="नोंदणी प्रमाणपत्र हरवणे, खराब होणे किंवा duplicate RC साठी उपलब्ध अर्ज." icon="file" label="Vahan उघडा" external={true}/>
+<ToolCard href="https://vahan.parivahan.gov.in/vahanservice/" title="Vehicle Ownership Transfer" description="विक्री, खरेदी किंवा वारसाहक्कानंतर वाहन मालकी हस्तांतरणाची प्रक्रिया." icon="car" label="मालकी हस्तांतरण" external={true}/>
+<ToolCard href="https://vahan.parivahan.gov.in/vahanservice/" title="Vehicle NOC / दुसऱ्या राज्यात स्थलांतर" description="नोंदणीकृत वाहन दुसऱ्या राज्यात हलविताना लागू NOC व संबंधित सेवा तपासा." icon="file" label="NOC सेवा" external={true}/>
+<ToolCard href="https://vahan.parivahan.gov.in/vahanservice/" title="RC Address Change / Hypothecation" description="RC वरील पत्ता बदल, कर्जफेडीनंतर hypothecation termination व इतर सेवा." icon="building" label="RC सेवा" external={true}/>
+</div>
+<div class="usage-panel"><strong>अर्ज करण्यापूर्वी तयार ठेवा</strong><ul>
+<li>अर्जदाराचे नाव, जन्मतारीख, पत्ता आणि संपर्क तपशील — संबंधित नोंदींशी जुळणारे.</li>
+<li>ओळख व पत्ता पुरावा; Aadhaar authentication निवडल्यास स्वतःचा Aadhaar-linked मोबाइल आवश्यक असू शकतो.</li>
+<li>वाहन सेवांसाठी RC तपशील, विमा, PUC, कर/फी पावत्या किंवा व्यवहारानुसार लागणारे Form 29/30/28/35 इत्यादी — पोर्टलच्या सूचनेप्रमाणे.</li>
+<li>चाचणी, RTO appointment, मूळ कागदपत्र पडताळणी किंवा बायोमेट्रिक आवश्यक आहे का ते सेवा निवडल्यानंतर तपासा.</li>
+<li>अर्ज क्रमांक, फी पावती व appointment तपशील जतन करा.</li>
+</ul></div>
+<div class="usage-panel"><strong>Faceless सेवा म्हणजे प्रत्येक अर्ज घरबसल्या पूर्ण होतो असे नाही</strong><p>महाराष्ट्र परिवहन विभाग काही Sarathi/Vahan सेवांसाठी faceless सुविधा देतो. उदाहरणार्थ LL, DL renewal, address change, duplicate DL आणि काही पात्र RC/NOC सेवा. पात्रता निकष लागू होतात; Aadhaar माहिती व वाहन नोंदी जुळणे, वाहनाचा प्रकार, hypothecation स्थिती किंवा इतर अटींमुळे RTO भेट लागू शकते.</p></div>
+<div class="actions"><a class="btn primary" href={transport} target="_blank" rel="noopener noreferrer">महाराष्ट्र परिवहन विभाग ↗</a><a class="btn secondary" style="color:#182033;border-color:#cbd2e2" href="https://transport.maharashtra.gov.in/1363/Sarathi-Related-Faceless-Services" target="_blank" rel="noopener noreferrer">Faceless Sarathi सेवा ↗</a><a class="btn secondary" style="color:#182033;border-color:#cbd2e2" href="https://aaplesarkar.mahaonline.gov.in/en/CommonForm/ViewAllServices" target="_blank" rel="noopener noreferrer">अधिसूचित सेवा व कालमर्यादा ↗</a></div>
+<div class="disclaimer-panel"><strong>सुरक्षा सूचना:</strong> एजंट किंवा अनधिकृत वेबसाइटला OTP, पासवर्ड किंवा मूळ कागदपत्रे देऊ नका. ऑनलाइन पेमेंट फक्त अधिकृत सरकारी पोर्टलवर करा. ड्रायव्हिंग चाचणी, वाहन फिटनेस, विमा आणि कायदेशीर जबाबदाऱ्या यासाठी लागू नियमांचे पालन करा.</div>
+</div></section>
+</Base>
