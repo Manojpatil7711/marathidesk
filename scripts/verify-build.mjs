@@ -50,12 +50,12 @@ const noindexUrls = localizedHtml.filter((page) => page.noindex).map((page) => p
 
 // Validate the sitemap's XML structure and its complete, reciprocal language map.
 // Sitemap alternates are checked independently of the HTML head tags below.
-const urlBlocks = [...xml.matchAll(/<url>([\\s\\S]*?)<\\/url>/g)].map((match) => match[1]);
+const urlBlocks = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((match) => match[1]);
 if (urlBlocks.length !== locs.length) fail("Sitemap URL blocks and loc elements do not match.");
 if (locs.length > 50000) fail("Sitemap exceeds the 50,000 URL limit.");
 if (!xml.includes('xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"')) fail("Sitemap protocol namespace is missing.");
 if (!xml.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"')) fail("Sitemap XHTML namespace is missing for language alternates.");
-if (/&(?!amp;|quot;|lt;|gt;|apos;|#\\d+;|#x[0-9a-f]+;)/i.test(xml)) fail("Sitemap contains an unescaped XML ampersand.");
+if (/&(?!amp;|quot;|lt;|gt;|apos;|#\d+;|#x[0-9a-f]+;)/i.test(xml)) fail("Sitemap contains an unescaped XML ampersand.");
 
 const decodeXml = (value) => value
   .replaceAll("&amp;", "&")
@@ -65,15 +65,15 @@ const decodeXml = (value) => value
   .replaceAll("&apos;", "'");
 const sitemapEntries = new Map();
 for (const block of urlBlocks) {
-  const entryLocs = [...block.matchAll(/<loc>([\\s\\S]*?)<\\/loc>/g)].map((match) => decodeXml(match[1]));
+  const entryLocs = [...block.matchAll(/<loc>([\s\S]*?)<\/loc>/g)].map((match) => decodeXml(match[1]));
   if (entryLocs.length !== 1) fail("Each sitemap URL entry must contain exactly one loc element.");
   const loc = entryLocs[0];
-  const alternateTags = [...block.matchAll(/<xhtml:link\\b([^>]*)\\/>/g)].map((match) => match[1]);
+  const alternateTags = [...block.matchAll(/<xhtml:link\b([^>]*)\/>/g)].map((match) => match[1]);
   const alternates = new Map();
   for (const attributes of alternateTags) {
-    const hreflang = attributes.match(/\\bhreflang="([^"]+)"/)?.[1];
-    const href = attributes.match(/\\bhref="([^"]+)"/)?.[1];
-    const rel = attributes.match(/\\brel="([^"]+)"/)?.[1];
+    const hreflang = attributes.match(/\bhreflang="([^"]+)"/)?.[1];
+    const href = attributes.match(/\bhref="([^"]+)"/)?.[1];
+    const rel = attributes.match(/\brel="([^"]+)"/)?.[1];
     if (rel !== "alternate" || !hreflang || !href) fail("Sitemap contains a malformed language alternate.");
     if (alternates.has(hreflang)) fail("Sitemap contains duplicate hreflang " + hreflang + " for " + loc + ".");
     alternates.set(hreflang, decodeXml(href));
@@ -85,9 +85,9 @@ for (const block of urlBlocks) {
 const routeInfo = (url) => {
   let parsed;
   try { parsed = new URL(url); } catch { fail("Sitemap contains an invalid URL: " + url); }
-  const match = parsed.pathname.match(/^\\/(mr|hi|en)\\/(.*)$/);
+  const match = parsed.pathname.match(/^\/(mr|hi|en)\/(.*)$/);
   if (!match) fail("Sitemap URL is outside a supported locale route: " + url);
-  return { locale: match[1], slug: match[2].replace(/\\/$/, "") };
+  return { locale: match[1], slug: match[2].replace(/\/$/, "") };
 };
 const languageCodes = { mr: "mr-IN", hi: "hi-IN", en: "en-IN" };
 const groupedRoutes = new Map();
