@@ -54,7 +54,8 @@ const urlBlocks = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((match) => ma
 if (urlBlocks.length !== locs.length) fail("Sitemap URL blocks and loc elements do not match.");
 if (locs.length > 50000) fail("Sitemap exceeds the 50,000 URL limit.");
 if (!xml.includes('xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"')) fail("Sitemap protocol namespace is missing.");
-if (!xml.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"')) fail("Sitemap XHTML namespace is missing for language alternates.");
+const hasXhtmlNamespace = xml.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"') || xml.includes("xmlns:xhtml='http://www.w3.org/1999/xhtml'");
+if (!hasXhtmlNamespace) fail("Sitemap XHTML namespace is missing for language alternates.");
 if (/&(?!amp;|quot;|lt;|gt;|apos;|#\d+;|#x[0-9a-f]+;)/i.test(xml)) fail("Sitemap contains an unescaped XML ampersand.");
 
 const decodeXml = (value) => value
