@@ -1,0 +1,44 @@
+---
+import Base from "../../layouts/Base.astro";
+import DraftBuilder from "../../components/DraftBuilder.astro";
+const fields=[
+{key:"applicant",label:"अर्जदाराचे पूर्ण नाव",placeholder:"आधार/शासकीय नोंदीप्रमाणे नाव",required:true},
+{key:"father",label:"वडील / पती / पालकाचे नाव",placeholder:"पूर्ण नाव"},
+{key:"address",label:"संपूर्ण राहण्याचा पत्ता",placeholder:"घर क्रमांक, गाव/शहर, तालुका, जिल्हा, पिनकोड",required:true,rows:3},
+{key:"purpose",label:"उत्पन्न दाखल्याचा उद्देश",placeholder:"उदा. शिष्यवृत्ती, प्रवेश, योजना, इतर",required:true,rows:2},
+{key:"year",label:"उत्पन्नाचे आर्थिक वर्ष",placeholder:"अधिकृत अर्जात निवडायचे आर्थिक वर्ष",required:true},
+{key:"salary",label:"वेतन / नोकरीतून मिळणारे उत्पन्न",placeholder:"रक्कम व उत्पन्नाचा स्रोत; लागू नसल्यास शून्य"},
+{key:"agriculture",label:"शेती / जमीन / पशुपालन उत्पन्न",placeholder:"वार्षिक अंदाजित रक्कम व स्रोत; लागू नसल्यास शून्य",rows:2},
+{key:"business",label:"व्यवसाय / स्वयंरोजगार उत्पन्न",placeholder:"वार्षिक रक्कम व व्यवसायाचा प्रकार; लागू नसल्यास शून्य",rows:2},
+{key:"other",label:"इतर उत्पन्नाचे स्रोत",placeholder:"पेन्शन, भाडे, व्याज किंवा इतर; लागू नसल्यास शून्य",rows:2},
+{key:"family",label:"कुटुंबातील सदस्यांची माहिती",placeholder:"अर्जात विचारलेल्या निकषांनुसार सदस्य व उत्पन्न तपशील",rows:3},
+{key:"documents",label:"जोडपत्रे",placeholder:"पोर्टलवर मागितलेली कागदपत्रे नमूद करा",rows:3},
+{key:"place",label:"ठिकाण",placeholder:"गाव / शहर"},
+{key:"date",label:"दिनांक",type:"date",required:true}
+];
+const template="प्रति,\nमा. नायब तहसीलदार,\nतहसील कार्यालय, {{address}}\n\nविषय: उत्पन्न प्रमाणपत्र मिळण्याबाबत विनंती.\n\nमहोदय / महोदया,\n\nमी {{applicant}}, पालक/वडील/पतीचे नाव {{father}}, राहणार {{address}}, मला {{purpose}} या कारणासाठी {{year}} या आर्थिक वर्षाचे उत्पन्न प्रमाणपत्र आवश्यक आहे.\n\nमाझ्या / कुटुंबाच्या उत्पन्नाचे तपशील (अधिकृत अर्जातील लागू निकषांनुसार):\nवेतन / नोकरी: {{salary}}\nशेती / पशुपालन: {{agriculture}}\nव्यवसाय / स्वयंरोजगार: {{business}}\nइतर स्रोत: {{other}}\nकुटुंबातील सदस्य: {{family}}\n\nअधिकृत पोर्टलवर मागितलेली कागदपत्रे जोडत आहे: {{documents}}. वरील माहिती माझ्या माहितीनुसार खरी असून कृपया नियमानुसार पडताळणी करून उत्पन्न प्रमाणपत्र देण्यात यावे.\n\nठिकाण: {{place}}\nदिनांक: {{date}}\nअर्जदाराची सही: __________________\nनाव: {{applicant}}";
+---
+<Base lang="mr" title="उत्पन्न दाखला अर्ज मराठी 2026 – कागदपत्रे व प्रक्रिया | MarathiDesk" description="महाराष्ट्रात उत्पन्न प्रमाणपत्रासाठी अर्जाचा मराठी मसुदा तयार करा. आपले सरकार प्रक्रिया, कागदपत्रे, शुल्क व सेवा कालमर्यादा अधिकृत स्रोतांनुसार तपासा.">
+<DraftBuilder title="उत्पन्न दाखला अर्ज मसुदा" subtitle="तहसील कार्यालयासाठी विनंती अर्जाचा संपादनयोग्य मसुदा तयार करा. हा मसुदा सरकारी ऑनलाइन अर्जाचा पर्याय नाही." fields={fields} template={template} notice="हा केवळ विनंती अर्जाचा नमुना आहे; उत्पन्न प्रमाणपत्र नाही. प्रत्यक्ष अर्ज आपले सरकार पोर्टलवर किंवा अधिकृत सेवा केंद्रातून करावा. उत्पन्नाची गणना, कुटुंबातील सदस्य, आर्थिक वर्ष व पुरावे यांचे निकष संबंधित योजनेनुसार बदलू शकतात. आधार क्रमांक, बँक खाते किंवा OTP मसुद्यात टाकू नका."/>
+<section class="section"><div class="shell">
+<h2>उत्पन्न दाखला कशासाठी लागतो?</h2>
+<p class="muted">शिष्यवृत्ती, शैक्षणिक प्रवेश, फी सवलत, सामाजिक कल्याण योजना आणि इतर पात्र सरकारी लाभांसाठी उत्पन्न प्रमाणपत्र मागितले जाऊ शकते. प्रत्येक संस्थेची स्वीकार्यता, आर्थिक वर्ष आणि उत्पन्न मर्यादा वेगळी असू शकते.</p>
+<div class="usage-panel"><strong>अधिकृत अर्ज प्रक्रिया</strong><ol>
+<li>आपले सरकार पोर्टलवर खाते तयार करा किंवा लॉगिन करा.</li>
+<li>Revenue Department मधील Income Certificate सेवा निवडा.</li>
+<li>पोर्टलवरील चालू कागदपत्र सूची वाचा; अर्जातील आर्थिक वर्ष व उत्पन्नाचे स्रोत अचूक भरा.</li>
+<li>ओळख, पत्ता, उत्पन्न व स्वघोषणेसंबंधी आवश्यक पुरावे अपलोड करा.</li>
+<li>पोर्टलवर दाखवलेले शुल्क भरून अर्ज सबमिट करा आणि पावती / Application ID जतन करा.</li>
+<li>दुरुस्तीची मागणी आल्यास अधिकृत remarks नुसार माहिती पुन्हा सादर करा.</li>
+</ol></div>
+<div class="grid">
+<div class="tile"><h3>ओळख पुरावा</h3><p>अधिकृत checklist मध्ये PAN, Passport, Aadhaar, Voter ID, Driving Licence किंवा मान्य सरकारी ओळखपत्रांपैकी पर्याय नमूद आहेत.</p></div>
+<div class="tile"><h3>पत्ता पुरावा</h3><p>अधिकृत checklist मध्ये Aadhaar, Ration Card, Voter ID, वीज/पाणी बिल, भाडे पावती किंवा जमीन अभिलेखांसारखे पर्याय आहेत.</p></div>
+<div class="tile"><h3>उत्पन्न व स्वघोषणा</h3><p>उत्पन्न स्रोत, अल्पवयीन अर्जदाराचे वय प्रमाण आणि Self-Declaration यांसाठी पोर्टलवर मागितलेले पुरावे तयार ठेवा.</p></div>
+</div>
+<div class="usage-panel"><strong>शुल्क व कालमर्यादा</strong><p>आपले सरकारच्या उपलब्ध Income Certificate checklist PDF मध्ये ₹20 शुल्क आणि 15 दिवसांची अधिसूचित कालमर्यादा नमूद आहे. PDF जुनी असू शकते; अर्ज करताना पोर्टलवरील सध्याचे शुल्क, लागू सेवा स्थिती आणि कालमर्यादा पुन्हा तपासा. नियुक्त अधिकारी: नायब तहसीलदार; पहिली अपील: तहसीलदार; दुसरी अपील: उपविभागीय अधिकारी.</p></div>
+<div class="actions"><a class="btn primary" href="https://aaplesarkar.mahaonline.gov.in/" target="_blank" rel="noopener noreferrer">आपले सरकारवर अर्ज करा ↗</a><a class="btn secondary" style="color:#182033;border-color:#cbd2e2" href="https://aaplesarkar.mahaonline.gov.in/pdf/Fees%2C%20Procedure%2C%20Checklist_Income%20Certificate.pdf" target="_blank" rel="noopener noreferrer">अधिकृत कागदपत्र सूची PDF ↗</a></div>
+<div class="disclaimer-panel"><strong>महत्त्वाचे:</strong> MarathiDesk हे सरकारी संकेतस्थळ नाही. दाखला मंजूर करणे, उत्पन्न निश्चित करणे किंवा अर्ज स्वीकारणे हा अधिकार संबंधित महसूल अधिकाऱ्यांचा आहे. अपूर्ण/चुकीची माहिती देऊ नका. अर्जाच्या दिवशी अधिकृत पोर्टलवरील अद्ययावत अटी अंतिम समजा.</div>
+<div class="usage-panel"><strong>संबंधित सेवा</strong><ul><li><a href="/mr/non-creamy-layer-certificate">नॉन-क्रीमीलेयर प्रमाणपत्र</a></li><li><a href="/mr/domicile-certificate">वय, राष्ट्रीयत्व व अधिवास प्रमाणपत्र</a></li><li><a href="/mr/general-affidavit">सर्वसाधारण प्रतिज्ञापत्र मसुदा</a></li><li><a href="/mr/revenue">महसूल विभागातील सर्व सेवा</a></li></ul></div>
+</div></section>
+</Base>
