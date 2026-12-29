@@ -25,4 +25,7 @@ input.addEventListener("input",update);mode.addEventListener("change",update);
 async function copy(text){try{await navigator.clipboard.writeText(text);status.textContent="Copied.";}catch{status.textContent="Copy failed; select and copy the text.";}}
 document.querySelector("#copy-words").addEventListener("click",()=>copy(output.textContent));document.querySelector("#copy-number").addEventListener("click",()=>copy(formatted.textContent));update();
 </script>
+
+
+<section class="section" id="number-faq"><div class="shell"><h2>Number to Marathi Words: Frequently Asked Questions</h2><div class="usage-panel"><h3>How do I convert a decimal amount into words?</h3><p>Select “Rupees and paise” as the conversion mode. For example, entering 1250.50 displays the rupee and paise amount in Marathi words. Decimal values are not accepted in the Number mode.</p><h3>Can I enter both English and Devanagari digits?</h3><p>Yes. You can enter 1250 or १२५०. The formatted result uses the Indian number grouping system.</p><h3>Is my amount stored or sent to a server?</h3><p>The conversion runs in your browser. The text is not sent to the MarathiDesk server or saved automatically. Verify the result before using it in a financial or government document.</p></div><p class="muted">Related tools: <a href="/en/text-tools">Text Editing Tools</a> · <a href="/en/typing">Typing Studio</a></p></div></section>
 </Base>
