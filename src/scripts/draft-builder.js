@@ -19,7 +19,7 @@ function initDraftBuilder(){
    let text=original;
    for(const input of inputs){
     const value=input.value.trim()||"________________";
-    text=text.replaceAll("{{"+input.name+"}}",value);
+    text=text.replaceAll("{{"+input.name+"}}",()=>value);
    }
    text=text.split(String.raw`\n`).join(String.fromCharCode(10));
    text=text.replace(/\{\{[^{}]+\}\}/g, "").replace(/\n[ \t]*\n(?:[ \t]*\n)+/g, "\n\n").trim();
