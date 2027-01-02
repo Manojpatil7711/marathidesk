@@ -19,7 +19,7 @@ function initDraftBuilder(){
    let text=original;
    for(const input of inputs){
     const value=input.value.trim()||"________________";
-    text=text.replaceAll("{{"+input.name+"}}",value);
+    text=text.replaceAll("{{"+input.name+"}}",()=>value);
    }
    text=text.split(String.raw`\n`).join(String.fromCharCode(10));
    text=text.replace(/\{\{[^{}]+\}\}/g, "").replace(/\n[ \t]*\n(?:[ \t]*\n)+/g, "\n\n").trim();
@@ -55,7 +55,9 @@ function initDraftBuilder(){
    try{
     const heading=root.querySelector(".draft-print-area h2")?.textContent||"MarathiDesk Document";
     const lines=output.textContent.split(/\r?\n/);
-    const children=[new Paragraph({children:[new TextRun({text:heading,font:"Noto Sans Devanagari",bold:true,size:30})],spacing:{after:320}}),...lines.map(line=>new Paragraph({children:[new TextRun({text:line||" ",font:"Noto Sans Devanagari",size:24})],spacing:{after:140,line:360}}))];
+    const signature=root.querySelector(".draft-sign")?.innerText||"";
+    const signatureParagraphs=signature?signature.split(/\r?\n/).map(line=>new Paragraph({children:[new TextRun({text:line||" ",font:"Noto Sans Devanagari",size:24})],spacing:{after:140,line:360}})):[];
+    const children=[new Paragraph({children:[new TextRun({text:heading,font:"Noto Sans Devanagari",bold:true,size:30})],spacing:{after:320}}),...lines.map(line=>new Paragraph({children:[new TextRun({text:line||" ",font:"Noto Sans Devanagari",size:24})],spacing:{after:140,line:360}})),...signatureParagraphs];
     const doc=new Document({sections:[{properties:{page:{size:{width:11906,height:16838},margin:{top:1134,bottom:1134,left:1134,right:1134}}},children}]});
     const blob=await Packer.toBlob(doc);
     const url=URL.createObjectURL(blob);
